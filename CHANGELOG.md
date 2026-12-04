@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.9.0](https://github.com/Metronome-Industries/metronome-java/compare/v0.8.0...v0.9.0) (2026-12-04)
+
+
+### Features
+
+* **api:** [ORCH-1956] AWS Concurrent Agreements: account ID and License ARN on contract CBPCs ([3732101](https://github.com/Metronome-Industries/metronome-java/commit/37321010059c3b6e2a3d7cbfade22e6a90c7393b))
+* **api:** add and update stripe_metadata on contract edit behind a feature flag ([a26482a](https://github.com/Metronome-Industries/metronome-java/commit/a26482ae628e55cbd568621ce751e33533b5c84a))
+* **api:** add stripe_customer_id filter to list customers ([807c983](https://github.com/Metronome-Industries/metronome-java/commit/807c9834ce6fc03757969be70414c0de037cfbe2))
+* **api:** add unbillable_invoices_configuration to create customer billing provider configurations ([d18af76](https://github.com/Metronome-Industries/metronome-java/commit/d18af766b2eb4b6425a527ddfe6fa46be8ee2677))
+* **api:** add unbillable_invoices_configuration to customer billing provider configurations ([21b8f19](https://github.com/Metronome-Industries/metronome-java/commit/21b8f19775320c74c761ea773af5887af779cf1a))
+
+
+### Bug Fixes
+
+* **go:** encode path parameters with Metronome generator ([9488da6](https://github.com/Metronome-Industries/metronome-java/commit/9488da6be8ba643f3abd14a2cfe7964dc702a84b))
+
+
+### Chores
+
+* promote SDK changes from staging ([edf8d79](https://github.com/Metronome-Industries/metronome-java/commit/edf8d796253e0894596b9a38a69396a934a7cc75))
+
+
+### Documentation
+
+* **api:** [ORCH-3407] show billing provider schedule in contract docs ([1600b32](https://github.com/Metronome-Industries/metronome-java/commit/1600b323ff2fbcc67e9fdb2d7e041289fc95782e))
+
 ## [0.8.0](https://github.com/Metronome-Industries/metronome-java/compare/v0.7.0...v0.8.0) (2026-10-27)
 
 Adds public API support for quantity-based balances, pricing-unit management, and subscription updates. Contract listing now supports pagination; see the migration guidance below.
