@@ -102,6 +102,7 @@ internal class ContractEditParamsTest {
                         ContractEditParams.AddCommit.InvoiceSchedule.builder()
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .doNotInvoice(true)
+                            .quantityToFiatConversionRate(0.0)
                             .recurringSchedule(
                                 ContractEditParams.AddCommit.InvoiceSchedule.RecurringSchedule
                                     .builder()
@@ -269,6 +270,7 @@ internal class ContractEditParamsTest {
                         ContractEditParams.AddDiscount.Schedule.builder()
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .doNotInvoice(true)
+                            .quantityToFiatConversionRate(0.0)
                             .recurringSchedule(
                                 ContractEditParams.AddDiscount.Schedule.RecurringSchedule.builder()
                                     .amountDistribution(
@@ -610,6 +612,11 @@ internal class ContractEditParamsTest {
                                     .build()
                             )
                             .subscriptionId("subscription_id")
+                            .accessPolicy(
+                                ContractEditParams.AddRecurringCommit.SubscriptionConfig
+                                    .AccessPolicy
+                                    .BILLING_PERIOD_PAID
+                            )
                             .allocation(
                                 ContractEditParams.AddRecurringCommit.SubscriptionConfig.Allocation
                                     .POOLED
@@ -711,6 +718,11 @@ internal class ContractEditParamsTest {
                                     .build()
                             )
                             .subscriptionId("subscription_id")
+                            .accessPolicy(
+                                ContractEditParams.AddRecurringCredit.SubscriptionConfig
+                                    .AccessPolicy
+                                    .BILLING_PERIOD_PAID
+                            )
                             .allocation(
                                 ContractEditParams.AddRecurringCredit.SubscriptionConfig.Allocation
                                     .POOLED
@@ -784,6 +796,7 @@ internal class ContractEditParamsTest {
                         ContractEditParams.AddScheduledCharge.Schedule.builder()
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .doNotInvoice(true)
+                            .quantityToFiatConversionRate(0.0)
                             .recurringSchedule(
                                 ContractEditParams.AddScheduledCharge.Schedule.RecurringSchedule
                                     .builder()
@@ -954,6 +967,17 @@ internal class ContractEditParamsTest {
                     .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .initialQuantity(0.0)
                     .name("name")
+                    .paymentGateConfig(
+                        ContractEditParams.AddSubscription.PaymentGateConfig.builder()
+                            .paymentGateType(
+                                ContractEditParams.AddSubscription.PaymentGateConfig.PaymentGateType
+                                    .STRIPE
+                            )
+                            .taxType(
+                                ContractEditParams.AddSubscription.PaymentGateConfig.TaxType.NONE
+                            )
+                            .build()
+                    )
                     .quantityManagementMode(
                         ContractEditParams.AddSubscription.QuantityManagementMode.SEAT_BASED
                     )
@@ -1051,6 +1075,7 @@ internal class ContractEditParamsTest {
                                     .unitPrice(0.0)
                                     .build()
                             )
+                            .quantityToFiatConversionRate(0.0)
                             .addRemoveScheduleItem(
                                 ContractEditParams.UpdateCommit.InvoiceSchedule.RemoveScheduleItem
                                     .builder()
@@ -1357,6 +1382,7 @@ internal class ContractEditParamsTest {
                                     .unitPrice(0.0)
                                     .build()
                             )
+                            .quantityToFiatConversionRate(0.0)
                             .addRemoveScheduleItem(
                                 ContractEditParams.UpdateScheduledCharge.InvoiceSchedule
                                     .RemoveScheduleItem
@@ -1604,6 +1630,7 @@ internal class ContractEditParamsTest {
                             ContractEditParams.AddCommit.InvoiceSchedule.builder()
                                 .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .doNotInvoice(true)
+                                .quantityToFiatConversionRate(0.0)
                                 .recurringSchedule(
                                     ContractEditParams.AddCommit.InvoiceSchedule.RecurringSchedule
                                         .builder()
@@ -1789,6 +1816,7 @@ internal class ContractEditParamsTest {
                             ContractEditParams.AddDiscount.Schedule.builder()
                                 .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .doNotInvoice(true)
+                                .quantityToFiatConversionRate(0.0)
                                 .recurringSchedule(
                                     ContractEditParams.AddDiscount.Schedule.RecurringSchedule
                                         .builder()
@@ -2159,6 +2187,11 @@ internal class ContractEditParamsTest {
                                         .build()
                                 )
                                 .subscriptionId("subscription_id")
+                                .accessPolicy(
+                                    ContractEditParams.AddRecurringCommit.SubscriptionConfig
+                                        .AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .allocation(
                                     ContractEditParams.AddRecurringCommit.SubscriptionConfig
                                         .Allocation
@@ -2265,6 +2298,11 @@ internal class ContractEditParamsTest {
                                         .build()
                                 )
                                 .subscriptionId("subscription_id")
+                                .accessPolicy(
+                                    ContractEditParams.AddRecurringCredit.SubscriptionConfig
+                                        .AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .allocation(
                                     ContractEditParams.AddRecurringCredit.SubscriptionConfig
                                         .Allocation
@@ -2342,6 +2380,7 @@ internal class ContractEditParamsTest {
                             ContractEditParams.AddScheduledCharge.Schedule.builder()
                                 .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .doNotInvoice(true)
+                                .quantityToFiatConversionRate(0.0)
                                 .recurringSchedule(
                                     ContractEditParams.AddScheduledCharge.Schedule.RecurringSchedule
                                         .builder()
@@ -2523,6 +2562,19 @@ internal class ContractEditParamsTest {
                         .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .initialQuantity(0.0)
                         .name("name")
+                        .paymentGateConfig(
+                            ContractEditParams.AddSubscription.PaymentGateConfig.builder()
+                                .paymentGateType(
+                                    ContractEditParams.AddSubscription.PaymentGateConfig
+                                        .PaymentGateType
+                                        .STRIPE
+                                )
+                                .taxType(
+                                    ContractEditParams.AddSubscription.PaymentGateConfig.TaxType
+                                        .NONE
+                                )
+                                .build()
+                        )
                         .quantityManagementMode(
                             ContractEditParams.AddSubscription.QuantityManagementMode.SEAT_BASED
                         )
@@ -2630,6 +2682,7 @@ internal class ContractEditParamsTest {
                                         .unitPrice(0.0)
                                         .build()
                                 )
+                                .quantityToFiatConversionRate(0.0)
                                 .addRemoveScheduleItem(
                                     ContractEditParams.UpdateCommit.InvoiceSchedule
                                         .RemoveScheduleItem
@@ -2966,6 +3019,7 @@ internal class ContractEditParamsTest {
                                         .unitPrice(0.0)
                                         .build()
                                 )
+                                .quantityToFiatConversionRate(0.0)
                                 .addRemoveScheduleItem(
                                     ContractEditParams.UpdateScheduledCharge.InvoiceSchedule
                                         .RemoveScheduleItem
@@ -3220,6 +3274,7 @@ internal class ContractEditParamsTest {
                         ContractEditParams.AddCommit.InvoiceSchedule.builder()
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .doNotInvoice(true)
+                            .quantityToFiatConversionRate(0.0)
                             .recurringSchedule(
                                 ContractEditParams.AddCommit.InvoiceSchedule.RecurringSchedule
                                     .builder()
@@ -3389,6 +3444,7 @@ internal class ContractEditParamsTest {
                         ContractEditParams.AddDiscount.Schedule.builder()
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .doNotInvoice(true)
+                            .quantityToFiatConversionRate(0.0)
                             .recurringSchedule(
                                 ContractEditParams.AddDiscount.Schedule.RecurringSchedule.builder()
                                     .amountDistribution(
@@ -3734,6 +3790,11 @@ internal class ContractEditParamsTest {
                                     .build()
                             )
                             .subscriptionId("subscription_id")
+                            .accessPolicy(
+                                ContractEditParams.AddRecurringCommit.SubscriptionConfig
+                                    .AccessPolicy
+                                    .BILLING_PERIOD_PAID
+                            )
                             .allocation(
                                 ContractEditParams.AddRecurringCommit.SubscriptionConfig.Allocation
                                     .POOLED
@@ -3836,6 +3897,11 @@ internal class ContractEditParamsTest {
                                     .build()
                             )
                             .subscriptionId("subscription_id")
+                            .accessPolicy(
+                                ContractEditParams.AddRecurringCredit.SubscriptionConfig
+                                    .AccessPolicy
+                                    .BILLING_PERIOD_PAID
+                            )
                             .allocation(
                                 ContractEditParams.AddRecurringCredit.SubscriptionConfig.Allocation
                                     .POOLED
@@ -3912,6 +3978,7 @@ internal class ContractEditParamsTest {
                         ContractEditParams.AddScheduledCharge.Schedule.builder()
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .doNotInvoice(true)
+                            .quantityToFiatConversionRate(0.0)
                             .recurringSchedule(
                                 ContractEditParams.AddScheduledCharge.Schedule.RecurringSchedule
                                     .builder()
@@ -4085,6 +4152,17 @@ internal class ContractEditParamsTest {
                     .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .initialQuantity(0.0)
                     .name("name")
+                    .paymentGateConfig(
+                        ContractEditParams.AddSubscription.PaymentGateConfig.builder()
+                            .paymentGateType(
+                                ContractEditParams.AddSubscription.PaymentGateConfig.PaymentGateType
+                                    .STRIPE
+                            )
+                            .taxType(
+                                ContractEditParams.AddSubscription.PaymentGateConfig.TaxType.NONE
+                            )
+                            .build()
+                    )
                     .quantityManagementMode(
                         ContractEditParams.AddSubscription.QuantityManagementMode.SEAT_BASED
                     )
@@ -4187,6 +4265,7 @@ internal class ContractEditParamsTest {
                                     .unitPrice(0.0)
                                     .build()
                             )
+                            .quantityToFiatConversionRate(0.0)
                             .addRemoveScheduleItem(
                                 ContractEditParams.UpdateCommit.InvoiceSchedule.RemoveScheduleItem
                                     .builder()
@@ -4499,6 +4578,7 @@ internal class ContractEditParamsTest {
                                     .unitPrice(0.0)
                                     .build()
                             )
+                            .quantityToFiatConversionRate(0.0)
                             .addRemoveScheduleItem(
                                 ContractEditParams.UpdateScheduledCharge.InvoiceSchedule
                                     .RemoveScheduleItem

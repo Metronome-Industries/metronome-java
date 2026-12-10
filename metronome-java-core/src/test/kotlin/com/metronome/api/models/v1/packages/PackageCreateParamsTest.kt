@@ -102,6 +102,7 @@ internal class PackageCreateParamsTest {
                             )
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .doNotInvoice(true)
+                            .quantityToFiatConversionRate(0.0)
                             .build()
                     )
                     .name("x")
@@ -498,6 +499,10 @@ internal class PackageCreateParamsTest {
                                     .build()
                             )
                             .subscriptionId("subscription_id")
+                            .accessPolicy(
+                                PackageCreateParams.RecurringCommit.SubscriptionConfig.AccessPolicy
+                                    .BILLING_PERIOD_PAID
+                            )
                             .allocation(
                                 PackageCreateParams.RecurringCommit.SubscriptionConfig.Allocation
                                     .INDIVIDUAL
@@ -591,6 +596,10 @@ internal class PackageCreateParamsTest {
                                     .build()
                             )
                             .subscriptionId("subscription_id")
+                            .accessPolicy(
+                                PackageCreateParams.RecurringCredit.SubscriptionConfig.AccessPolicy
+                                    .BILLING_PERIOD_PAID
+                            )
                             .allocation(
                                 PackageCreateParams.RecurringCredit.SubscriptionConfig.Allocation
                                     .INDIVIDUAL
@@ -626,6 +635,7 @@ internal class PackageCreateParamsTest {
                                     .build()
                             )
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                            .quantityToFiatConversionRate(0.0)
                             .build()
                     )
                     .customFields(
@@ -767,6 +777,17 @@ internal class PackageCreateParamsTest {
                     )
                     .initialQuantity(0.0)
                     .name("name")
+                    .paymentGateConfig(
+                        PackageCreateParams.Subscription.PaymentGateConfig.builder()
+                            .paymentGateType(
+                                PackageCreateParams.Subscription.PaymentGateConfig.PaymentGateType
+                                    .STRIPE
+                            )
+                            .taxType(
+                                PackageCreateParams.Subscription.PaymentGateConfig.TaxType.NONE
+                            )
+                            .build()
+                    )
                     .quantityManagementMode(
                         PackageCreateParams.Subscription.QuantityManagementMode.SEAT_BASED
                     )
@@ -899,6 +920,7 @@ internal class PackageCreateParamsTest {
                                 )
                                 .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .doNotInvoice(true)
+                                .quantityToFiatConversionRate(0.0)
                                 .build()
                         )
                         .name("x")
@@ -1318,6 +1340,11 @@ internal class PackageCreateParamsTest {
                                         .build()
                                 )
                                 .subscriptionId("subscription_id")
+                                .accessPolicy(
+                                    PackageCreateParams.RecurringCommit.SubscriptionConfig
+                                        .AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .allocation(
                                     PackageCreateParams.RecurringCommit.SubscriptionConfig
                                         .Allocation
@@ -1420,6 +1447,11 @@ internal class PackageCreateParamsTest {
                                         .build()
                                 )
                                 .subscriptionId("subscription_id")
+                                .accessPolicy(
+                                    PackageCreateParams.RecurringCredit.SubscriptionConfig
+                                        .AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .allocation(
                                     PackageCreateParams.RecurringCredit.SubscriptionConfig
                                         .Allocation
@@ -1458,6 +1490,7 @@ internal class PackageCreateParamsTest {
                                         .build()
                                 )
                                 .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                .quantityToFiatConversionRate(0.0)
                                 .build()
                         )
                         .customFields(
@@ -1612,6 +1645,18 @@ internal class PackageCreateParamsTest {
                         )
                         .initialQuantity(0.0)
                         .name("name")
+                        .paymentGateConfig(
+                            PackageCreateParams.Subscription.PaymentGateConfig.builder()
+                                .paymentGateType(
+                                    PackageCreateParams.Subscription.PaymentGateConfig
+                                        .PaymentGateType
+                                        .STRIPE
+                                )
+                                .taxType(
+                                    PackageCreateParams.Subscription.PaymentGateConfig.TaxType.NONE
+                                )
+                                .build()
+                        )
                         .quantityManagementMode(
                             PackageCreateParams.Subscription.QuantityManagementMode.SEAT_BASED
                         )
@@ -1741,6 +1786,7 @@ internal class PackageCreateParamsTest {
                             )
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .doNotInvoice(true)
+                            .quantityToFiatConversionRate(0.0)
                             .build()
                     )
                     .name("x")
@@ -2142,6 +2188,10 @@ internal class PackageCreateParamsTest {
                                     .build()
                             )
                             .subscriptionId("subscription_id")
+                            .accessPolicy(
+                                PackageCreateParams.RecurringCommit.SubscriptionConfig.AccessPolicy
+                                    .BILLING_PERIOD_PAID
+                            )
                             .allocation(
                                 PackageCreateParams.RecurringCommit.SubscriptionConfig.Allocation
                                     .INDIVIDUAL
@@ -2236,6 +2286,10 @@ internal class PackageCreateParamsTest {
                                     .build()
                             )
                             .subscriptionId("subscription_id")
+                            .accessPolicy(
+                                PackageCreateParams.RecurringCredit.SubscriptionConfig.AccessPolicy
+                                    .BILLING_PERIOD_PAID
+                            )
                             .allocation(
                                 PackageCreateParams.RecurringCredit.SubscriptionConfig.Allocation
                                     .INDIVIDUAL
@@ -2272,6 +2326,7 @@ internal class PackageCreateParamsTest {
                                     .build()
                             )
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                            .quantityToFiatConversionRate(0.0)
                             .build()
                     )
                     .customFields(
@@ -2415,6 +2470,17 @@ internal class PackageCreateParamsTest {
                     )
                     .initialQuantity(0.0)
                     .name("name")
+                    .paymentGateConfig(
+                        PackageCreateParams.Subscription.PaymentGateConfig.builder()
+                            .paymentGateType(
+                                PackageCreateParams.Subscription.PaymentGateConfig.PaymentGateType
+                                    .STRIPE
+                            )
+                            .taxType(
+                                PackageCreateParams.Subscription.PaymentGateConfig.TaxType.NONE
+                            )
+                            .build()
+                    )
                     .quantityManagementMode(
                         PackageCreateParams.Subscription.QuantityManagementMode.SEAT_BASED
                     )

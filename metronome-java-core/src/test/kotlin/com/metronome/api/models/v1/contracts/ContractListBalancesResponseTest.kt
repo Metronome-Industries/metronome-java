@@ -158,6 +158,7 @@ internal class ContractListBalancesResponseTest {
                 )
                 .subscriptionConfig(
                     Commit.SubscriptionConfig.builder()
+                        .accessPolicy(Commit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID)
                         .allocation(Commit.SubscriptionConfig.Allocation.INDIVIDUAL)
                         .applySeatIncreaseConfig(
                             Commit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -315,6 +316,9 @@ internal class ContractListBalancesResponseTest {
                     )
                     .subscriptionConfig(
                         Commit.SubscriptionConfig.builder()
+                            .accessPolicy(
+                                Commit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                            )
                             .allocation(Commit.SubscriptionConfig.Allocation.INDIVIDUAL)
                             .applySeatIncreaseConfig(
                                 Commit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -436,6 +440,7 @@ internal class ContractListBalancesResponseTest {
                 )
                 .subscriptionConfig(
                     Credit.SubscriptionConfig.builder()
+                        .accessPolicy(Credit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID)
                         .allocation(Credit.SubscriptionConfig.Allocation.INDIVIDUAL)
                         .applySeatIncreaseConfig(
                             Credit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -559,6 +564,9 @@ internal class ContractListBalancesResponseTest {
                     )
                     .subscriptionConfig(
                         Credit.SubscriptionConfig.builder()
+                            .accessPolicy(
+                                Credit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                            )
                             .allocation(Credit.SubscriptionConfig.Allocation.INDIVIDUAL)
                             .applySeatIncreaseConfig(
                                 Credit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()

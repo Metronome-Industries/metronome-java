@@ -20,6 +20,7 @@ internal class RecurringCommitSubscriptionConfigTest {
                         .build()
                 )
                 .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                .accessPolicy(RecurringCommitSubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID)
                 .build()
 
         assertThat(recurringCommitSubscriptionConfig.allocation())
@@ -32,6 +33,8 @@ internal class RecurringCommitSubscriptionConfigTest {
             )
         assertThat(recurringCommitSubscriptionConfig.subscriptionId())
             .isEqualTo("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+        assertThat(recurringCommitSubscriptionConfig.accessPolicy())
+            .contains(RecurringCommitSubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID)
     }
 
     @Test
@@ -46,6 +49,7 @@ internal class RecurringCommitSubscriptionConfigTest {
                         .build()
                 )
                 .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                .accessPolicy(RecurringCommitSubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID)
                 .build()
 
         val roundtrippedRecurringCommitSubscriptionConfig =

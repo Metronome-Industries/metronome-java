@@ -45,6 +45,7 @@ internal class CommitCreateParamsTest {
                 CommitCreateParams.InvoiceSchedule.builder()
                     .creditTypeId("2714e483-4ff1-48e4-9e25-ac732e8f24f2")
                     .doNotInvoice(false)
+                    .quantityToFiatConversionRate(0.0)
                     .recurringSchedule(
                         CommitCreateParams.InvoiceSchedule.RecurringSchedule.builder()
                             .amountDistribution(
@@ -132,6 +133,7 @@ internal class CommitCreateParamsTest {
                     CommitCreateParams.InvoiceSchedule.builder()
                         .creditTypeId("2714e483-4ff1-48e4-9e25-ac732e8f24f2")
                         .doNotInvoice(false)
+                        .quantityToFiatConversionRate(0.0)
                         .recurringSchedule(
                             CommitCreateParams.InvoiceSchedule.RecurringSchedule.builder()
                                 .amountDistribution(
@@ -220,6 +222,7 @@ internal class CommitCreateParamsTest {
                 CommitCreateParams.InvoiceSchedule.builder()
                     .creditTypeId("2714e483-4ff1-48e4-9e25-ac732e8f24f2")
                     .doNotInvoice(false)
+                    .quantityToFiatConversionRate(0.0)
                     .recurringSchedule(
                         CommitCreateParams.InvoiceSchedule.RecurringSchedule.builder()
                             .amountDistribution(

@@ -168,6 +168,10 @@ internal class ContractV2Test {
                                         .build()
                                 )
                                 .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                .accessPolicy(
+                                    RecurringCommitSubscriptionConfig.AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .build()
                         )
                         .build()
@@ -329,8 +333,7 @@ internal class ContractV2Test {
                                         .BillingProviderConfiguration
                                         .Configuration
                                         .builder()
-                                        .awsCustomerAccountId("aws_customer_account_id")
-                                        .awsLicenseArn("aws_license_arn")
+                                        .putAdditionalProperty("foo", JsonValue.from("bar"))
                                         .build()
                                 )
                                 .customerId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -522,6 +525,10 @@ internal class ContractV2Test {
                                         .build()
                                 )
                                 .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                .accessPolicy(
+                                    RecurringCommitSubscriptionConfig.AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .build()
                         )
                         .build()
@@ -541,8 +548,7 @@ internal class ContractV2Test {
                         )
                         .configuration(
                             ContractV2.CustomerBillingProviderConfiguration.Configuration.builder()
-                                .awsCustomerAccountId("aws_customer_account_id")
-                                .awsLicenseArn("aws_license_arn")
+                                .putAdditionalProperty("foo", JsonValue.from("bar"))
                                 .build()
                         )
                         .customerId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -929,6 +935,10 @@ internal class ContractV2Test {
                                         .build()
                                 )
                                 .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                .accessPolicy(
+                                    RecurringCommitSubscriptionConfig.AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .build()
                         )
                         .build()
@@ -1032,6 +1042,10 @@ internal class ContractV2Test {
                                         .build()
                                 )
                                 .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                .accessPolicy(
+                                    RecurringCommitSubscriptionConfig.AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .build()
                         )
                         .build()
@@ -1290,6 +1304,15 @@ internal class ContractV2Test {
                         .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                         .name("name")
+                        .paidQuantity(0.0)
+                        .paymentGateConfig(
+                            ContractV2.Subscription.PaymentGateConfig.builder()
+                                .paymentGateType(
+                                    ContractV2.Subscription.PaymentGateConfig.PaymentGateType.STRIPE
+                                )
+                                .taxType(ContractV2.Subscription.PaymentGateConfig.TaxType.NONE)
+                                .build()
+                        )
                         .productCustomFields(
                             ContractV2.Subscription.ProductCustomFields.builder()
                                 .putAdditionalProperty("foo", JsonValue.from("string"))
@@ -1300,6 +1323,7 @@ internal class ContractV2Test {
                                 .seatGroupKey("seat_group_key")
                                 .build()
                         )
+                        .status(ContractV2.Subscription.Status.NOT_STARTED)
                         .build()
                 )
                 .totalContractValue(0.0)
@@ -1453,6 +1477,9 @@ internal class ContractV2Test {
                                     .build()
                             )
                             .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                            .accessPolicy(
+                                RecurringCommitSubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                            )
                             .build()
                     )
                     .build()
@@ -1621,8 +1648,7 @@ internal class ContractV2Test {
                                     .BillingProviderConfiguration
                                     .Configuration
                                     .builder()
-                                    .awsCustomerAccountId("aws_customer_account_id")
-                                    .awsLicenseArn("aws_license_arn")
+                                    .putAdditionalProperty("foo", JsonValue.from("bar"))
                                     .build()
                             )
                             .customerId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -1804,6 +1830,9 @@ internal class ContractV2Test {
                                     .build()
                             )
                             .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                            .accessPolicy(
+                                RecurringCommitSubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                            )
                             .build()
                     )
                     .build()
@@ -1825,8 +1854,7 @@ internal class ContractV2Test {
                     )
                     .configuration(
                         ContractV2.CustomerBillingProviderConfiguration.Configuration.builder()
-                            .awsCustomerAccountId("aws_customer_account_id")
-                            .awsLicenseArn("aws_license_arn")
+                            .putAdditionalProperty("foo", JsonValue.from("bar"))
                             .build()
                     )
                     .customerId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -2204,6 +2232,9 @@ internal class ContractV2Test {
                                     .build()
                             )
                             .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                            .accessPolicy(
+                                RecurringCommitSubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                            )
                             .build()
                     )
                     .build()
@@ -2305,6 +2336,9 @@ internal class ContractV2Test {
                                     .build()
                             )
                             .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                            .accessPolicy(
+                                RecurringCommitSubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                            )
                             .build()
                     )
                     .build()
@@ -2547,6 +2581,15 @@ internal class ContractV2Test {
                     .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                     .name("name")
+                    .paidQuantity(0.0)
+                    .paymentGateConfig(
+                        ContractV2.Subscription.PaymentGateConfig.builder()
+                            .paymentGateType(
+                                ContractV2.Subscription.PaymentGateConfig.PaymentGateType.STRIPE
+                            )
+                            .taxType(ContractV2.Subscription.PaymentGateConfig.TaxType.NONE)
+                            .build()
+                    )
                     .productCustomFields(
                         ContractV2.Subscription.ProductCustomFields.builder()
                             .putAdditionalProperty("foo", JsonValue.from("string"))
@@ -2557,6 +2600,7 @@ internal class ContractV2Test {
                             .seatGroupKey("seat_group_key")
                             .build()
                     )
+                    .status(ContractV2.Subscription.Status.NOT_STARTED)
                     .build()
             )
         assertThat(contractV2.totalContractValue()).contains(0.0)
@@ -2720,6 +2764,10 @@ internal class ContractV2Test {
                                         .build()
                                 )
                                 .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                .accessPolicy(
+                                    RecurringCommitSubscriptionConfig.AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .build()
                         )
                         .build()
@@ -2881,8 +2929,7 @@ internal class ContractV2Test {
                                         .BillingProviderConfiguration
                                         .Configuration
                                         .builder()
-                                        .awsCustomerAccountId("aws_customer_account_id")
-                                        .awsLicenseArn("aws_license_arn")
+                                        .putAdditionalProperty("foo", JsonValue.from("bar"))
                                         .build()
                                 )
                                 .customerId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -3074,6 +3121,10 @@ internal class ContractV2Test {
                                         .build()
                                 )
                                 .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                .accessPolicy(
+                                    RecurringCommitSubscriptionConfig.AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .build()
                         )
                         .build()
@@ -3093,8 +3144,7 @@ internal class ContractV2Test {
                         )
                         .configuration(
                             ContractV2.CustomerBillingProviderConfiguration.Configuration.builder()
-                                .awsCustomerAccountId("aws_customer_account_id")
-                                .awsLicenseArn("aws_license_arn")
+                                .putAdditionalProperty("foo", JsonValue.from("bar"))
                                 .build()
                         )
                         .customerId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -3481,6 +3531,10 @@ internal class ContractV2Test {
                                         .build()
                                 )
                                 .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                .accessPolicy(
+                                    RecurringCommitSubscriptionConfig.AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .build()
                         )
                         .build()
@@ -3584,6 +3638,10 @@ internal class ContractV2Test {
                                         .build()
                                 )
                                 .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                .accessPolicy(
+                                    RecurringCommitSubscriptionConfig.AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .build()
                         )
                         .build()
@@ -3842,6 +3900,15 @@ internal class ContractV2Test {
                         .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                         .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                         .name("name")
+                        .paidQuantity(0.0)
+                        .paymentGateConfig(
+                            ContractV2.Subscription.PaymentGateConfig.builder()
+                                .paymentGateType(
+                                    ContractV2.Subscription.PaymentGateConfig.PaymentGateType.STRIPE
+                                )
+                                .taxType(ContractV2.Subscription.PaymentGateConfig.TaxType.NONE)
+                                .build()
+                        )
                         .productCustomFields(
                             ContractV2.Subscription.ProductCustomFields.builder()
                                 .putAdditionalProperty("foo", JsonValue.from("string"))
@@ -3852,6 +3919,7 @@ internal class ContractV2Test {
                                 .seatGroupKey("seat_group_key")
                                 .build()
                         )
+                        .status(ContractV2.Subscription.Status.NOT_STARTED)
                         .build()
                 )
                 .totalContractValue(0.0)

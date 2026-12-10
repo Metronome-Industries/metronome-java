@@ -2680,6 +2680,7 @@ private constructor(
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     private constructor(
         private val addScheduleItems: JsonField<List<AddScheduleItem>>,
+        private val quantityToFiatConversionRate: JsonField<Double>,
         private val removeScheduleItems: JsonField<List<RemoveScheduleItem>>,
         private val updateScheduleItems: JsonField<List<UpdateScheduleItem>>,
         private val additionalProperties: MutableMap<String, JsonValue>,
@@ -2690,13 +2691,22 @@ private constructor(
             @JsonProperty("add_schedule_items")
             @ExcludeMissing
             addScheduleItems: JsonField<List<AddScheduleItem>> = JsonMissing.of(),
+            @JsonProperty("quantity_to_fiat_conversion_rate")
+            @ExcludeMissing
+            quantityToFiatConversionRate: JsonField<Double> = JsonMissing.of(),
             @JsonProperty("remove_schedule_items")
             @ExcludeMissing
             removeScheduleItems: JsonField<List<RemoveScheduleItem>> = JsonMissing.of(),
             @JsonProperty("update_schedule_items")
             @ExcludeMissing
             updateScheduleItems: JsonField<List<UpdateScheduleItem>> = JsonMissing.of(),
-        ) : this(addScheduleItems, removeScheduleItems, updateScheduleItems, mutableMapOf())
+        ) : this(
+            addScheduleItems,
+            quantityToFiatConversionRate,
+            removeScheduleItems,
+            updateScheduleItems,
+            mutableMapOf(),
+        )
 
         /**
          * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
@@ -2704,6 +2714,17 @@ private constructor(
          */
         fun addScheduleItems(): Optional<List<AddScheduleItem>> =
             addScheduleItems.getOptional("add_schedule_items")
+
+        /**
+         * Updated fiat minor units (for example, USD cents) charged per unused native unit. Omit to
+         * retain the current rate when editing quantity or dates. Only supported for quantity
+         * postpaid commits; omit invoice item amounts, quantities, and unit prices.
+         *
+         * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun quantityToFiatConversionRate(): Optional<Double> =
+            quantityToFiatConversionRate.getOptional("quantity_to_fiat_conversion_rate")
 
         /**
          * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
@@ -2728,6 +2749,16 @@ private constructor(
         @JsonProperty("add_schedule_items")
         @ExcludeMissing
         fun _addScheduleItems(): JsonField<List<AddScheduleItem>> = addScheduleItems
+
+        /**
+         * Returns the raw JSON value of [quantityToFiatConversionRate].
+         *
+         * Unlike [quantityToFiatConversionRate], this method doesn't throw if the JSON field has an
+         * unexpected type.
+         */
+        @JsonProperty("quantity_to_fiat_conversion_rate")
+        @ExcludeMissing
+        fun _quantityToFiatConversionRate(): JsonField<Double> = quantityToFiatConversionRate
 
         /**
          * Returns the raw JSON value of [removeScheduleItems].
@@ -2771,6 +2802,7 @@ private constructor(
         class Builder internal constructor() {
 
             private var addScheduleItems: JsonField<MutableList<AddScheduleItem>>? = null
+            private var quantityToFiatConversionRate: JsonField<Double> = JsonMissing.of()
             private var removeScheduleItems: JsonField<MutableList<RemoveScheduleItem>>? = null
             private var updateScheduleItems: JsonField<MutableList<UpdateScheduleItem>>? = null
             private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
@@ -2778,6 +2810,7 @@ private constructor(
             @JvmSynthetic
             internal fun from(invoiceSchedule: InvoiceSchedule) = apply {
                 addScheduleItems = invoiceSchedule.addScheduleItems.map { it.toMutableList() }
+                quantityToFiatConversionRate = invoiceSchedule.quantityToFiatConversionRate
                 removeScheduleItems = invoiceSchedule.removeScheduleItems.map { it.toMutableList() }
                 updateScheduleItems = invoiceSchedule.updateScheduleItems.map { it.toMutableList() }
                 additionalProperties = invoiceSchedule.additionalProperties.toMutableMap()
@@ -2808,6 +2841,26 @@ private constructor(
                         checkKnown("addScheduleItems", it).add(addScheduleItem)
                     }
             }
+
+            /**
+             * Updated fiat minor units (for example, USD cents) charged per unused native unit.
+             * Omit to retain the current rate when editing quantity or dates. Only supported for
+             * quantity postpaid commits; omit invoice item amounts, quantities, and unit prices.
+             */
+            fun quantityToFiatConversionRate(quantityToFiatConversionRate: Double) =
+                quantityToFiatConversionRate(JsonField.of(quantityToFiatConversionRate))
+
+            /**
+             * Sets [Builder.quantityToFiatConversionRate] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.quantityToFiatConversionRate] with a well-typed
+             * [Double] value instead. This method is primarily for setting the field to an
+             * undocumented or not yet supported value.
+             */
+            fun quantityToFiatConversionRate(quantityToFiatConversionRate: JsonField<Double>) =
+                apply {
+                    this.quantityToFiatConversionRate = quantityToFiatConversionRate
+                }
 
             fun removeScheduleItems(removeScheduleItems: List<RemoveScheduleItem>) =
                 removeScheduleItems(JsonField.of(removeScheduleItems))
@@ -2890,6 +2943,7 @@ private constructor(
             fun build(): InvoiceSchedule =
                 InvoiceSchedule(
                     (addScheduleItems ?: JsonMissing.of()).map { it.toImmutable() },
+                    quantityToFiatConversionRate,
                     (removeScheduleItems ?: JsonMissing.of()).map { it.toImmutable() },
                     (updateScheduleItems ?: JsonMissing.of()).map { it.toImmutable() },
                     additionalProperties.toMutableMap(),
@@ -2913,6 +2967,7 @@ private constructor(
             }
 
             addScheduleItems().ifPresent { it.forEach { it.validate() } }
+            quantityToFiatConversionRate()
             removeScheduleItems().ifPresent { it.forEach { it.validate() } }
             updateScheduleItems().ifPresent { it.forEach { it.validate() } }
             validated = true
@@ -2935,6 +2990,7 @@ private constructor(
         @JvmSynthetic
         internal fun validity(): Int =
             (addScheduleItems.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+                (if (quantityToFiatConversionRate.asKnown().isPresent) 1 else 0) +
                 (removeScheduleItems.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
                 (updateScheduleItems.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0)
 
@@ -3718,6 +3774,7 @@ private constructor(
 
             return other is InvoiceSchedule &&
                 addScheduleItems == other.addScheduleItems &&
+                quantityToFiatConversionRate == other.quantityToFiatConversionRate &&
                 removeScheduleItems == other.removeScheduleItems &&
                 updateScheduleItems == other.updateScheduleItems &&
                 additionalProperties == other.additionalProperties
@@ -3726,6 +3783,7 @@ private constructor(
         private val hashCode: Int by lazy {
             Objects.hash(
                 addScheduleItems,
+                quantityToFiatConversionRate,
                 removeScheduleItems,
                 updateScheduleItems,
                 additionalProperties,
@@ -3735,7 +3793,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "InvoiceSchedule{addScheduleItems=$addScheduleItems, removeScheduleItems=$removeScheduleItems, updateScheduleItems=$updateScheduleItems, additionalProperties=$additionalProperties}"
+            "InvoiceSchedule{addScheduleItems=$addScheduleItems, quantityToFiatConversionRate=$quantityToFiatConversionRate, removeScheduleItems=$removeScheduleItems, updateScheduleItems=$updateScheduleItems, additionalProperties=$additionalProperties}"
     }
 
     /**

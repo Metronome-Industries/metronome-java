@@ -20,6 +20,8 @@ import com.metronome.api.models.v1.contracts.ContractGetNetBalanceParams
 import com.metronome.api.models.v1.contracts.ContractGetNetBalanceResponse
 import com.metronome.api.models.v1.contracts.ContractGetSubscriptionSeatsHistoryParams
 import com.metronome.api.models.v1.contracts.ContractGetSubscriptionSeatsHistoryResponse
+import com.metronome.api.models.v1.contracts.ContractGetSubscriptionStatusParams
+import com.metronome.api.models.v1.contracts.ContractGetSubscriptionStatusResponse
 import com.metronome.api.models.v1.contracts.ContractListBalancesPage
 import com.metronome.api.models.v1.contracts.ContractListBalancesParams
 import com.metronome.api.models.v1.contracts.ContractListPage
@@ -385,6 +387,17 @@ interface ContractService {
         requestOptions: RequestOptions = RequestOptions.none(),
     ): ContractGetSubscriptionSeatsHistoryResponse
 
+    /** Get the current payment and invoice status for a payment-gated subscription. */
+    fun getSubscriptionStatus(
+        params: ContractGetSubscriptionStatusParams
+    ): ContractGetSubscriptionStatusResponse = getSubscriptionStatus(params, RequestOptions.none())
+
+    /** @see getSubscriptionStatus */
+    fun getSubscriptionStatus(
+        params: ContractGetSubscriptionStatusParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): ContractGetSubscriptionStatusResponse
+
     /**
      * Retrieve a comprehensive view of all available balances (commits and credits) for a customer.
      * This endpoint provides real-time visibility into prepaid funds, postpaid commitments,
@@ -715,6 +728,23 @@ interface ContractService {
             params: ContractGetSubscriptionSeatsHistoryParams,
             requestOptions: RequestOptions = RequestOptions.none(),
         ): HttpResponseFor<ContractGetSubscriptionSeatsHistoryResponse>
+
+        /**
+         * Returns a raw HTTP response for `post /v1/subscriptions/getStatus`, but is otherwise the
+         * same as [ContractService.getSubscriptionStatus].
+         */
+        @MustBeClosed
+        fun getSubscriptionStatus(
+            params: ContractGetSubscriptionStatusParams
+        ): HttpResponseFor<ContractGetSubscriptionStatusResponse> =
+            getSubscriptionStatus(params, RequestOptions.none())
+
+        /** @see getSubscriptionStatus */
+        @MustBeClosed
+        fun getSubscriptionStatus(
+            params: ContractGetSubscriptionStatusParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): HttpResponseFor<ContractGetSubscriptionStatusResponse>
 
         /**
          * Returns a raw HTTP response for `post /v1/contracts/customerBalances/list`, but is

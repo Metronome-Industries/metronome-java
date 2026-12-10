@@ -20,6 +20,7 @@ import com.metronome.api.models.v1.contracts.ContractCreateHistoricalInvoicesPar
 import com.metronome.api.models.v1.contracts.ContractCreateParams
 import com.metronome.api.models.v1.contracts.ContractGetNetBalanceParams
 import com.metronome.api.models.v1.contracts.ContractGetSubscriptionSeatsHistoryParams
+import com.metronome.api.models.v1.contracts.ContractGetSubscriptionStatusParams
 import com.metronome.api.models.v1.contracts.ContractListBalancesParams
 import com.metronome.api.models.v1.contracts.ContractListParams
 import com.metronome.api.models.v1.contracts.ContractListSeatBalancesParams
@@ -116,6 +117,7 @@ internal class ContractServiceAsyncTest {
                                 ContractCreateParams.Commit.InvoiceSchedule.builder()
                                     .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                     .doNotInvoice(true)
+                                    .quantityToFiatConversionRate(0.0)
                                     .recurringSchedule(
                                         ContractCreateParams.Commit.InvoiceSchedule
                                             .RecurringSchedule
@@ -267,6 +269,7 @@ internal class ContractServiceAsyncTest {
                                 ContractCreateParams.Discount.Schedule.builder()
                                     .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                     .doNotInvoice(true)
+                                    .quantityToFiatConversionRate(0.0)
                                     .recurringSchedule(
                                         ContractCreateParams.Discount.Schedule.RecurringSchedule
                                             .builder()
@@ -491,6 +494,7 @@ internal class ContractServiceAsyncTest {
                                             .builder()
                                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                             .doNotInvoice(true)
+                                            .quantityToFiatConversionRate(0.0)
                                             .recurringSchedule(
                                                 ContractCreateParams.PackageCustomizations.AddCommit
                                                     .InvoiceSchedule
@@ -966,6 +970,13 @@ internal class ContractServiceAsyncTest {
                                                     .isProrated(true)
                                                     .build()
                                             )
+                                            .accessPolicy(
+                                                ContractCreateParams.PackageCustomizations
+                                                    .AddRecurringCommit
+                                                    .SubscriptionConfig
+                                                    .AccessPolicy
+                                                    .BILLING_PERIOD_PAID
+                                            )
                                             .allocation(
                                                 ContractCreateParams.PackageCustomizations
                                                     .AddRecurringCommit
@@ -1126,6 +1137,13 @@ internal class ContractServiceAsyncTest {
                                                     .isProrated(true)
                                                     .build()
                                             )
+                                            .accessPolicy(
+                                                ContractCreateParams.PackageCustomizations
+                                                    .AddRecurringCredit
+                                                    .SubscriptionConfig
+                                                    .AccessPolicy
+                                                    .BILLING_PERIOD_PAID
+                                            )
                                             .allocation(
                                                 ContractCreateParams.PackageCustomizations
                                                     .AddRecurringCredit
@@ -1156,6 +1174,7 @@ internal class ContractServiceAsyncTest {
                                             .builder()
                                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                             .doNotInvoice(true)
+                                            .quantityToFiatConversionRate(0.0)
                                             .recurringSchedule(
                                                 ContractCreateParams.PackageCustomizations
                                                     .AddScheduledCharge
@@ -1340,6 +1359,26 @@ internal class ContractServiceAsyncTest {
                                     .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                     .initialQuantity(0.0)
                                     .name("name")
+                                    .paymentGateConfig(
+                                        ContractCreateParams.PackageCustomizations.AddSubscription
+                                            .PaymentGateConfig
+                                            .builder()
+                                            .paymentGateType(
+                                                ContractCreateParams.PackageCustomizations
+                                                    .AddSubscription
+                                                    .PaymentGateConfig
+                                                    .PaymentGateType
+                                                    .STRIPE
+                                            )
+                                            .taxType(
+                                                ContractCreateParams.PackageCustomizations
+                                                    .AddSubscription
+                                                    .PaymentGateConfig
+                                                    .TaxType
+                                                    .NONE
+                                            )
+                                            .build()
+                                    )
                                     .quantityManagementMode(
                                         ContractCreateParams.PackageCustomizations.AddSubscription
                                             .QuantityManagementMode
@@ -1395,6 +1434,27 @@ internal class ContractServiceAsyncTest {
                                     .builder()
                                     .billingAnchorDate(
                                         OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                    )
+                                    .build()
+                            )
+                            .setBillingProviderConfiguration(
+                                ContractCreateParams.PackageCustomizations
+                                    .SetBillingProviderConfiguration
+                                    .builder()
+                                    .billingProvider(
+                                        ContractCreateParams.PackageCustomizations
+                                            .SetBillingProviderConfiguration
+                                            .BillingProvider
+                                            .AWS_MARKETPLACE
+                                    )
+                                    .billingProviderConfigurationId(
+                                        "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                    )
+                                    .deliveryMethod(
+                                        ContractCreateParams.PackageCustomizations
+                                            .SetBillingProviderConfiguration
+                                            .DeliveryMethod
+                                            .DIRECT_TO_BILLING_PROVIDER
                                     )
                                     .build()
                             )
@@ -1861,6 +1921,11 @@ internal class ContractServiceAsyncTest {
                                             .build()
                                     )
                                     .subscriptionId("subscription_id")
+                                    .accessPolicy(
+                                        ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                            .AccessPolicy
+                                            .BILLING_PERIOD_PAID
+                                    )
                                     .allocation(
                                         ContractCreateParams.RecurringCommit.SubscriptionConfig
                                             .Allocation
@@ -1969,6 +2034,11 @@ internal class ContractServiceAsyncTest {
                                             .build()
                                     )
                                     .subscriptionId("subscription_id")
+                                    .accessPolicy(
+                                        ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                            .AccessPolicy
+                                            .BILLING_PERIOD_PAID
+                                    )
                                     .allocation(
                                         ContractCreateParams.RecurringCredit.SubscriptionConfig
                                             .Allocation
@@ -2024,6 +2094,7 @@ internal class ContractServiceAsyncTest {
                                 ContractCreateParams.ScheduledCharge.Schedule.builder()
                                     .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                     .doNotInvoice(true)
+                                    .quantityToFiatConversionRate(0.0)
                                     .recurringSchedule(
                                         ContractCreateParams.ScheduledCharge.Schedule
                                             .RecurringSchedule
@@ -2212,6 +2283,19 @@ internal class ContractServiceAsyncTest {
                             .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .initialQuantity(0.0)
                             .name("name")
+                            .paymentGateConfig(
+                                ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                    .paymentGateType(
+                                        ContractCreateParams.Subscription.PaymentGateConfig
+                                            .PaymentGateType
+                                            .STRIPE
+                                    )
+                                    .taxType(
+                                        ContractCreateParams.Subscription.PaymentGateConfig.TaxType
+                                            .NONE
+                                    )
+                                    .build()
+                            )
                             .quantityManagementMode(
                                 ContractCreateParams.Subscription.QuantityManagementMode.SEAT_BASED
                             )
@@ -2410,6 +2494,7 @@ internal class ContractServiceAsyncTest {
                                 ContractAmendParams.Commit.InvoiceSchedule.builder()
                                     .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                     .doNotInvoice(true)
+                                    .quantityToFiatConversionRate(0.0)
                                     .recurringSchedule(
                                         ContractAmendParams.Commit.InvoiceSchedule.RecurringSchedule
                                             .builder()
@@ -2560,6 +2645,7 @@ internal class ContractServiceAsyncTest {
                                 ContractAmendParams.Discount.Schedule.builder()
                                     .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                     .doNotInvoice(true)
+                                    .quantityToFiatConversionRate(0.0)
                                     .recurringSchedule(
                                         ContractAmendParams.Discount.Schedule.RecurringSchedule
                                             .builder()
@@ -2727,6 +2813,7 @@ internal class ContractServiceAsyncTest {
                                 ContractAmendParams.ScheduledCharge.Schedule.builder()
                                     .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                     .doNotInvoice(true)
+                                    .quantityToFiatConversionRate(0.0)
                                     .recurringSchedule(
                                         ContractAmendParams.ScheduledCharge.Schedule
                                             .RecurringSchedule
@@ -2961,6 +3048,28 @@ internal class ContractServiceAsyncTest {
                     .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .limit(10L)
                     .startingAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
+                    .build()
+            )
+
+        val response = responseFuture.get()
+        response.validate()
+    }
+
+    @Test
+    fun getSubscriptionStatus() {
+        val client =
+            MetronomeOkHttpClientAsync.builder()
+                .baseUrl(TestServerExtension.BASE_URL)
+                .bearerToken("My Bearer Token")
+                .build()
+        val contractServiceAsync = client.v1().contracts()
+
+        val responseFuture =
+            contractServiceAsync.getSubscriptionStatus(
+                ContractGetSubscriptionStatusParams.builder()
+                    .contractId("da4fe8ae-3f52-4bca-aadb-1ac21fbaaa2a")
+                    .customerId("0353d10f-9f86-4efb-aeb2-8f207bdfdb4c")
+                    .subscriptionId("2c92a8fa-8c44-4f24-a583-43c447735f62")
                     .build()
             )
 

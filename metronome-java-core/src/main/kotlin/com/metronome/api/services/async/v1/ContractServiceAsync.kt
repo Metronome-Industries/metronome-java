@@ -19,6 +19,8 @@ import com.metronome.api.models.v1.contracts.ContractGetNetBalanceParams
 import com.metronome.api.models.v1.contracts.ContractGetNetBalanceResponse
 import com.metronome.api.models.v1.contracts.ContractGetSubscriptionSeatsHistoryParams
 import com.metronome.api.models.v1.contracts.ContractGetSubscriptionSeatsHistoryResponse
+import com.metronome.api.models.v1.contracts.ContractGetSubscriptionStatusParams
+import com.metronome.api.models.v1.contracts.ContractGetSubscriptionStatusResponse
 import com.metronome.api.models.v1.contracts.ContractListBalancesPageAsync
 import com.metronome.api.models.v1.contracts.ContractListBalancesParams
 import com.metronome.api.models.v1.contracts.ContractListPageAsync
@@ -389,6 +391,18 @@ interface ContractServiceAsync {
         requestOptions: RequestOptions = RequestOptions.none(),
     ): CompletableFuture<ContractGetSubscriptionSeatsHistoryResponse>
 
+    /** Get the current payment and invoice status for a payment-gated subscription. */
+    fun getSubscriptionStatus(
+        params: ContractGetSubscriptionStatusParams
+    ): CompletableFuture<ContractGetSubscriptionStatusResponse> =
+        getSubscriptionStatus(params, RequestOptions.none())
+
+    /** @see getSubscriptionStatus */
+    fun getSubscriptionStatus(
+        params: ContractGetSubscriptionStatusParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<ContractGetSubscriptionStatusResponse>
+
     /**
      * Retrieve a comprehensive view of all available balances (commits and credits) for a customer.
      * This endpoint provides real-time visibility into prepaid funds, postpaid commitments,
@@ -723,6 +737,21 @@ interface ContractServiceAsync {
             params: ContractGetSubscriptionSeatsHistoryParams,
             requestOptions: RequestOptions = RequestOptions.none(),
         ): CompletableFuture<HttpResponseFor<ContractGetSubscriptionSeatsHistoryResponse>>
+
+        /**
+         * Returns a raw HTTP response for `post /v1/subscriptions/getStatus`, but is otherwise the
+         * same as [ContractServiceAsync.getSubscriptionStatus].
+         */
+        fun getSubscriptionStatus(
+            params: ContractGetSubscriptionStatusParams
+        ): CompletableFuture<HttpResponseFor<ContractGetSubscriptionStatusResponse>> =
+            getSubscriptionStatus(params, RequestOptions.none())
+
+        /** @see getSubscriptionStatus */
+        fun getSubscriptionStatus(
+            params: ContractGetSubscriptionStatusParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<ContractGetSubscriptionStatusResponse>>
 
         /**
          * Returns a raw HTTP response for `post /v1/contracts/customerBalances/list`, but is

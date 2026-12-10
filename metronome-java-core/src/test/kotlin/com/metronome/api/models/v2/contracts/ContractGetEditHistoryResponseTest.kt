@@ -95,6 +95,7 @@ internal class ContractGetEditHistoryResponseTest {
                                                 .build()
                                         )
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .addScheduleItem(
                                             ContractGetEditHistoryResponse.Data.AddCommit
                                                 .InvoiceSchedule
@@ -747,6 +748,10 @@ internal class ContractGetEditHistoryResponseTest {
                                                 .build()
                                         )
                                         .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                        .accessPolicy(
+                                            RecurringCommitSubscriptionConfig.AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .build()
                                 )
                                 .build()
@@ -891,6 +896,10 @@ internal class ContractGetEditHistoryResponseTest {
                                                 .build()
                                         )
                                         .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                        .accessPolicy(
+                                            RecurringCommitSubscriptionConfig.AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .build()
                                 )
                                 .build()
@@ -1157,6 +1166,25 @@ internal class ContractGetEditHistoryResponseTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .name("name")
+                                .paidQuantity(0.0)
+                                .paymentGateConfig(
+                                    ContractGetEditHistoryResponse.Data.AddSubscription
+                                        .PaymentGateConfig
+                                        .builder()
+                                        .paymentGateType(
+                                            ContractGetEditHistoryResponse.Data.AddSubscription
+                                                .PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractGetEditHistoryResponse.Data.AddSubscription
+                                                .PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .productCustomFields(
                                     ContractGetEditHistoryResponse.Data.AddSubscription
                                         .ProductCustomFields
@@ -1169,6 +1197,10 @@ internal class ContractGetEditHistoryResponseTest {
                                         .builder()
                                         .seatGroupKey("seat_group_key")
                                         .build()
+                                )
+                                .status(
+                                    ContractGetEditHistoryResponse.Data.AddSubscription.Status
+                                        .NOT_STARTED
                                 )
                                 .build()
                         )
@@ -1282,6 +1314,7 @@ internal class ContractGetEditHistoryResponseTest {
                                                 .unitPrice(0.0)
                                                 .build()
                                         )
+                                        .quantityToFiatConversionRate(0.0)
                                         .addRemoveScheduleItem(
                                             ContractGetEditHistoryResponse.Data.UpdateCommit
                                                 .InvoiceSchedule
@@ -1454,6 +1487,7 @@ internal class ContractGetEditHistoryResponseTest {
                                         .builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractGetEditHistoryResponse.Data.UpdateDiscount
                                                 .Schedule
@@ -1795,6 +1829,7 @@ internal class ContractGetEditHistoryResponseTest {
                                                 .unitPrice(0.0)
                                                 .build()
                                         )
+                                        .quantityToFiatConversionRate(0.0)
                                         .addRemoveScheduleItem(
                                             ContractGetEditHistoryResponse.Data
                                                 .UpdateScheduledCharge
@@ -2025,6 +2060,7 @@ internal class ContractGetEditHistoryResponseTest {
                                             .build()
                                     )
                                     .doNotInvoice(true)
+                                    .quantityToFiatConversionRate(0.0)
                                     .addScheduleItem(
                                         ContractGetEditHistoryResponse.Data.AddCommit
                                             .InvoiceSchedule
@@ -2638,6 +2674,10 @@ internal class ContractGetEditHistoryResponseTest {
                                             .build()
                                     )
                                     .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                    .accessPolicy(
+                                        RecurringCommitSubscriptionConfig.AccessPolicy
+                                            .BILLING_PERIOD_PAID
+                                    )
                                     .build()
                             )
                             .build()
@@ -2774,6 +2814,10 @@ internal class ContractGetEditHistoryResponseTest {
                                             .build()
                                     )
                                     .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                    .accessPolicy(
+                                        RecurringCommitSubscriptionConfig.AccessPolicy
+                                            .BILLING_PERIOD_PAID
+                                    )
                                     .build()
                             )
                             .build()
@@ -3028,6 +3072,25 @@ internal class ContractGetEditHistoryResponseTest {
                             .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .name("name")
+                            .paidQuantity(0.0)
+                            .paymentGateConfig(
+                                ContractGetEditHistoryResponse.Data.AddSubscription
+                                    .PaymentGateConfig
+                                    .builder()
+                                    .paymentGateType(
+                                        ContractGetEditHistoryResponse.Data.AddSubscription
+                                            .PaymentGateConfig
+                                            .PaymentGateType
+                                            .STRIPE
+                                    )
+                                    .taxType(
+                                        ContractGetEditHistoryResponse.Data.AddSubscription
+                                            .PaymentGateConfig
+                                            .TaxType
+                                            .NONE
+                                    )
+                                    .build()
+                            )
                             .productCustomFields(
                                 ContractGetEditHistoryResponse.Data.AddSubscription
                                     .ProductCustomFields
@@ -3040,6 +3103,10 @@ internal class ContractGetEditHistoryResponseTest {
                                     .builder()
                                     .seatGroupKey("seat_group_key")
                                     .build()
+                            )
+                            .status(
+                                ContractGetEditHistoryResponse.Data.AddSubscription.Status
+                                    .NOT_STARTED
                             )
                             .build()
                     )
@@ -3153,6 +3220,7 @@ internal class ContractGetEditHistoryResponseTest {
                                             .unitPrice(0.0)
                                             .build()
                                     )
+                                    .quantityToFiatConversionRate(0.0)
                                     .addRemoveScheduleItem(
                                         ContractGetEditHistoryResponse.Data.UpdateCommit
                                             .InvoiceSchedule
@@ -3312,6 +3380,7 @@ internal class ContractGetEditHistoryResponseTest {
                                     .builder()
                                     .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                     .doNotInvoice(true)
+                                    .quantityToFiatConversionRate(0.0)
                                     .recurringSchedule(
                                         ContractGetEditHistoryResponse.Data.UpdateDiscount.Schedule
                                             .RecurringSchedule
@@ -3639,6 +3708,7 @@ internal class ContractGetEditHistoryResponseTest {
                                             .unitPrice(0.0)
                                             .build()
                                     )
+                                    .quantityToFiatConversionRate(0.0)
                                     .addRemoveScheduleItem(
                                         ContractGetEditHistoryResponse.Data.UpdateScheduledCharge
                                             .InvoiceSchedule
@@ -3867,6 +3937,7 @@ internal class ContractGetEditHistoryResponseTest {
                                                 .build()
                                         )
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .addScheduleItem(
                                             ContractGetEditHistoryResponse.Data.AddCommit
                                                 .InvoiceSchedule
@@ -4519,6 +4590,10 @@ internal class ContractGetEditHistoryResponseTest {
                                                 .build()
                                         )
                                         .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                        .accessPolicy(
+                                            RecurringCommitSubscriptionConfig.AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .build()
                                 )
                                 .build()
@@ -4663,6 +4738,10 @@ internal class ContractGetEditHistoryResponseTest {
                                                 .build()
                                         )
                                         .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                        .accessPolicy(
+                                            RecurringCommitSubscriptionConfig.AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .build()
                                 )
                                 .build()
@@ -4929,6 +5008,25 @@ internal class ContractGetEditHistoryResponseTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .name("name")
+                                .paidQuantity(0.0)
+                                .paymentGateConfig(
+                                    ContractGetEditHistoryResponse.Data.AddSubscription
+                                        .PaymentGateConfig
+                                        .builder()
+                                        .paymentGateType(
+                                            ContractGetEditHistoryResponse.Data.AddSubscription
+                                                .PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractGetEditHistoryResponse.Data.AddSubscription
+                                                .PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .productCustomFields(
                                     ContractGetEditHistoryResponse.Data.AddSubscription
                                         .ProductCustomFields
@@ -4941,6 +5039,10 @@ internal class ContractGetEditHistoryResponseTest {
                                         .builder()
                                         .seatGroupKey("seat_group_key")
                                         .build()
+                                )
+                                .status(
+                                    ContractGetEditHistoryResponse.Data.AddSubscription.Status
+                                        .NOT_STARTED
                                 )
                                 .build()
                         )
@@ -5054,6 +5156,7 @@ internal class ContractGetEditHistoryResponseTest {
                                                 .unitPrice(0.0)
                                                 .build()
                                         )
+                                        .quantityToFiatConversionRate(0.0)
                                         .addRemoveScheduleItem(
                                             ContractGetEditHistoryResponse.Data.UpdateCommit
                                                 .InvoiceSchedule
@@ -5226,6 +5329,7 @@ internal class ContractGetEditHistoryResponseTest {
                                         .builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractGetEditHistoryResponse.Data.UpdateDiscount
                                                 .Schedule
@@ -5567,6 +5671,7 @@ internal class ContractGetEditHistoryResponseTest {
                                                 .unitPrice(0.0)
                                                 .build()
                                         )
+                                        .quantityToFiatConversionRate(0.0)
                                         .addRemoveScheduleItem(
                                             ContractGetEditHistoryResponse.Data
                                                 .UpdateScheduledCharge

@@ -1635,7 +1635,8 @@ private constructor(
 
         /**
          * Required: Schedule for distributing the commit to the customer. For "POSTPAID" commits
-         * only one schedule item is allowed and amount must match invoice_schedule total.
+         * only one schedule item is allowed. Spend access must match the invoice total; quantity
+         * access specifies the committed quantity units.
          *
          * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -1697,10 +1698,11 @@ private constructor(
             hierarchyConfiguration.getOptional("hierarchy_configuration")
 
         /**
-         * Required for "POSTPAID" commits: the true up invoice will be generated at this time and
-         * only one schedule item is allowed; the total must match access_schedule amount. Optional
-         * for "PREPAID" commits: if not provided, this will be a "complimentary" commit with no
-         * invoice.
+         * Required for "POSTPAID" commits: one true-up invoice date at or after access ends. Spend
+         * totals must match access; quantity commits require quantity_to_fiat_conversion_rate and
+         * an explicit fiat invoice total equal to access quantity times the conversion rate.
+         * Optional for "PREPAID" commits: if not provided, this will be a "complimentary" commit
+         * with no invoice.
          *
          * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -1740,7 +1742,8 @@ private constructor(
         fun rateType(): Optional<RateType> = rateType.getOptional("rate_type")
 
         /**
-         * Fraction of unused segments that will be rolled over. Must be between 0 and 1.
+         * Fraction of unused segments that will be rolled over. Must be between 0 and 1. Quantity
+         * postpaid commits do not support rollover; omit this field or set it to 0.
          *
          * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -2034,8 +2037,8 @@ private constructor(
 
             /**
              * Required: Schedule for distributing the commit to the customer. For "POSTPAID"
-             * commits only one schedule item is allowed and amount must match invoice_schedule
-             * total.
+             * commits only one schedule item is allowed. Spend access must match the invoice total;
+             * quantity access specifies the committed quantity units.
              */
             fun accessSchedule(accessSchedule: AccessSchedule) =
                 accessSchedule(JsonField.of(accessSchedule))
@@ -2168,10 +2171,11 @@ private constructor(
             ) = apply { this.hierarchyConfiguration = hierarchyConfiguration }
 
             /**
-             * Required for "POSTPAID" commits: the true up invoice will be generated at this time
-             * and only one schedule item is allowed; the total must match access_schedule amount.
-             * Optional for "PREPAID" commits: if not provided, this will be a "complimentary"
-             * commit with no invoice.
+             * Required for "POSTPAID" commits: one true-up invoice date at or after access ends.
+             * Spend totals must match access; quantity commits require
+             * quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to access
+             * quantity times the conversion rate. Optional for "PREPAID" commits: if not provided,
+             * this will be a "complimentary" commit with no invoice.
              */
             fun invoiceSchedule(invoiceSchedule: InvoiceSchedule) =
                 invoiceSchedule(JsonField.of(invoiceSchedule))
@@ -2239,7 +2243,10 @@ private constructor(
              */
             fun rateType(rateType: JsonField<RateType>) = apply { this.rateType = rateType }
 
-            /** Fraction of unused segments that will be rolled over. Must be between 0 and 1. */
+            /**
+             * Fraction of unused segments that will be rolled over. Must be between 0 and 1.
+             * Quantity postpaid commits do not support rollover; omit this field or set it to 0.
+             */
             fun rolloverFraction(rolloverFraction: Double) =
                 rolloverFraction(JsonField.of(rolloverFraction))
 
@@ -2586,7 +2593,8 @@ private constructor(
 
         /**
          * Required: Schedule for distributing the commit to the customer. For "POSTPAID" commits
-         * only one schedule item is allowed and amount must match invoice_schedule total.
+         * only one schedule item is allowed. Spend access must match the invoice total; quantity
+         * access specifies the committed quantity units.
          */
         class AccessSchedule
         @JsonCreator(mode = JsonCreator.Mode.DISABLED)
@@ -3400,16 +3408,18 @@ private constructor(
         }
 
         /**
-         * Required for "POSTPAID" commits: the true up invoice will be generated at this time and
-         * only one schedule item is allowed; the total must match access_schedule amount. Optional
-         * for "PREPAID" commits: if not provided, this will be a "complimentary" commit with no
-         * invoice.
+         * Required for "POSTPAID" commits: one true-up invoice date at or after access ends. Spend
+         * totals must match access; quantity commits require quantity_to_fiat_conversion_rate and
+         * an explicit fiat invoice total equal to access quantity times the conversion rate.
+         * Optional for "PREPAID" commits: if not provided, this will be a "complimentary" commit
+         * with no invoice.
          */
         class InvoiceSchedule
         @JsonCreator(mode = JsonCreator.Mode.DISABLED)
         private constructor(
             private val creditTypeId: JsonField<String>,
             private val doNotInvoice: JsonField<Boolean>,
+            private val quantityToFiatConversionRate: JsonField<Double>,
             private val recurringSchedule: JsonField<RecurringSchedule>,
             private val scheduleItems: JsonField<List<ScheduleItem>>,
             private val additionalProperties: MutableMap<String, JsonValue>,
@@ -3423,13 +3433,23 @@ private constructor(
                 @JsonProperty("do_not_invoice")
                 @ExcludeMissing
                 doNotInvoice: JsonField<Boolean> = JsonMissing.of(),
+                @JsonProperty("quantity_to_fiat_conversion_rate")
+                @ExcludeMissing
+                quantityToFiatConversionRate: JsonField<Double> = JsonMissing.of(),
                 @JsonProperty("recurring_schedule")
                 @ExcludeMissing
                 recurringSchedule: JsonField<RecurringSchedule> = JsonMissing.of(),
                 @JsonProperty("schedule_items")
                 @ExcludeMissing
                 scheduleItems: JsonField<List<ScheduleItem>> = JsonMissing.of(),
-            ) : this(creditTypeId, doNotInvoice, recurringSchedule, scheduleItems, mutableMapOf())
+            ) : this(
+                creditTypeId,
+                doNotInvoice,
+                quantityToFiatConversionRate,
+                recurringSchedule,
+                scheduleItems,
+                mutableMapOf(),
+            )
 
             /**
              * Defaults to USD (cents) if not passed.
@@ -3447,6 +3467,18 @@ private constructor(
              *   if the server responded with an unexpected value).
              */
             fun doNotInvoice(): Optional<Boolean> = doNotInvoice.getOptional("do_not_invoice")
+
+            /**
+             * Positive conversion rate from unused quantity units to the invoice currency. Must be
+             * greater than zero; zero-rate postpaid settlement is not supported. Required when
+             * adding quantity postpaid commits. Specify invoice amount or both unit_price and
+             * quantity; the invoice total must equal access quantity times this rate.
+             *
+             * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun quantityToFiatConversionRate(): Optional<Double> =
+                quantityToFiatConversionRate.getOptional("quantity_to_fiat_conversion_rate")
 
             /**
              * Enter the unit price and quantity for the charge or instead only send the amount. If
@@ -3487,6 +3519,16 @@ private constructor(
             @JsonProperty("do_not_invoice")
             @ExcludeMissing
             fun _doNotInvoice(): JsonField<Boolean> = doNotInvoice
+
+            /**
+             * Returns the raw JSON value of [quantityToFiatConversionRate].
+             *
+             * Unlike [quantityToFiatConversionRate], this method doesn't throw if the JSON field
+             * has an unexpected type.
+             */
+            @JsonProperty("quantity_to_fiat_conversion_rate")
+            @ExcludeMissing
+            fun _quantityToFiatConversionRate(): JsonField<Double> = quantityToFiatConversionRate
 
             /**
              * Returns the raw JSON value of [recurringSchedule].
@@ -3531,6 +3573,7 @@ private constructor(
 
                 private var creditTypeId: JsonField<String> = JsonMissing.of()
                 private var doNotInvoice: JsonField<Boolean> = JsonMissing.of()
+                private var quantityToFiatConversionRate: JsonField<Double> = JsonMissing.of()
                 private var recurringSchedule: JsonField<RecurringSchedule> = JsonMissing.of()
                 private var scheduleItems: JsonField<MutableList<ScheduleItem>>? = null
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
@@ -3539,6 +3582,7 @@ private constructor(
                 internal fun from(invoiceSchedule: InvoiceSchedule) = apply {
                     creditTypeId = invoiceSchedule.creditTypeId
                     doNotInvoice = invoiceSchedule.doNotInvoice
+                    quantityToFiatConversionRate = invoiceSchedule.quantityToFiatConversionRate
                     recurringSchedule = invoiceSchedule.recurringSchedule
                     scheduleItems = invoiceSchedule.scheduleItems.map { it.toMutableList() }
                     additionalProperties = invoiceSchedule.additionalProperties.toMutableMap()
@@ -3574,6 +3618,27 @@ private constructor(
                 fun doNotInvoice(doNotInvoice: JsonField<Boolean>) = apply {
                     this.doNotInvoice = doNotInvoice
                 }
+
+                /**
+                 * Positive conversion rate from unused quantity units to the invoice currency. Must
+                 * be greater than zero; zero-rate postpaid settlement is not supported. Required
+                 * when adding quantity postpaid commits. Specify invoice amount or both unit_price
+                 * and quantity; the invoice total must equal access quantity times this rate.
+                 */
+                fun quantityToFiatConversionRate(quantityToFiatConversionRate: Double) =
+                    quantityToFiatConversionRate(JsonField.of(quantityToFiatConversionRate))
+
+                /**
+                 * Sets [Builder.quantityToFiatConversionRate] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.quantityToFiatConversionRate] with a well-typed
+                 * [Double] value instead. This method is primarily for setting the field to an
+                 * undocumented or not yet supported value.
+                 */
+                fun quantityToFiatConversionRate(quantityToFiatConversionRate: JsonField<Double>) =
+                    apply {
+                        this.quantityToFiatConversionRate = quantityToFiatConversionRate
+                    }
 
                 /**
                  * Enter the unit price and quantity for the charge or instead only send the amount.
@@ -3652,6 +3717,7 @@ private constructor(
                     InvoiceSchedule(
                         creditTypeId,
                         doNotInvoice,
+                        quantityToFiatConversionRate,
                         recurringSchedule,
                         (scheduleItems ?: JsonMissing.of()).map { it.toImmutable() },
                         additionalProperties.toMutableMap(),
@@ -3677,6 +3743,7 @@ private constructor(
 
                 creditTypeId()
                 doNotInvoice()
+                quantityToFiatConversionRate()
                 recurringSchedule().ifPresent { it.validate() }
                 scheduleItems().ifPresent { it.forEach { it.validate() } }
                 validated = true
@@ -3700,6 +3767,7 @@ private constructor(
             internal fun validity(): Int =
                 (if (creditTypeId.asKnown().isPresent) 1 else 0) +
                     (if (doNotInvoice.asKnown().isPresent) 1 else 0) +
+                    (if (quantityToFiatConversionRate.asKnown().isPresent) 1 else 0) +
                     (recurringSchedule.asKnown().getOrNull()?.validity() ?: 0) +
                     (scheduleItems.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0)
 
@@ -4821,6 +4889,7 @@ private constructor(
                 return other is InvoiceSchedule &&
                     creditTypeId == other.creditTypeId &&
                     doNotInvoice == other.doNotInvoice &&
+                    quantityToFiatConversionRate == other.quantityToFiatConversionRate &&
                     recurringSchedule == other.recurringSchedule &&
                     scheduleItems == other.scheduleItems &&
                     additionalProperties == other.additionalProperties
@@ -4830,6 +4899,7 @@ private constructor(
                 Objects.hash(
                     creditTypeId,
                     doNotInvoice,
+                    quantityToFiatConversionRate,
                     recurringSchedule,
                     scheduleItems,
                     additionalProperties,
@@ -4839,7 +4909,7 @@ private constructor(
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "InvoiceSchedule{creditTypeId=$creditTypeId, doNotInvoice=$doNotInvoice, recurringSchedule=$recurringSchedule, scheduleItems=$scheduleItems, additionalProperties=$additionalProperties}"
+                "InvoiceSchedule{creditTypeId=$creditTypeId, doNotInvoice=$doNotInvoice, quantityToFiatConversionRate=$quantityToFiatConversionRate, recurringSchedule=$recurringSchedule, scheduleItems=$scheduleItems, additionalProperties=$additionalProperties}"
         }
 
         class RateType @JsonCreator private constructor(private val value: JsonField<String>) :
@@ -7358,6 +7428,7 @@ private constructor(
         private constructor(
             private val creditTypeId: JsonField<String>,
             private val doNotInvoice: JsonField<Boolean>,
+            private val quantityToFiatConversionRate: JsonField<Double>,
             private val recurringSchedule: JsonField<RecurringSchedule>,
             private val scheduleItems: JsonField<List<ScheduleItem>>,
             private val additionalProperties: MutableMap<String, JsonValue>,
@@ -7371,13 +7442,23 @@ private constructor(
                 @JsonProperty("do_not_invoice")
                 @ExcludeMissing
                 doNotInvoice: JsonField<Boolean> = JsonMissing.of(),
+                @JsonProperty("quantity_to_fiat_conversion_rate")
+                @ExcludeMissing
+                quantityToFiatConversionRate: JsonField<Double> = JsonMissing.of(),
                 @JsonProperty("recurring_schedule")
                 @ExcludeMissing
                 recurringSchedule: JsonField<RecurringSchedule> = JsonMissing.of(),
                 @JsonProperty("schedule_items")
                 @ExcludeMissing
                 scheduleItems: JsonField<List<ScheduleItem>> = JsonMissing.of(),
-            ) : this(creditTypeId, doNotInvoice, recurringSchedule, scheduleItems, mutableMapOf())
+            ) : this(
+                creditTypeId,
+                doNotInvoice,
+                quantityToFiatConversionRate,
+                recurringSchedule,
+                scheduleItems,
+                mutableMapOf(),
+            )
 
             /**
              * Defaults to USD (cents) if not passed.
@@ -7395,6 +7476,18 @@ private constructor(
              *   if the server responded with an unexpected value).
              */
             fun doNotInvoice(): Optional<Boolean> = doNotInvoice.getOptional("do_not_invoice")
+
+            /**
+             * Positive conversion rate from unused quantity units to the invoice currency. Must be
+             * greater than zero; zero-rate postpaid settlement is not supported. Required when
+             * adding quantity postpaid commits. Specify invoice amount or both unit_price and
+             * quantity; the invoice total must equal access quantity times this rate.
+             *
+             * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun quantityToFiatConversionRate(): Optional<Double> =
+                quantityToFiatConversionRate.getOptional("quantity_to_fiat_conversion_rate")
 
             /**
              * Enter the unit price and quantity for the charge or instead only send the amount. If
@@ -7435,6 +7528,16 @@ private constructor(
             @JsonProperty("do_not_invoice")
             @ExcludeMissing
             fun _doNotInvoice(): JsonField<Boolean> = doNotInvoice
+
+            /**
+             * Returns the raw JSON value of [quantityToFiatConversionRate].
+             *
+             * Unlike [quantityToFiatConversionRate], this method doesn't throw if the JSON field
+             * has an unexpected type.
+             */
+            @JsonProperty("quantity_to_fiat_conversion_rate")
+            @ExcludeMissing
+            fun _quantityToFiatConversionRate(): JsonField<Double> = quantityToFiatConversionRate
 
             /**
              * Returns the raw JSON value of [recurringSchedule].
@@ -7479,6 +7582,7 @@ private constructor(
 
                 private var creditTypeId: JsonField<String> = JsonMissing.of()
                 private var doNotInvoice: JsonField<Boolean> = JsonMissing.of()
+                private var quantityToFiatConversionRate: JsonField<Double> = JsonMissing.of()
                 private var recurringSchedule: JsonField<RecurringSchedule> = JsonMissing.of()
                 private var scheduleItems: JsonField<MutableList<ScheduleItem>>? = null
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
@@ -7487,6 +7591,7 @@ private constructor(
                 internal fun from(schedule: Schedule) = apply {
                     creditTypeId = schedule.creditTypeId
                     doNotInvoice = schedule.doNotInvoice
+                    quantityToFiatConversionRate = schedule.quantityToFiatConversionRate
                     recurringSchedule = schedule.recurringSchedule
                     scheduleItems = schedule.scheduleItems.map { it.toMutableList() }
                     additionalProperties = schedule.additionalProperties.toMutableMap()
@@ -7522,6 +7627,27 @@ private constructor(
                 fun doNotInvoice(doNotInvoice: JsonField<Boolean>) = apply {
                     this.doNotInvoice = doNotInvoice
                 }
+
+                /**
+                 * Positive conversion rate from unused quantity units to the invoice currency. Must
+                 * be greater than zero; zero-rate postpaid settlement is not supported. Required
+                 * when adding quantity postpaid commits. Specify invoice amount or both unit_price
+                 * and quantity; the invoice total must equal access quantity times this rate.
+                 */
+                fun quantityToFiatConversionRate(quantityToFiatConversionRate: Double) =
+                    quantityToFiatConversionRate(JsonField.of(quantityToFiatConversionRate))
+
+                /**
+                 * Sets [Builder.quantityToFiatConversionRate] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.quantityToFiatConversionRate] with a well-typed
+                 * [Double] value instead. This method is primarily for setting the field to an
+                 * undocumented or not yet supported value.
+                 */
+                fun quantityToFiatConversionRate(quantityToFiatConversionRate: JsonField<Double>) =
+                    apply {
+                        this.quantityToFiatConversionRate = quantityToFiatConversionRate
+                    }
 
                 /**
                  * Enter the unit price and quantity for the charge or instead only send the amount.
@@ -7600,6 +7726,7 @@ private constructor(
                     Schedule(
                         creditTypeId,
                         doNotInvoice,
+                        quantityToFiatConversionRate,
                         recurringSchedule,
                         (scheduleItems ?: JsonMissing.of()).map { it.toImmutable() },
                         additionalProperties.toMutableMap(),
@@ -7625,6 +7752,7 @@ private constructor(
 
                 creditTypeId()
                 doNotInvoice()
+                quantityToFiatConversionRate()
                 recurringSchedule().ifPresent { it.validate() }
                 scheduleItems().ifPresent { it.forEach { it.validate() } }
                 validated = true
@@ -7648,6 +7776,7 @@ private constructor(
             internal fun validity(): Int =
                 (if (creditTypeId.asKnown().isPresent) 1 else 0) +
                     (if (doNotInvoice.asKnown().isPresent) 1 else 0) +
+                    (if (quantityToFiatConversionRate.asKnown().isPresent) 1 else 0) +
                     (recurringSchedule.asKnown().getOrNull()?.validity() ?: 0) +
                     (scheduleItems.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0)
 
@@ -8769,6 +8898,7 @@ private constructor(
                 return other is Schedule &&
                     creditTypeId == other.creditTypeId &&
                     doNotInvoice == other.doNotInvoice &&
+                    quantityToFiatConversionRate == other.quantityToFiatConversionRate &&
                     recurringSchedule == other.recurringSchedule &&
                     scheduleItems == other.scheduleItems &&
                     additionalProperties == other.additionalProperties
@@ -8778,6 +8908,7 @@ private constructor(
                 Objects.hash(
                     creditTypeId,
                     doNotInvoice,
+                    quantityToFiatConversionRate,
                     recurringSchedule,
                     scheduleItems,
                     additionalProperties,
@@ -8787,7 +8918,7 @@ private constructor(
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "Schedule{creditTypeId=$creditTypeId, doNotInvoice=$doNotInvoice, recurringSchedule=$recurringSchedule, scheduleItems=$scheduleItems, additionalProperties=$additionalProperties}"
+                "Schedule{creditTypeId=$creditTypeId, doNotInvoice=$doNotInvoice, quantityToFiatConversionRate=$quantityToFiatConversionRate, recurringSchedule=$recurringSchedule, scheduleItems=$scheduleItems, additionalProperties=$additionalProperties}"
         }
 
         /** Custom fields to be added eg. { "key1": "value1", "key2": "value2" } */
@@ -14186,6 +14317,7 @@ private constructor(
         private constructor(
             private val creditTypeId: JsonField<String>,
             private val doNotInvoice: JsonField<Boolean>,
+            private val quantityToFiatConversionRate: JsonField<Double>,
             private val recurringSchedule: JsonField<RecurringSchedule>,
             private val scheduleItems: JsonField<List<ScheduleItem>>,
             private val additionalProperties: MutableMap<String, JsonValue>,
@@ -14199,13 +14331,23 @@ private constructor(
                 @JsonProperty("do_not_invoice")
                 @ExcludeMissing
                 doNotInvoice: JsonField<Boolean> = JsonMissing.of(),
+                @JsonProperty("quantity_to_fiat_conversion_rate")
+                @ExcludeMissing
+                quantityToFiatConversionRate: JsonField<Double> = JsonMissing.of(),
                 @JsonProperty("recurring_schedule")
                 @ExcludeMissing
                 recurringSchedule: JsonField<RecurringSchedule> = JsonMissing.of(),
                 @JsonProperty("schedule_items")
                 @ExcludeMissing
                 scheduleItems: JsonField<List<ScheduleItem>> = JsonMissing.of(),
-            ) : this(creditTypeId, doNotInvoice, recurringSchedule, scheduleItems, mutableMapOf())
+            ) : this(
+                creditTypeId,
+                doNotInvoice,
+                quantityToFiatConversionRate,
+                recurringSchedule,
+                scheduleItems,
+                mutableMapOf(),
+            )
 
             /**
              * Defaults to USD (cents) if not passed.
@@ -14223,6 +14365,18 @@ private constructor(
              *   if the server responded with an unexpected value).
              */
             fun doNotInvoice(): Optional<Boolean> = doNotInvoice.getOptional("do_not_invoice")
+
+            /**
+             * Positive conversion rate from unused quantity units to the invoice currency. Must be
+             * greater than zero; zero-rate postpaid settlement is not supported. Required when
+             * adding quantity postpaid commits. Specify invoice amount or both unit_price and
+             * quantity; the invoice total must equal access quantity times this rate.
+             *
+             * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun quantityToFiatConversionRate(): Optional<Double> =
+                quantityToFiatConversionRate.getOptional("quantity_to_fiat_conversion_rate")
 
             /**
              * Enter the unit price and quantity for the charge or instead only send the amount. If
@@ -14263,6 +14417,16 @@ private constructor(
             @JsonProperty("do_not_invoice")
             @ExcludeMissing
             fun _doNotInvoice(): JsonField<Boolean> = doNotInvoice
+
+            /**
+             * Returns the raw JSON value of [quantityToFiatConversionRate].
+             *
+             * Unlike [quantityToFiatConversionRate], this method doesn't throw if the JSON field
+             * has an unexpected type.
+             */
+            @JsonProperty("quantity_to_fiat_conversion_rate")
+            @ExcludeMissing
+            fun _quantityToFiatConversionRate(): JsonField<Double> = quantityToFiatConversionRate
 
             /**
              * Returns the raw JSON value of [recurringSchedule].
@@ -14307,6 +14471,7 @@ private constructor(
 
                 private var creditTypeId: JsonField<String> = JsonMissing.of()
                 private var doNotInvoice: JsonField<Boolean> = JsonMissing.of()
+                private var quantityToFiatConversionRate: JsonField<Double> = JsonMissing.of()
                 private var recurringSchedule: JsonField<RecurringSchedule> = JsonMissing.of()
                 private var scheduleItems: JsonField<MutableList<ScheduleItem>>? = null
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
@@ -14315,6 +14480,7 @@ private constructor(
                 internal fun from(schedule: Schedule) = apply {
                     creditTypeId = schedule.creditTypeId
                     doNotInvoice = schedule.doNotInvoice
+                    quantityToFiatConversionRate = schedule.quantityToFiatConversionRate
                     recurringSchedule = schedule.recurringSchedule
                     scheduleItems = schedule.scheduleItems.map { it.toMutableList() }
                     additionalProperties = schedule.additionalProperties.toMutableMap()
@@ -14350,6 +14516,27 @@ private constructor(
                 fun doNotInvoice(doNotInvoice: JsonField<Boolean>) = apply {
                     this.doNotInvoice = doNotInvoice
                 }
+
+                /**
+                 * Positive conversion rate from unused quantity units to the invoice currency. Must
+                 * be greater than zero; zero-rate postpaid settlement is not supported. Required
+                 * when adding quantity postpaid commits. Specify invoice amount or both unit_price
+                 * and quantity; the invoice total must equal access quantity times this rate.
+                 */
+                fun quantityToFiatConversionRate(quantityToFiatConversionRate: Double) =
+                    quantityToFiatConversionRate(JsonField.of(quantityToFiatConversionRate))
+
+                /**
+                 * Sets [Builder.quantityToFiatConversionRate] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.quantityToFiatConversionRate] with a well-typed
+                 * [Double] value instead. This method is primarily for setting the field to an
+                 * undocumented or not yet supported value.
+                 */
+                fun quantityToFiatConversionRate(quantityToFiatConversionRate: JsonField<Double>) =
+                    apply {
+                        this.quantityToFiatConversionRate = quantityToFiatConversionRate
+                    }
 
                 /**
                  * Enter the unit price and quantity for the charge or instead only send the amount.
@@ -14428,6 +14615,7 @@ private constructor(
                     Schedule(
                         creditTypeId,
                         doNotInvoice,
+                        quantityToFiatConversionRate,
                         recurringSchedule,
                         (scheduleItems ?: JsonMissing.of()).map { it.toImmutable() },
                         additionalProperties.toMutableMap(),
@@ -14453,6 +14641,7 @@ private constructor(
 
                 creditTypeId()
                 doNotInvoice()
+                quantityToFiatConversionRate()
                 recurringSchedule().ifPresent { it.validate() }
                 scheduleItems().ifPresent { it.forEach { it.validate() } }
                 validated = true
@@ -14476,6 +14665,7 @@ private constructor(
             internal fun validity(): Int =
                 (if (creditTypeId.asKnown().isPresent) 1 else 0) +
                     (if (doNotInvoice.asKnown().isPresent) 1 else 0) +
+                    (if (quantityToFiatConversionRate.asKnown().isPresent) 1 else 0) +
                     (recurringSchedule.asKnown().getOrNull()?.validity() ?: 0) +
                     (scheduleItems.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0)
 
@@ -15597,6 +15787,7 @@ private constructor(
                 return other is Schedule &&
                     creditTypeId == other.creditTypeId &&
                     doNotInvoice == other.doNotInvoice &&
+                    quantityToFiatConversionRate == other.quantityToFiatConversionRate &&
                     recurringSchedule == other.recurringSchedule &&
                     scheduleItems == other.scheduleItems &&
                     additionalProperties == other.additionalProperties
@@ -15606,6 +15797,7 @@ private constructor(
                 Objects.hash(
                     creditTypeId,
                     doNotInvoice,
+                    quantityToFiatConversionRate,
                     recurringSchedule,
                     scheduleItems,
                     additionalProperties,
@@ -15615,7 +15807,7 @@ private constructor(
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "Schedule{creditTypeId=$creditTypeId, doNotInvoice=$doNotInvoice, recurringSchedule=$recurringSchedule, scheduleItems=$scheduleItems, additionalProperties=$additionalProperties}"
+                "Schedule{creditTypeId=$creditTypeId, doNotInvoice=$doNotInvoice, quantityToFiatConversionRate=$quantityToFiatConversionRate, recurringSchedule=$recurringSchedule, scheduleItems=$scheduleItems, additionalProperties=$additionalProperties}"
         }
 
         /** Custom fields to be added eg. { "key1": "value1", "key2": "value2" } */

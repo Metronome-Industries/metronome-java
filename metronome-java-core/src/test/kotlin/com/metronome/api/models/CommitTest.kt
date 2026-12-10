@@ -148,6 +148,7 @@ internal class CommitTest {
                 )
                 .subscriptionConfig(
                     Commit.SubscriptionConfig.builder()
+                        .accessPolicy(Commit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID)
                         .allocation(Commit.SubscriptionConfig.Allocation.INDIVIDUAL)
                         .applySeatIncreaseConfig(
                             Commit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -302,6 +303,7 @@ internal class CommitTest {
         assertThat(commit.subscriptionConfig())
             .contains(
                 Commit.SubscriptionConfig.builder()
+                    .accessPolicy(Commit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID)
                     .allocation(Commit.SubscriptionConfig.Allocation.INDIVIDUAL)
                     .applySeatIncreaseConfig(
                         Commit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -451,6 +453,7 @@ internal class CommitTest {
                 )
                 .subscriptionConfig(
                     Commit.SubscriptionConfig.builder()
+                        .accessPolicy(Commit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID)
                         .allocation(Commit.SubscriptionConfig.Allocation.INDIVIDUAL)
                         .applySeatIncreaseConfig(
                             Commit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()

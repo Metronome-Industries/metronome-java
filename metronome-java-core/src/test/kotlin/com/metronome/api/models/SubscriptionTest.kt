@@ -92,6 +92,13 @@ internal class SubscriptionTest {
                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                 .name("name")
+                .paidQuantity(0.0)
+                .paymentGateConfig(
+                    Subscription.PaymentGateConfig.builder()
+                        .paymentGateType(Subscription.PaymentGateConfig.PaymentGateType.STRIPE)
+                        .taxType(Subscription.PaymentGateConfig.TaxType.NONE)
+                        .build()
+                )
                 .productCustomFields(
                     Subscription.ProductCustomFields.builder()
                         .putAdditionalProperty("foo", JsonValue.from("string"))
@@ -100,6 +107,7 @@ internal class SubscriptionTest {
                 .seatConfig(
                     Subscription.SeatConfig.builder().seatGroupKey("seat_group_key").build()
                 )
+                .status(Subscription.Status.NOT_STARTED)
                 .build()
 
         assertThat(subscription.billingPeriods())
@@ -189,6 +197,14 @@ internal class SubscriptionTest {
             .contains(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
         assertThat(subscription.fiatCreditTypeId()).contains("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
         assertThat(subscription.name()).contains("name")
+        assertThat(subscription.paidQuantity()).contains(0.0)
+        assertThat(subscription.paymentGateConfig())
+            .contains(
+                Subscription.PaymentGateConfig.builder()
+                    .paymentGateType(Subscription.PaymentGateConfig.PaymentGateType.STRIPE)
+                    .taxType(Subscription.PaymentGateConfig.TaxType.NONE)
+                    .build()
+            )
         assertThat(subscription.productCustomFields())
             .contains(
                 Subscription.ProductCustomFields.builder()
@@ -197,6 +213,7 @@ internal class SubscriptionTest {
             )
         assertThat(subscription.seatConfig())
             .contains(Subscription.SeatConfig.builder().seatGroupKey("seat_group_key").build())
+        assertThat(subscription.status()).contains(Subscription.Status.NOT_STARTED)
     }
 
     @Test
@@ -281,6 +298,13 @@ internal class SubscriptionTest {
                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                 .name("name")
+                .paidQuantity(0.0)
+                .paymentGateConfig(
+                    Subscription.PaymentGateConfig.builder()
+                        .paymentGateType(Subscription.PaymentGateConfig.PaymentGateType.STRIPE)
+                        .taxType(Subscription.PaymentGateConfig.TaxType.NONE)
+                        .build()
+                )
                 .productCustomFields(
                     Subscription.ProductCustomFields.builder()
                         .putAdditionalProperty("foo", JsonValue.from("string"))
@@ -289,6 +313,7 @@ internal class SubscriptionTest {
                 .seatConfig(
                     Subscription.SeatConfig.builder().seatGroupKey("seat_group_key").build()
                 )
+                .status(Subscription.Status.NOT_STARTED)
                 .build()
 
         val roundtrippedSubscription =

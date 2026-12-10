@@ -258,6 +258,10 @@ internal class ProGuardCompatibilityTest {
                                         )
                                         .subscriptionConfig(
                                             Commit.SubscriptionConfig.builder()
+                                                .accessPolicy(
+                                                    Commit.SubscriptionConfig.AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     Commit.SubscriptionConfig.Allocation.INDIVIDUAL
                                                 )
@@ -601,6 +605,10 @@ internal class ProGuardCompatibilityTest {
                                         )
                                         .subscriptionConfig(
                                             Credit.SubscriptionConfig.builder()
+                                                .accessPolicy(
+                                                    Credit.SubscriptionConfig.AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     Credit.SubscriptionConfig.Allocation.INDIVIDUAL
                                                 )
@@ -643,8 +651,7 @@ internal class ProGuardCompatibilityTest {
                                                 .CustomerBillingProviderConfiguration
                                                 .Configuration
                                                 .builder()
-                                                .awsCustomerAccountId("aws_customer_account_id")
-                                                .awsLicenseArn("aws_license_arn")
+                                                .putAdditionalProperty("foo", JsonValue.from("bar"))
                                                 .build()
                                         )
                                         .customerId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -1095,6 +1102,10 @@ internal class ProGuardCompatibilityTest {
                                                 .subscriptionId(
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
+                                                .accessPolicy(
+                                                    RecurringCommitSubscriptionConfig.AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .build()
                                         )
                                         .build()
@@ -1259,6 +1270,10 @@ internal class ProGuardCompatibilityTest {
                                                 )
                                                 .subscriptionId(
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                                )
+                                                .accessPolicy(
+                                                    RecurringCommitSubscriptionConfig.AccessPolicy
+                                                        .BILLING_PERIOD_PAID
                                                 )
                                                 .build()
                                         )
@@ -1459,6 +1474,18 @@ internal class ProGuardCompatibilityTest {
                                         )
                                         .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .name("name")
+                                        .paidQuantity(0.0)
+                                        .paymentGateConfig(
+                                            Subscription.PaymentGateConfig.builder()
+                                                .paymentGateType(
+                                                    Subscription.PaymentGateConfig.PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    Subscription.PaymentGateConfig.TaxType.NONE
+                                                )
+                                                .build()
+                                        )
                                         .productCustomFields(
                                             Subscription.ProductCustomFields.builder()
                                                 .putAdditionalProperty(
@@ -1472,6 +1499,7 @@ internal class ProGuardCompatibilityTest {
                                                 .seatGroupKey("seat_group_key")
                                                 .build()
                                         )
+                                        .status(Subscription.Status.NOT_STARTED)
                                         .build()
                                 )
                                 .uniquenessKey("x")
@@ -1629,6 +1657,9 @@ internal class ProGuardCompatibilityTest {
                     )
                     .subscriptionConfig(
                         Commit.SubscriptionConfig.builder()
+                            .accessPolicy(
+                                Commit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                            )
                             .allocation(Commit.SubscriptionConfig.Allocation.INDIVIDUAL)
                             .applySeatIncreaseConfig(
                                 Commit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()

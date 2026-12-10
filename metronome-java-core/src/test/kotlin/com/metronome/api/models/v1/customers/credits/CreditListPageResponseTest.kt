@@ -127,6 +127,9 @@ internal class CreditListPageResponseTest {
                         )
                         .subscriptionConfig(
                             Credit.SubscriptionConfig.builder()
+                                .accessPolicy(
+                                    Credit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                                )
                                 .allocation(Credit.SubscriptionConfig.Allocation.INDIVIDUAL)
                                 .applySeatIncreaseConfig(
                                     Credit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -244,6 +247,9 @@ internal class CreditListPageResponseTest {
                     )
                     .subscriptionConfig(
                         Credit.SubscriptionConfig.builder()
+                            .accessPolicy(
+                                Credit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                            )
                             .allocation(Credit.SubscriptionConfig.Allocation.INDIVIDUAL)
                             .applySeatIncreaseConfig(
                                 Credit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -371,6 +377,9 @@ internal class CreditListPageResponseTest {
                         )
                         .subscriptionConfig(
                             Credit.SubscriptionConfig.builder()
+                                .accessPolicy(
+                                    Credit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                                )
                                 .allocation(Credit.SubscriptionConfig.Allocation.INDIVIDUAL)
                                 .applySeatIncreaseConfig(
                                     Credit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()

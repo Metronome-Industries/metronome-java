@@ -3956,6 +3956,7 @@ private constructor(
             private val creditType: JsonField<CreditTypeData>,
             private val doNotInvoice: JsonField<Boolean>,
             private val scheduleItems: JsonField<List<ScheduleItem>>,
+            private val quantityToFiatConversionRate: JsonField<Double>,
             private val additionalProperties: MutableMap<String, JsonValue>,
         ) {
 
@@ -3970,7 +3971,16 @@ private constructor(
                 @JsonProperty("schedule_items")
                 @ExcludeMissing
                 scheduleItems: JsonField<List<ScheduleItem>> = JsonMissing.of(),
-            ) : this(creditType, doNotInvoice, scheduleItems, mutableMapOf())
+                @JsonProperty("quantity_to_fiat_conversion_rate")
+                @ExcludeMissing
+                quantityToFiatConversionRate: JsonField<Double> = JsonMissing.of(),
+            ) : this(
+                creditType,
+                doNotInvoice,
+                scheduleItems,
+                quantityToFiatConversionRate,
+                mutableMapOf(),
+            )
 
             /**
              * @throws MetronomeInvalidDataException if the JSON field has an unexpected type or is
@@ -3994,6 +4004,16 @@ private constructor(
              *   value).
              */
             fun scheduleItems(): List<ScheduleItem> = scheduleItems.getRequired("schedule_items")
+
+            /**
+             * Fiat minor units (for example, USD cents) charged per unused native unit of a
+             * quantity-based postpaid commit.
+             *
+             * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun quantityToFiatConversionRate(): Optional<Double> =
+                quantityToFiatConversionRate.getOptional("quantity_to_fiat_conversion_rate")
 
             /**
              * Returns the raw JSON value of [creditType].
@@ -4024,6 +4044,16 @@ private constructor(
             @JsonProperty("schedule_items")
             @ExcludeMissing
             fun _scheduleItems(): JsonField<List<ScheduleItem>> = scheduleItems
+
+            /**
+             * Returns the raw JSON value of [quantityToFiatConversionRate].
+             *
+             * Unlike [quantityToFiatConversionRate], this method doesn't throw if the JSON field
+             * has an unexpected type.
+             */
+            @JsonProperty("quantity_to_fiat_conversion_rate")
+            @ExcludeMissing
+            fun _quantityToFiatConversionRate(): JsonField<Double> = quantityToFiatConversionRate
 
             @JsonAnySetter
             private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -4058,6 +4088,7 @@ private constructor(
                 private var creditType: JsonField<CreditTypeData>? = null
                 private var doNotInvoice: JsonField<Boolean>? = null
                 private var scheduleItems: JsonField<MutableList<ScheduleItem>>? = null
+                private var quantityToFiatConversionRate: JsonField<Double> = JsonMissing.of()
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
                 @JvmSynthetic
@@ -4065,6 +4096,7 @@ private constructor(
                     creditType = invoiceSchedule.creditType
                     doNotInvoice = invoiceSchedule.doNotInvoice
                     scheduleItems = invoiceSchedule.scheduleItems.map { it.toMutableList() }
+                    quantityToFiatConversionRate = invoiceSchedule.quantityToFiatConversionRate
                     additionalProperties = invoiceSchedule.additionalProperties.toMutableMap()
                 }
 
@@ -4121,6 +4153,25 @@ private constructor(
                         }
                 }
 
+                /**
+                 * Fiat minor units (for example, USD cents) charged per unused native unit of a
+                 * quantity-based postpaid commit.
+                 */
+                fun quantityToFiatConversionRate(quantityToFiatConversionRate: Double) =
+                    quantityToFiatConversionRate(JsonField.of(quantityToFiatConversionRate))
+
+                /**
+                 * Sets [Builder.quantityToFiatConversionRate] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.quantityToFiatConversionRate] with a well-typed
+                 * [Double] value instead. This method is primarily for setting the field to an
+                 * undocumented or not yet supported value.
+                 */
+                fun quantityToFiatConversionRate(quantityToFiatConversionRate: JsonField<Double>) =
+                    apply {
+                        this.quantityToFiatConversionRate = quantityToFiatConversionRate
+                    }
+
                 fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                     this.additionalProperties.clear()
                     putAllAdditionalProperties(additionalProperties)
@@ -4162,6 +4213,7 @@ private constructor(
                         checkRequired("creditType", creditType),
                         checkRequired("doNotInvoice", doNotInvoice),
                         checkRequired("scheduleItems", scheduleItems).map { it.toImmutable() },
+                        quantityToFiatConversionRate,
                         additionalProperties.toMutableMap(),
                     )
             }
@@ -4186,6 +4238,7 @@ private constructor(
                 creditType().validate()
                 doNotInvoice()
                 scheduleItems().forEach { it.validate() }
+                quantityToFiatConversionRate()
                 validated = true
             }
 
@@ -4207,7 +4260,8 @@ private constructor(
             internal fun validity(): Int =
                 (creditType.asKnown().getOrNull()?.validity() ?: 0) +
                     (if (doNotInvoice.asKnown().isPresent) 1 else 0) +
-                    (scheduleItems.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0)
+                    (scheduleItems.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+                    (if (quantityToFiatConversionRate.asKnown().isPresent) 1 else 0)
 
             class ScheduleItem
             @JsonCreator(mode = JsonCreator.Mode.DISABLED)
@@ -4889,17 +4943,24 @@ private constructor(
                     creditType == other.creditType &&
                     doNotInvoice == other.doNotInvoice &&
                     scheduleItems == other.scheduleItems &&
+                    quantityToFiatConversionRate == other.quantityToFiatConversionRate &&
                     additionalProperties == other.additionalProperties
             }
 
             private val hashCode: Int by lazy {
-                Objects.hash(creditType, doNotInvoice, scheduleItems, additionalProperties)
+                Objects.hash(
+                    creditType,
+                    doNotInvoice,
+                    scheduleItems,
+                    quantityToFiatConversionRate,
+                    additionalProperties,
+                )
             }
 
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "InvoiceSchedule{creditType=$creditType, doNotInvoice=$doNotInvoice, scheduleItems=$scheduleItems, additionalProperties=$additionalProperties}"
+                "InvoiceSchedule{creditType=$creditType, doNotInvoice=$doNotInvoice, scheduleItems=$scheduleItems, quantityToFiatConversionRate=$quantityToFiatConversionRate, additionalProperties=$additionalProperties}"
         }
 
         class RateType @JsonCreator private constructor(private val value: JsonField<String>) :
@@ -8494,6 +8555,7 @@ private constructor(
         private constructor(
             private val creditType: JsonField<CreditTypeData>,
             private val scheduleItems: JsonField<List<ScheduleItem>>,
+            private val quantityToFiatConversionRate: JsonField<Double>,
             private val additionalProperties: MutableMap<String, JsonValue>,
         ) {
 
@@ -8505,7 +8567,10 @@ private constructor(
                 @JsonProperty("schedule_items")
                 @ExcludeMissing
                 scheduleItems: JsonField<List<ScheduleItem>> = JsonMissing.of(),
-            ) : this(creditType, scheduleItems, mutableMapOf())
+                @JsonProperty("quantity_to_fiat_conversion_rate")
+                @ExcludeMissing
+                quantityToFiatConversionRate: JsonField<Double> = JsonMissing.of(),
+            ) : this(creditType, scheduleItems, quantityToFiatConversionRate, mutableMapOf())
 
             /**
              * @throws MetronomeInvalidDataException if the JSON field has an unexpected type or is
@@ -8520,6 +8585,16 @@ private constructor(
              *   value).
              */
             fun scheduleItems(): List<ScheduleItem> = scheduleItems.getRequired("schedule_items")
+
+            /**
+             * Fiat minor units (for example, USD cents) charged per unused native unit of a
+             * quantity-based postpaid commit.
+             *
+             * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun quantityToFiatConversionRate(): Optional<Double> =
+                quantityToFiatConversionRate.getOptional("quantity_to_fiat_conversion_rate")
 
             /**
              * Returns the raw JSON value of [creditType].
@@ -8540,6 +8615,16 @@ private constructor(
             @JsonProperty("schedule_items")
             @ExcludeMissing
             fun _scheduleItems(): JsonField<List<ScheduleItem>> = scheduleItems
+
+            /**
+             * Returns the raw JSON value of [quantityToFiatConversionRate].
+             *
+             * Unlike [quantityToFiatConversionRate], this method doesn't throw if the JSON field
+             * has an unexpected type.
+             */
+            @JsonProperty("quantity_to_fiat_conversion_rate")
+            @ExcludeMissing
+            fun _quantityToFiatConversionRate(): JsonField<Double> = quantityToFiatConversionRate
 
             @JsonAnySetter
             private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -8572,12 +8657,14 @@ private constructor(
 
                 private var creditType: JsonField<CreditTypeData>? = null
                 private var scheduleItems: JsonField<MutableList<ScheduleItem>>? = null
+                private var quantityToFiatConversionRate: JsonField<Double> = JsonMissing.of()
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
                 @JvmSynthetic
                 internal fun from(schedule: Schedule) = apply {
                     creditType = schedule.creditType
                     scheduleItems = schedule.scheduleItems.map { it.toMutableList() }
+                    quantityToFiatConversionRate = schedule.quantityToFiatConversionRate
                     additionalProperties = schedule.additionalProperties.toMutableMap()
                 }
 
@@ -8620,6 +8707,25 @@ private constructor(
                         }
                 }
 
+                /**
+                 * Fiat minor units (for example, USD cents) charged per unused native unit of a
+                 * quantity-based postpaid commit.
+                 */
+                fun quantityToFiatConversionRate(quantityToFiatConversionRate: Double) =
+                    quantityToFiatConversionRate(JsonField.of(quantityToFiatConversionRate))
+
+                /**
+                 * Sets [Builder.quantityToFiatConversionRate] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.quantityToFiatConversionRate] with a well-typed
+                 * [Double] value instead. This method is primarily for setting the field to an
+                 * undocumented or not yet supported value.
+                 */
+                fun quantityToFiatConversionRate(quantityToFiatConversionRate: JsonField<Double>) =
+                    apply {
+                        this.quantityToFiatConversionRate = quantityToFiatConversionRate
+                    }
+
                 fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                     this.additionalProperties.clear()
                     putAllAdditionalProperties(additionalProperties)
@@ -8659,6 +8765,7 @@ private constructor(
                     Schedule(
                         checkRequired("creditType", creditType),
                         checkRequired("scheduleItems", scheduleItems).map { it.toImmutable() },
+                        quantityToFiatConversionRate,
                         additionalProperties.toMutableMap(),
                     )
             }
@@ -8682,6 +8789,7 @@ private constructor(
 
                 creditType().validate()
                 scheduleItems().forEach { it.validate() }
+                quantityToFiatConversionRate()
                 validated = true
             }
 
@@ -8702,7 +8810,8 @@ private constructor(
             @JvmSynthetic
             internal fun validity(): Int =
                 (creditType.asKnown().getOrNull()?.validity() ?: 0) +
-                    (scheduleItems.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0)
+                    (scheduleItems.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
+                    (if (quantityToFiatConversionRate.asKnown().isPresent) 1 else 0)
 
             class ScheduleItem
             @JsonCreator(mode = JsonCreator.Mode.DISABLED)
@@ -9383,17 +9492,23 @@ private constructor(
                 return other is Schedule &&
                     creditType == other.creditType &&
                     scheduleItems == other.scheduleItems &&
+                    quantityToFiatConversionRate == other.quantityToFiatConversionRate &&
                     additionalProperties == other.additionalProperties
             }
 
             private val hashCode: Int by lazy {
-                Objects.hash(creditType, scheduleItems, additionalProperties)
+                Objects.hash(
+                    creditType,
+                    scheduleItems,
+                    quantityToFiatConversionRate,
+                    additionalProperties,
+                )
             }
 
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "Schedule{creditType=$creditType, scheduleItems=$scheduleItems, additionalProperties=$additionalProperties}"
+                "Schedule{creditType=$creditType, scheduleItems=$scheduleItems, quantityToFiatConversionRate=$quantityToFiatConversionRate, additionalProperties=$additionalProperties}"
         }
 
         /** Custom fields to be added eg. { "key1": "value1", "key2": "value2" } */
@@ -18282,6 +18397,7 @@ private constructor(
             private val allocation: JsonField<Allocation>,
             private val applySeatIncreaseConfig: JsonField<ApplySeatIncreaseConfig>,
             private val subscriptionTemplateId: JsonField<String>,
+            private val accessPolicy: JsonField<AccessPolicy>,
             private val additionalProperties: MutableMap<String, JsonValue>,
         ) {
 
@@ -18296,7 +18412,16 @@ private constructor(
                 @JsonProperty("subscription_template_id")
                 @ExcludeMissing
                 subscriptionTemplateId: JsonField<String> = JsonMissing.of(),
-            ) : this(allocation, applySeatIncreaseConfig, subscriptionTemplateId, mutableMapOf())
+                @JsonProperty("access_policy")
+                @ExcludeMissing
+                accessPolicy: JsonField<AccessPolicy> = JsonMissing.of(),
+            ) : this(
+                allocation,
+                applySeatIncreaseConfig,
+                subscriptionTemplateId,
+                accessPolicy,
+                mutableMapOf(),
+            )
 
             /**
              * @throws MetronomeInvalidDataException if the JSON field has an unexpected type or is
@@ -18320,6 +18445,17 @@ private constructor(
              */
             fun subscriptionTemplateId(): String =
                 subscriptionTemplateId.getRequired("subscription_template_id")
+
+            /**
+             * Controls when a customer can access recurring commit or credit child balances when
+             * the subscription is payment-gated. `BILLING_PERIOD_PAID` releases each balance after
+             * payment for its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all
+             * balances after the first payment.
+             *
+             * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun accessPolicy(): Optional<AccessPolicy> = accessPolicy.getOptional("access_policy")
 
             /**
              * Returns the raw JSON value of [allocation].
@@ -18351,6 +18487,16 @@ private constructor(
             @JsonProperty("subscription_template_id")
             @ExcludeMissing
             fun _subscriptionTemplateId(): JsonField<String> = subscriptionTemplateId
+
+            /**
+             * Returns the raw JSON value of [accessPolicy].
+             *
+             * Unlike [accessPolicy], this method doesn't throw if the JSON field has an unexpected
+             * type.
+             */
+            @JsonProperty("access_policy")
+            @ExcludeMissing
+            fun _accessPolicy(): JsonField<AccessPolicy> = accessPolicy
 
             @JsonAnySetter
             private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -18385,6 +18531,7 @@ private constructor(
                 private var allocation: JsonField<Allocation>? = null
                 private var applySeatIncreaseConfig: JsonField<ApplySeatIncreaseConfig>? = null
                 private var subscriptionTemplateId: JsonField<String>? = null
+                private var accessPolicy: JsonField<AccessPolicy> = JsonMissing.of()
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
                 @JvmSynthetic
@@ -18392,6 +18539,7 @@ private constructor(
                     allocation = subscriptionConfig.allocation
                     applySeatIncreaseConfig = subscriptionConfig.applySeatIncreaseConfig
                     subscriptionTemplateId = subscriptionConfig.subscriptionTemplateId
+                    accessPolicy = subscriptionConfig.accessPolicy
                     additionalProperties = subscriptionConfig.additionalProperties.toMutableMap()
                 }
 
@@ -18436,6 +18584,26 @@ private constructor(
                     this.subscriptionTemplateId = subscriptionTemplateId
                 }
 
+                /**
+                 * Controls when a customer can access recurring commit or credit child balances
+                 * when the subscription is payment-gated. `BILLING_PERIOD_PAID` releases each
+                 * balance after payment for its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY`
+                 * releases all balances after the first payment.
+                 */
+                fun accessPolicy(accessPolicy: AccessPolicy) =
+                    accessPolicy(JsonField.of(accessPolicy))
+
+                /**
+                 * Sets [Builder.accessPolicy] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.accessPolicy] with a well-typed [AccessPolicy]
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun accessPolicy(accessPolicy: JsonField<AccessPolicy>) = apply {
+                    this.accessPolicy = accessPolicy
+                }
+
                 fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                     this.additionalProperties.clear()
                     putAllAdditionalProperties(additionalProperties)
@@ -18477,6 +18645,7 @@ private constructor(
                         checkRequired("allocation", allocation),
                         checkRequired("applySeatIncreaseConfig", applySeatIncreaseConfig),
                         checkRequired("subscriptionTemplateId", subscriptionTemplateId),
+                        accessPolicy,
                         additionalProperties.toMutableMap(),
                     )
             }
@@ -18501,6 +18670,7 @@ private constructor(
                 allocation().validate()
                 applySeatIncreaseConfig().validate()
                 subscriptionTemplateId()
+                accessPolicy().ifPresent { it.validate() }
                 validated = true
             }
 
@@ -18522,7 +18692,8 @@ private constructor(
             internal fun validity(): Int =
                 (allocation.asKnown().getOrNull()?.validity() ?: 0) +
                     (applySeatIncreaseConfig.asKnown().getOrNull()?.validity() ?: 0) +
-                    (if (subscriptionTemplateId.asKnown().isPresent) 1 else 0)
+                    (if (subscriptionTemplateId.asKnown().isPresent) 1 else 0) +
+                    (accessPolicy.asKnown().getOrNull()?.validity() ?: 0)
 
             class Allocation
             @JsonCreator
@@ -18849,6 +19020,156 @@ private constructor(
                     "ApplySeatIncreaseConfig{isProrated=$isProrated, additionalProperties=$additionalProperties}"
             }
 
+            /**
+             * Controls when a customer can access recurring commit or credit child balances when
+             * the subscription is payment-gated. `BILLING_PERIOD_PAID` releases each balance after
+             * payment for its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all
+             * balances after the first payment.
+             */
+            class AccessPolicy
+            @JsonCreator
+            private constructor(private val value: JsonField<String>) : Enum {
+
+                /**
+                 * Returns this class instance's raw value.
+                 *
+                 * This is usually only useful if this instance was deserialized from data that
+                 * doesn't match any known member, and you want to know that value. For example, if
+                 * the SDK is on an older version than the API, then the API may respond with new
+                 * members that the SDK is unaware of.
+                 */
+                @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+                companion object {
+
+                    @JvmField val BILLING_PERIOD_PAID = of("BILLING_PERIOD_PAID")
+
+                    @JvmField
+                    val INITIAL_BILLING_PERIOD_PAID_ONLY = of("INITIAL_BILLING_PERIOD_PAID_ONLY")
+
+                    @JvmStatic fun of(value: String) = AccessPolicy(JsonField.of(value))
+                }
+
+                /** An enum containing [AccessPolicy]'s known values. */
+                enum class Known {
+                    BILLING_PERIOD_PAID,
+                    INITIAL_BILLING_PERIOD_PAID_ONLY,
+                }
+
+                /**
+                 * An enum containing [AccessPolicy]'s known values, as well as an [_UNKNOWN]
+                 * member.
+                 *
+                 * An instance of [AccessPolicy] can contain an unknown value in a couple of cases:
+                 * - It was deserialized from data that doesn't match any known member. For example,
+                 *   if the SDK is on an older version than the API, then the API may respond with
+                 *   new members that the SDK is unaware of.
+                 * - It was constructed with an arbitrary value using the [of] method.
+                 */
+                enum class Value {
+                    BILLING_PERIOD_PAID,
+                    INITIAL_BILLING_PERIOD_PAID_ONLY,
+                    /**
+                     * An enum member indicating that [AccessPolicy] was instantiated with an
+                     * unknown value.
+                     */
+                    _UNKNOWN,
+                }
+
+                /**
+                 * Returns an enum member corresponding to this class instance's value, or
+                 * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+                 *
+                 * Use the [known] method instead if you're certain the value is always known or if
+                 * you want to throw for the unknown case.
+                 */
+                fun value(): Value =
+                    when (this) {
+                        BILLING_PERIOD_PAID -> Value.BILLING_PERIOD_PAID
+                        INITIAL_BILLING_PERIOD_PAID_ONLY -> Value.INITIAL_BILLING_PERIOD_PAID_ONLY
+                        else -> Value._UNKNOWN
+                    }
+
+                /**
+                 * Returns an enum member corresponding to this class instance's value.
+                 *
+                 * Use the [value] method instead if you're uncertain the value is always known and
+                 * don't want to throw for the unknown case.
+                 *
+                 * @throws MetronomeInvalidDataException if this class instance's value is a not a
+                 *   known member.
+                 */
+                fun known(): Known =
+                    when (this) {
+                        BILLING_PERIOD_PAID -> Known.BILLING_PERIOD_PAID
+                        INITIAL_BILLING_PERIOD_PAID_ONLY -> Known.INITIAL_BILLING_PERIOD_PAID_ONLY
+                        else -> throw MetronomeInvalidDataException("Unknown AccessPolicy: $value")
+                    }
+
+                /**
+                 * Returns this class instance's primitive wire representation.
+                 *
+                 * This differs from the [toString] method because that method is primarily for
+                 * debugging and generally doesn't throw.
+                 *
+                 * @throws MetronomeInvalidDataException if this class instance's value does not
+                 *   have the expected primitive type.
+                 */
+                fun asString(): String =
+                    _value().asString().orElseThrow {
+                        MetronomeInvalidDataException("Value is not a String")
+                    }
+
+                private var validated: Boolean = false
+
+                /**
+                 * Validates that the types of all values in this object match their expected types
+                 * recursively.
+                 *
+                 * This method is _not_ forwards compatible with new types from the API for existing
+                 * fields.
+                 *
+                 * @throws MetronomeInvalidDataException if any value type in this object doesn't
+                 *   match its expected type.
+                 */
+                fun validate(): AccessPolicy = apply {
+                    if (validated) {
+                        return@apply
+                    }
+
+                    known()
+                    validated = true
+                }
+
+                fun isValid(): Boolean =
+                    try {
+                        validate()
+                        true
+                    } catch (e: MetronomeInvalidDataException) {
+                        false
+                    }
+
+                /**
+                 * Returns a score indicating how many valid values are contained in this object
+                 * recursively.
+                 *
+                 * Used for best match union deserialization.
+                 */
+                @JvmSynthetic internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                override fun equals(other: Any?): Boolean {
+                    if (this === other) {
+                        return true
+                    }
+
+                    return other is AccessPolicy && value == other.value
+                }
+
+                override fun hashCode() = value.hashCode()
+
+                override fun toString() = value.toString()
+            }
+
             override fun equals(other: Any?): Boolean {
                 if (this === other) {
                     return true
@@ -18858,6 +19179,7 @@ private constructor(
                     allocation == other.allocation &&
                     applySeatIncreaseConfig == other.applySeatIncreaseConfig &&
                     subscriptionTemplateId == other.subscriptionTemplateId &&
+                    accessPolicy == other.accessPolicy &&
                     additionalProperties == other.additionalProperties
             }
 
@@ -18866,6 +19188,7 @@ private constructor(
                     allocation,
                     applySeatIncreaseConfig,
                     subscriptionTemplateId,
+                    accessPolicy,
                     additionalProperties,
                 )
             }
@@ -18873,7 +19196,7 @@ private constructor(
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "SubscriptionConfig{allocation=$allocation, applySeatIncreaseConfig=$applySeatIncreaseConfig, subscriptionTemplateId=$subscriptionTemplateId, additionalProperties=$additionalProperties}"
+                "SubscriptionConfig{allocation=$allocation, applySeatIncreaseConfig=$applySeatIncreaseConfig, subscriptionTemplateId=$subscriptionTemplateId, accessPolicy=$accessPolicy, additionalProperties=$additionalProperties}"
         }
 
         override fun equals(other: Any?): Boolean {
@@ -22819,6 +23142,7 @@ private constructor(
             private val allocation: JsonField<Allocation>,
             private val applySeatIncreaseConfig: JsonField<ApplySeatIncreaseConfig>,
             private val subscriptionTemplateId: JsonField<String>,
+            private val accessPolicy: JsonField<AccessPolicy>,
             private val additionalProperties: MutableMap<String, JsonValue>,
         ) {
 
@@ -22833,7 +23157,16 @@ private constructor(
                 @JsonProperty("subscription_template_id")
                 @ExcludeMissing
                 subscriptionTemplateId: JsonField<String> = JsonMissing.of(),
-            ) : this(allocation, applySeatIncreaseConfig, subscriptionTemplateId, mutableMapOf())
+                @JsonProperty("access_policy")
+                @ExcludeMissing
+                accessPolicy: JsonField<AccessPolicy> = JsonMissing.of(),
+            ) : this(
+                allocation,
+                applySeatIncreaseConfig,
+                subscriptionTemplateId,
+                accessPolicy,
+                mutableMapOf(),
+            )
 
             /**
              * @throws MetronomeInvalidDataException if the JSON field has an unexpected type or is
@@ -22857,6 +23190,17 @@ private constructor(
              */
             fun subscriptionTemplateId(): String =
                 subscriptionTemplateId.getRequired("subscription_template_id")
+
+            /**
+             * Controls when a customer can access recurring commit or credit child balances when
+             * the subscription is payment-gated. `BILLING_PERIOD_PAID` releases each balance after
+             * payment for its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all
+             * balances after the first payment.
+             *
+             * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun accessPolicy(): Optional<AccessPolicy> = accessPolicy.getOptional("access_policy")
 
             /**
              * Returns the raw JSON value of [allocation].
@@ -22888,6 +23232,16 @@ private constructor(
             @JsonProperty("subscription_template_id")
             @ExcludeMissing
             fun _subscriptionTemplateId(): JsonField<String> = subscriptionTemplateId
+
+            /**
+             * Returns the raw JSON value of [accessPolicy].
+             *
+             * Unlike [accessPolicy], this method doesn't throw if the JSON field has an unexpected
+             * type.
+             */
+            @JsonProperty("access_policy")
+            @ExcludeMissing
+            fun _accessPolicy(): JsonField<AccessPolicy> = accessPolicy
 
             @JsonAnySetter
             private fun putAdditionalProperty(key: String, value: JsonValue) {
@@ -22922,6 +23276,7 @@ private constructor(
                 private var allocation: JsonField<Allocation>? = null
                 private var applySeatIncreaseConfig: JsonField<ApplySeatIncreaseConfig>? = null
                 private var subscriptionTemplateId: JsonField<String>? = null
+                private var accessPolicy: JsonField<AccessPolicy> = JsonMissing.of()
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
                 @JvmSynthetic
@@ -22929,6 +23284,7 @@ private constructor(
                     allocation = subscriptionConfig.allocation
                     applySeatIncreaseConfig = subscriptionConfig.applySeatIncreaseConfig
                     subscriptionTemplateId = subscriptionConfig.subscriptionTemplateId
+                    accessPolicy = subscriptionConfig.accessPolicy
                     additionalProperties = subscriptionConfig.additionalProperties.toMutableMap()
                 }
 
@@ -22973,6 +23329,26 @@ private constructor(
                     this.subscriptionTemplateId = subscriptionTemplateId
                 }
 
+                /**
+                 * Controls when a customer can access recurring commit or credit child balances
+                 * when the subscription is payment-gated. `BILLING_PERIOD_PAID` releases each
+                 * balance after payment for its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY`
+                 * releases all balances after the first payment.
+                 */
+                fun accessPolicy(accessPolicy: AccessPolicy) =
+                    accessPolicy(JsonField.of(accessPolicy))
+
+                /**
+                 * Sets [Builder.accessPolicy] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.accessPolicy] with a well-typed [AccessPolicy]
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun accessPolicy(accessPolicy: JsonField<AccessPolicy>) = apply {
+                    this.accessPolicy = accessPolicy
+                }
+
                 fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                     this.additionalProperties.clear()
                     putAllAdditionalProperties(additionalProperties)
@@ -23014,6 +23390,7 @@ private constructor(
                         checkRequired("allocation", allocation),
                         checkRequired("applySeatIncreaseConfig", applySeatIncreaseConfig),
                         checkRequired("subscriptionTemplateId", subscriptionTemplateId),
+                        accessPolicy,
                         additionalProperties.toMutableMap(),
                     )
             }
@@ -23038,6 +23415,7 @@ private constructor(
                 allocation().validate()
                 applySeatIncreaseConfig().validate()
                 subscriptionTemplateId()
+                accessPolicy().ifPresent { it.validate() }
                 validated = true
             }
 
@@ -23059,7 +23437,8 @@ private constructor(
             internal fun validity(): Int =
                 (allocation.asKnown().getOrNull()?.validity() ?: 0) +
                     (applySeatIncreaseConfig.asKnown().getOrNull()?.validity() ?: 0) +
-                    (if (subscriptionTemplateId.asKnown().isPresent) 1 else 0)
+                    (if (subscriptionTemplateId.asKnown().isPresent) 1 else 0) +
+                    (accessPolicy.asKnown().getOrNull()?.validity() ?: 0)
 
             class Allocation
             @JsonCreator
@@ -23386,6 +23765,156 @@ private constructor(
                     "ApplySeatIncreaseConfig{isProrated=$isProrated, additionalProperties=$additionalProperties}"
             }
 
+            /**
+             * Controls when a customer can access recurring commit or credit child balances when
+             * the subscription is payment-gated. `BILLING_PERIOD_PAID` releases each balance after
+             * payment for its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all
+             * balances after the first payment.
+             */
+            class AccessPolicy
+            @JsonCreator
+            private constructor(private val value: JsonField<String>) : Enum {
+
+                /**
+                 * Returns this class instance's raw value.
+                 *
+                 * This is usually only useful if this instance was deserialized from data that
+                 * doesn't match any known member, and you want to know that value. For example, if
+                 * the SDK is on an older version than the API, then the API may respond with new
+                 * members that the SDK is unaware of.
+                 */
+                @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+                companion object {
+
+                    @JvmField val BILLING_PERIOD_PAID = of("BILLING_PERIOD_PAID")
+
+                    @JvmField
+                    val INITIAL_BILLING_PERIOD_PAID_ONLY = of("INITIAL_BILLING_PERIOD_PAID_ONLY")
+
+                    @JvmStatic fun of(value: String) = AccessPolicy(JsonField.of(value))
+                }
+
+                /** An enum containing [AccessPolicy]'s known values. */
+                enum class Known {
+                    BILLING_PERIOD_PAID,
+                    INITIAL_BILLING_PERIOD_PAID_ONLY,
+                }
+
+                /**
+                 * An enum containing [AccessPolicy]'s known values, as well as an [_UNKNOWN]
+                 * member.
+                 *
+                 * An instance of [AccessPolicy] can contain an unknown value in a couple of cases:
+                 * - It was deserialized from data that doesn't match any known member. For example,
+                 *   if the SDK is on an older version than the API, then the API may respond with
+                 *   new members that the SDK is unaware of.
+                 * - It was constructed with an arbitrary value using the [of] method.
+                 */
+                enum class Value {
+                    BILLING_PERIOD_PAID,
+                    INITIAL_BILLING_PERIOD_PAID_ONLY,
+                    /**
+                     * An enum member indicating that [AccessPolicy] was instantiated with an
+                     * unknown value.
+                     */
+                    _UNKNOWN,
+                }
+
+                /**
+                 * Returns an enum member corresponding to this class instance's value, or
+                 * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+                 *
+                 * Use the [known] method instead if you're certain the value is always known or if
+                 * you want to throw for the unknown case.
+                 */
+                fun value(): Value =
+                    when (this) {
+                        BILLING_PERIOD_PAID -> Value.BILLING_PERIOD_PAID
+                        INITIAL_BILLING_PERIOD_PAID_ONLY -> Value.INITIAL_BILLING_PERIOD_PAID_ONLY
+                        else -> Value._UNKNOWN
+                    }
+
+                /**
+                 * Returns an enum member corresponding to this class instance's value.
+                 *
+                 * Use the [value] method instead if you're uncertain the value is always known and
+                 * don't want to throw for the unknown case.
+                 *
+                 * @throws MetronomeInvalidDataException if this class instance's value is a not a
+                 *   known member.
+                 */
+                fun known(): Known =
+                    when (this) {
+                        BILLING_PERIOD_PAID -> Known.BILLING_PERIOD_PAID
+                        INITIAL_BILLING_PERIOD_PAID_ONLY -> Known.INITIAL_BILLING_PERIOD_PAID_ONLY
+                        else -> throw MetronomeInvalidDataException("Unknown AccessPolicy: $value")
+                    }
+
+                /**
+                 * Returns this class instance's primitive wire representation.
+                 *
+                 * This differs from the [toString] method because that method is primarily for
+                 * debugging and generally doesn't throw.
+                 *
+                 * @throws MetronomeInvalidDataException if this class instance's value does not
+                 *   have the expected primitive type.
+                 */
+                fun asString(): String =
+                    _value().asString().orElseThrow {
+                        MetronomeInvalidDataException("Value is not a String")
+                    }
+
+                private var validated: Boolean = false
+
+                /**
+                 * Validates that the types of all values in this object match their expected types
+                 * recursively.
+                 *
+                 * This method is _not_ forwards compatible with new types from the API for existing
+                 * fields.
+                 *
+                 * @throws MetronomeInvalidDataException if any value type in this object doesn't
+                 *   match its expected type.
+                 */
+                fun validate(): AccessPolicy = apply {
+                    if (validated) {
+                        return@apply
+                    }
+
+                    known()
+                    validated = true
+                }
+
+                fun isValid(): Boolean =
+                    try {
+                        validate()
+                        true
+                    } catch (e: MetronomeInvalidDataException) {
+                        false
+                    }
+
+                /**
+                 * Returns a score indicating how many valid values are contained in this object
+                 * recursively.
+                 *
+                 * Used for best match union deserialization.
+                 */
+                @JvmSynthetic internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                override fun equals(other: Any?): Boolean {
+                    if (this === other) {
+                        return true
+                    }
+
+                    return other is AccessPolicy && value == other.value
+                }
+
+                override fun hashCode() = value.hashCode()
+
+                override fun toString() = value.toString()
+            }
+
             override fun equals(other: Any?): Boolean {
                 if (this === other) {
                     return true
@@ -23395,6 +23924,7 @@ private constructor(
                     allocation == other.allocation &&
                     applySeatIncreaseConfig == other.applySeatIncreaseConfig &&
                     subscriptionTemplateId == other.subscriptionTemplateId &&
+                    accessPolicy == other.accessPolicy &&
                     additionalProperties == other.additionalProperties
             }
 
@@ -23403,6 +23933,7 @@ private constructor(
                     allocation,
                     applySeatIncreaseConfig,
                     subscriptionTemplateId,
+                    accessPolicy,
                     additionalProperties,
                 )
             }
@@ -23410,7 +23941,7 @@ private constructor(
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "SubscriptionConfig{allocation=$allocation, applySeatIncreaseConfig=$applySeatIncreaseConfig, subscriptionTemplateId=$subscriptionTemplateId, additionalProperties=$additionalProperties}"
+                "SubscriptionConfig{allocation=$allocation, applySeatIncreaseConfig=$applySeatIncreaseConfig, subscriptionTemplateId=$subscriptionTemplateId, accessPolicy=$accessPolicy, additionalProperties=$additionalProperties}"
         }
 
         override fun equals(other: Any?): Boolean {
@@ -24806,6 +25337,7 @@ private constructor(
         private val fiatCreditTypeId: JsonField<String>,
         private val initialQuantity: JsonField<Double>,
         private val name: JsonField<String>,
+        private val paymentGateConfig: JsonField<PaymentGateConfig>,
         private val quantityManagementMode: JsonField<QuantityManagementMode>,
         private val seatConfig: JsonField<SeatConfig>,
         private val startingAtOffset: JsonField<StartingAtOffset>,
@@ -24847,6 +25379,9 @@ private constructor(
             @ExcludeMissing
             initialQuantity: JsonField<Double> = JsonMissing.of(),
             @JsonProperty("name") @ExcludeMissing name: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("payment_gate_config")
+            @ExcludeMissing
+            paymentGateConfig: JsonField<PaymentGateConfig> = JsonMissing.of(),
             @JsonProperty("quantity_management_mode")
             @ExcludeMissing
             quantityManagementMode: JsonField<QuantityManagementMode> = JsonMissing.of(),
@@ -24872,6 +25407,7 @@ private constructor(
             fiatCreditTypeId,
             initialQuantity,
             name,
+            paymentGateConfig,
             quantityManagementMode,
             seatConfig,
             startingAtOffset,
@@ -24959,6 +25495,13 @@ private constructor(
          *   the server responded with an unexpected value).
          */
         fun name(): Optional<String> = name.getOptional("name")
+
+        /**
+         * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun paymentGateConfig(): Optional<PaymentGateConfig> =
+            paymentGateConfig.getOptional("payment_gate_config")
 
         /**
          * Determines how the subscription's quantity is controlled. Defaults to QUANTITY_ONLY.
@@ -25110,6 +25653,16 @@ private constructor(
         @JsonProperty("name") @ExcludeMissing fun _name(): JsonField<String> = name
 
         /**
+         * Returns the raw JSON value of [paymentGateConfig].
+         *
+         * Unlike [paymentGateConfig], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("payment_gate_config")
+        @ExcludeMissing
+        fun _paymentGateConfig(): JsonField<PaymentGateConfig> = paymentGateConfig
+
+        /**
          * Returns the raw JSON value of [quantityManagementMode].
          *
          * Unlike [quantityManagementMode], this method doesn't throw if the JSON field has an
@@ -25190,6 +25743,7 @@ private constructor(
             private var fiatCreditTypeId: JsonField<String> = JsonMissing.of()
             private var initialQuantity: JsonField<Double> = JsonMissing.of()
             private var name: JsonField<String> = JsonMissing.of()
+            private var paymentGateConfig: JsonField<PaymentGateConfig> = JsonMissing.of()
             private var quantityManagementMode: JsonField<QuantityManagementMode> = JsonMissing.of()
             private var seatConfig: JsonField<SeatConfig> = JsonMissing.of()
             private var startingAtOffset: JsonField<StartingAtOffset> = JsonMissing.of()
@@ -25210,6 +25764,7 @@ private constructor(
                 fiatCreditTypeId = subscription.fiatCreditTypeId
                 initialQuantity = subscription.initialQuantity
                 name = subscription.name
+                paymentGateConfig = subscription.paymentGateConfig
                 quantityManagementMode = subscription.quantityManagementMode
                 seatConfig = subscription.seatConfig
                 startingAtOffset = subscription.startingAtOffset
@@ -25376,6 +25931,20 @@ private constructor(
              */
             fun name(name: JsonField<String>) = apply { this.name = name }
 
+            fun paymentGateConfig(paymentGateConfig: PaymentGateConfig) =
+                paymentGateConfig(JsonField.of(paymentGateConfig))
+
+            /**
+             * Sets [Builder.paymentGateConfig] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.paymentGateConfig] with a well-typed
+             * [PaymentGateConfig] value instead. This method is primarily for setting the field to
+             * an undocumented or not yet supported value.
+             */
+            fun paymentGateConfig(paymentGateConfig: JsonField<PaymentGateConfig>) = apply {
+                this.paymentGateConfig = paymentGateConfig
+            }
+
             /**
              * Determines how the subscription's quantity is controlled. Defaults to QUANTITY_ONLY.
              * **QUANTITY_ONLY**: The subscription quantity is specified directly on the
@@ -25494,6 +26063,7 @@ private constructor(
                     fiatCreditTypeId,
                     initialQuantity,
                     name,
+                    paymentGateConfig,
                     quantityManagementMode,
                     seatConfig,
                     startingAtOffset,
@@ -25530,6 +26100,7 @@ private constructor(
             fiatCreditTypeId()
             initialQuantity()
             name()
+            paymentGateConfig().ifPresent { it.validate() }
             quantityManagementMode().ifPresent { it.validate() }
             seatConfig().ifPresent { it.validate() }
             startingAtOffset().ifPresent { it.validate() }
@@ -25565,6 +26136,7 @@ private constructor(
                 (if (fiatCreditTypeId.asKnown().isPresent) 1 else 0) +
                 (if (initialQuantity.asKnown().isPresent) 1 else 0) +
                 (if (name.asKnown().isPresent) 1 else 0) +
+                (paymentGateConfig.asKnown().getOrNull()?.validity() ?: 0) +
                 (quantityManagementMode.asKnown().getOrNull()?.validity() ?: 0) +
                 (seatConfig.asKnown().getOrNull()?.validity() ?: 0) +
                 (startingAtOffset.asKnown().getOrNull()?.validity() ?: 0) +
@@ -28103,6 +28675,511 @@ private constructor(
                 "Duration{unit=$unit, value=$value, additionalProperties=$additionalProperties}"
         }
 
+        class PaymentGateConfig
+        @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+        private constructor(
+            private val paymentGateType: JsonField<PaymentGateType>,
+            private val taxType: JsonField<TaxType>,
+            private val additionalProperties: MutableMap<String, JsonValue>,
+        ) {
+
+            @JsonCreator
+            private constructor(
+                @JsonProperty("payment_gate_type")
+                @ExcludeMissing
+                paymentGateType: JsonField<PaymentGateType> = JsonMissing.of(),
+                @JsonProperty("tax_type")
+                @ExcludeMissing
+                taxType: JsonField<TaxType> = JsonMissing.of(),
+            ) : this(paymentGateType, taxType, mutableMapOf())
+
+            /**
+             * Successful Stripe payment gates access to the subscription.
+             *
+             * @throws MetronomeInvalidDataException if the JSON field has an unexpected type or is
+             *   unexpectedly missing or null (e.g. if the server responded with an unexpected
+             *   value).
+             */
+            fun paymentGateType(): PaymentGateType =
+                paymentGateType.getRequired("payment_gate_type")
+
+            /**
+             * Determines whether Stripe calculates tax for the payment-gated subscription.
+             *
+             * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun taxType(): Optional<TaxType> = taxType.getOptional("tax_type")
+
+            /**
+             * Returns the raw JSON value of [paymentGateType].
+             *
+             * Unlike [paymentGateType], this method doesn't throw if the JSON field has an
+             * unexpected type.
+             */
+            @JsonProperty("payment_gate_type")
+            @ExcludeMissing
+            fun _paymentGateType(): JsonField<PaymentGateType> = paymentGateType
+
+            /**
+             * Returns the raw JSON value of [taxType].
+             *
+             * Unlike [taxType], this method doesn't throw if the JSON field has an unexpected type.
+             */
+            @JsonProperty("tax_type") @ExcludeMissing fun _taxType(): JsonField<TaxType> = taxType
+
+            @JsonAnySetter
+            private fun putAdditionalProperty(key: String, value: JsonValue) {
+                additionalProperties.put(key, value)
+            }
+
+            @JsonAnyGetter
+            @ExcludeMissing
+            fun _additionalProperties(): Map<String, JsonValue> =
+                Collections.unmodifiableMap(additionalProperties)
+
+            fun toBuilder() = Builder().from(this)
+
+            companion object {
+
+                /**
+                 * Returns a mutable builder for constructing an instance of [PaymentGateConfig].
+                 *
+                 * The following fields are required:
+                 * ```java
+                 * .paymentGateType()
+                 * ```
+                 */
+                @JvmStatic fun builder() = Builder()
+            }
+
+            /** A builder for [PaymentGateConfig]. */
+            class Builder internal constructor() {
+
+                private var paymentGateType: JsonField<PaymentGateType>? = null
+                private var taxType: JsonField<TaxType> = JsonMissing.of()
+                private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                @JvmSynthetic
+                internal fun from(paymentGateConfig: PaymentGateConfig) = apply {
+                    paymentGateType = paymentGateConfig.paymentGateType
+                    taxType = paymentGateConfig.taxType
+                    additionalProperties = paymentGateConfig.additionalProperties.toMutableMap()
+                }
+
+                /** Successful Stripe payment gates access to the subscription. */
+                fun paymentGateType(paymentGateType: PaymentGateType) =
+                    paymentGateType(JsonField.of(paymentGateType))
+
+                /**
+                 * Sets [Builder.paymentGateType] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.paymentGateType] with a well-typed
+                 * [PaymentGateType] value instead. This method is primarily for setting the field
+                 * to an undocumented or not yet supported value.
+                 */
+                fun paymentGateType(paymentGateType: JsonField<PaymentGateType>) = apply {
+                    this.paymentGateType = paymentGateType
+                }
+
+                /** Determines whether Stripe calculates tax for the payment-gated subscription. */
+                fun taxType(taxType: TaxType) = taxType(JsonField.of(taxType))
+
+                /**
+                 * Sets [Builder.taxType] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.taxType] with a well-typed [TaxType] value
+                 * instead. This method is primarily for setting the field to an undocumented or not
+                 * yet supported value.
+                 */
+                fun taxType(taxType: JsonField<TaxType>) = apply { this.taxType = taxType }
+
+                fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                    this.additionalProperties.clear()
+                    putAllAdditionalProperties(additionalProperties)
+                }
+
+                fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                    additionalProperties.put(key, value)
+                }
+
+                fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                    apply {
+                        this.additionalProperties.putAll(additionalProperties)
+                    }
+
+                fun removeAdditionalProperty(key: String) = apply {
+                    additionalProperties.remove(key)
+                }
+
+                fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                    keys.forEach(::removeAdditionalProperty)
+                }
+
+                /**
+                 * Returns an immutable instance of [PaymentGateConfig].
+                 *
+                 * Further updates to this [Builder] will not mutate the returned instance.
+                 *
+                 * The following fields are required:
+                 * ```java
+                 * .paymentGateType()
+                 * ```
+                 *
+                 * @throws IllegalStateException if any required field is unset.
+                 */
+                fun build(): PaymentGateConfig =
+                    PaymentGateConfig(
+                        checkRequired("paymentGateType", paymentGateType),
+                        taxType,
+                        additionalProperties.toMutableMap(),
+                    )
+            }
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws MetronomeInvalidDataException if any value type in this object doesn't match
+             *   its expected type.
+             */
+            fun validate(): PaymentGateConfig = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                paymentGateType().validate()
+                taxType().ifPresent { it.validate() }
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: MetronomeInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            @JvmSynthetic
+            internal fun validity(): Int =
+                (paymentGateType.asKnown().getOrNull()?.validity() ?: 0) +
+                    (taxType.asKnown().getOrNull()?.validity() ?: 0)
+
+            /** Successful Stripe payment gates access to the subscription. */
+            class PaymentGateType
+            @JsonCreator
+            private constructor(private val value: JsonField<String>) : Enum {
+
+                /**
+                 * Returns this class instance's raw value.
+                 *
+                 * This is usually only useful if this instance was deserialized from data that
+                 * doesn't match any known member, and you want to know that value. For example, if
+                 * the SDK is on an older version than the API, then the API may respond with new
+                 * members that the SDK is unaware of.
+                 */
+                @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+                companion object {
+
+                    @JvmField val STRIPE = of("STRIPE")
+
+                    @JvmStatic fun of(value: String) = PaymentGateType(JsonField.of(value))
+                }
+
+                /** An enum containing [PaymentGateType]'s known values. */
+                enum class Known {
+                    STRIPE
+                }
+
+                /**
+                 * An enum containing [PaymentGateType]'s known values, as well as an [_UNKNOWN]
+                 * member.
+                 *
+                 * An instance of [PaymentGateType] can contain an unknown value in a couple of
+                 * cases:
+                 * - It was deserialized from data that doesn't match any known member. For example,
+                 *   if the SDK is on an older version than the API, then the API may respond with
+                 *   new members that the SDK is unaware of.
+                 * - It was constructed with an arbitrary value using the [of] method.
+                 */
+                enum class Value {
+                    STRIPE,
+                    /**
+                     * An enum member indicating that [PaymentGateType] was instantiated with an
+                     * unknown value.
+                     */
+                    _UNKNOWN,
+                }
+
+                /**
+                 * Returns an enum member corresponding to this class instance's value, or
+                 * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+                 *
+                 * Use the [known] method instead if you're certain the value is always known or if
+                 * you want to throw for the unknown case.
+                 */
+                fun value(): Value =
+                    when (this) {
+                        STRIPE -> Value.STRIPE
+                        else -> Value._UNKNOWN
+                    }
+
+                /**
+                 * Returns an enum member corresponding to this class instance's value.
+                 *
+                 * Use the [value] method instead if you're uncertain the value is always known and
+                 * don't want to throw for the unknown case.
+                 *
+                 * @throws MetronomeInvalidDataException if this class instance's value is a not a
+                 *   known member.
+                 */
+                fun known(): Known =
+                    when (this) {
+                        STRIPE -> Known.STRIPE
+                        else ->
+                            throw MetronomeInvalidDataException("Unknown PaymentGateType: $value")
+                    }
+
+                /**
+                 * Returns this class instance's primitive wire representation.
+                 *
+                 * This differs from the [toString] method because that method is primarily for
+                 * debugging and generally doesn't throw.
+                 *
+                 * @throws MetronomeInvalidDataException if this class instance's value does not
+                 *   have the expected primitive type.
+                 */
+                fun asString(): String =
+                    _value().asString().orElseThrow {
+                        MetronomeInvalidDataException("Value is not a String")
+                    }
+
+                private var validated: Boolean = false
+
+                /**
+                 * Validates that the types of all values in this object match their expected types
+                 * recursively.
+                 *
+                 * This method is _not_ forwards compatible with new types from the API for existing
+                 * fields.
+                 *
+                 * @throws MetronomeInvalidDataException if any value type in this object doesn't
+                 *   match its expected type.
+                 */
+                fun validate(): PaymentGateType = apply {
+                    if (validated) {
+                        return@apply
+                    }
+
+                    known()
+                    validated = true
+                }
+
+                fun isValid(): Boolean =
+                    try {
+                        validate()
+                        true
+                    } catch (e: MetronomeInvalidDataException) {
+                        false
+                    }
+
+                /**
+                 * Returns a score indicating how many valid values are contained in this object
+                 * recursively.
+                 *
+                 * Used for best match union deserialization.
+                 */
+                @JvmSynthetic internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                override fun equals(other: Any?): Boolean {
+                    if (this === other) {
+                        return true
+                    }
+
+                    return other is PaymentGateType && value == other.value
+                }
+
+                override fun hashCode() = value.hashCode()
+
+                override fun toString() = value.toString()
+            }
+
+            /** Determines whether Stripe calculates tax for the payment-gated subscription. */
+            class TaxType @JsonCreator private constructor(private val value: JsonField<String>) :
+                Enum {
+
+                /**
+                 * Returns this class instance's raw value.
+                 *
+                 * This is usually only useful if this instance was deserialized from data that
+                 * doesn't match any known member, and you want to know that value. For example, if
+                 * the SDK is on an older version than the API, then the API may respond with new
+                 * members that the SDK is unaware of.
+                 */
+                @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+                companion object {
+
+                    @JvmField val NONE = of("NONE")
+
+                    @JvmField val STRIPE = of("STRIPE")
+
+                    @JvmStatic fun of(value: String) = TaxType(JsonField.of(value))
+                }
+
+                /** An enum containing [TaxType]'s known values. */
+                enum class Known {
+                    NONE,
+                    STRIPE,
+                }
+
+                /**
+                 * An enum containing [TaxType]'s known values, as well as an [_UNKNOWN] member.
+                 *
+                 * An instance of [TaxType] can contain an unknown value in a couple of cases:
+                 * - It was deserialized from data that doesn't match any known member. For example,
+                 *   if the SDK is on an older version than the API, then the API may respond with
+                 *   new members that the SDK is unaware of.
+                 * - It was constructed with an arbitrary value using the [of] method.
+                 */
+                enum class Value {
+                    NONE,
+                    STRIPE,
+                    /**
+                     * An enum member indicating that [TaxType] was instantiated with an unknown
+                     * value.
+                     */
+                    _UNKNOWN,
+                }
+
+                /**
+                 * Returns an enum member corresponding to this class instance's value, or
+                 * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+                 *
+                 * Use the [known] method instead if you're certain the value is always known or if
+                 * you want to throw for the unknown case.
+                 */
+                fun value(): Value =
+                    when (this) {
+                        NONE -> Value.NONE
+                        STRIPE -> Value.STRIPE
+                        else -> Value._UNKNOWN
+                    }
+
+                /**
+                 * Returns an enum member corresponding to this class instance's value.
+                 *
+                 * Use the [value] method instead if you're uncertain the value is always known and
+                 * don't want to throw for the unknown case.
+                 *
+                 * @throws MetronomeInvalidDataException if this class instance's value is a not a
+                 *   known member.
+                 */
+                fun known(): Known =
+                    when (this) {
+                        NONE -> Known.NONE
+                        STRIPE -> Known.STRIPE
+                        else -> throw MetronomeInvalidDataException("Unknown TaxType: $value")
+                    }
+
+                /**
+                 * Returns this class instance's primitive wire representation.
+                 *
+                 * This differs from the [toString] method because that method is primarily for
+                 * debugging and generally doesn't throw.
+                 *
+                 * @throws MetronomeInvalidDataException if this class instance's value does not
+                 *   have the expected primitive type.
+                 */
+                fun asString(): String =
+                    _value().asString().orElseThrow {
+                        MetronomeInvalidDataException("Value is not a String")
+                    }
+
+                private var validated: Boolean = false
+
+                /**
+                 * Validates that the types of all values in this object match their expected types
+                 * recursively.
+                 *
+                 * This method is _not_ forwards compatible with new types from the API for existing
+                 * fields.
+                 *
+                 * @throws MetronomeInvalidDataException if any value type in this object doesn't
+                 *   match its expected type.
+                 */
+                fun validate(): TaxType = apply {
+                    if (validated) {
+                        return@apply
+                    }
+
+                    known()
+                    validated = true
+                }
+
+                fun isValid(): Boolean =
+                    try {
+                        validate()
+                        true
+                    } catch (e: MetronomeInvalidDataException) {
+                        false
+                    }
+
+                /**
+                 * Returns a score indicating how many valid values are contained in this object
+                 * recursively.
+                 *
+                 * Used for best match union deserialization.
+                 */
+                @JvmSynthetic internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+                override fun equals(other: Any?): Boolean {
+                    if (this === other) {
+                        return true
+                    }
+
+                    return other is TaxType && value == other.value
+                }
+
+                override fun hashCode() = value.hashCode()
+
+                override fun toString() = value.toString()
+            }
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is PaymentGateConfig &&
+                    paymentGateType == other.paymentGateType &&
+                    taxType == other.taxType &&
+                    additionalProperties == other.additionalProperties
+            }
+
+            private val hashCode: Int by lazy {
+                Objects.hash(paymentGateType, taxType, additionalProperties)
+            }
+
+            override fun hashCode(): Int = hashCode
+
+            override fun toString() =
+                "PaymentGateConfig{paymentGateType=$paymentGateType, taxType=$taxType, additionalProperties=$additionalProperties}"
+        }
+
         /**
          * Determines how the subscription's quantity is controlled. Defaults to QUANTITY_ONLY.
          * **QUANTITY_ONLY**: The subscription quantity is specified directly on the subscription.
@@ -28828,6 +29905,7 @@ private constructor(
                 fiatCreditTypeId == other.fiatCreditTypeId &&
                 initialQuantity == other.initialQuantity &&
                 name == other.name &&
+                paymentGateConfig == other.paymentGateConfig &&
                 quantityManagementMode == other.quantityManagementMode &&
                 seatConfig == other.seatConfig &&
                 startingAtOffset == other.startingAtOffset &&
@@ -28849,6 +29927,7 @@ private constructor(
                 fiatCreditTypeId,
                 initialQuantity,
                 name,
+                paymentGateConfig,
                 quantityManagementMode,
                 seatConfig,
                 startingAtOffset,
@@ -28860,7 +29939,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Subscription{collectionSchedule=$collectionSchedule, proration=$proration, subscriptionRate=$subscriptionRate, id=$id, billingCycleConfig=$billingCycleConfig, customCreditTypeId=$customCreditTypeId, customFields=$customFields, description=$description, duration=$duration, fiatCreditTypeId=$fiatCreditTypeId, initialQuantity=$initialQuantity, name=$name, quantityManagementMode=$quantityManagementMode, seatConfig=$seatConfig, startingAtOffset=$startingAtOffset, subscriptionAlias=$subscriptionAlias, additionalProperties=$additionalProperties}"
+            "Subscription{collectionSchedule=$collectionSchedule, proration=$proration, subscriptionRate=$subscriptionRate, id=$id, billingCycleConfig=$billingCycleConfig, customCreditTypeId=$customCreditTypeId, customFields=$customFields, description=$description, duration=$duration, fiatCreditTypeId=$fiatCreditTypeId, initialQuantity=$initialQuantity, name=$name, paymentGateConfig=$paymentGateConfig, quantityManagementMode=$quantityManagementMode, seatConfig=$seatConfig, startingAtOffset=$startingAtOffset, subscriptionAlias=$subscriptionAlias, additionalProperties=$additionalProperties}"
     }
 
     override fun equals(other: Any?): Boolean {
