@@ -4,8 +4,11 @@ package com.metronome.api.core
 
 import com.metronome.api.core.http.HttpClient
 import org.assertj.core.api.Assertions.assertThat
+import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
 import org.mockito.junit.jupiter.MockitoExtension
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
@@ -37,6 +40,30 @@ internal class ClientOptionsTest {
 
         assertThat(clientOptions.headers.values("Authorization"))
             .containsExactly("Bearer another My Bearer Token")
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = [false, true])
+    fun build_emptyBearerTokenRejected(customAuthorization: Boolean) {
+        val builder = ClientOptions.builder().httpClient(httpClient).bearerToken("")
+        if (customAuthorization) {
+            builder.putHeader("Authorization", "Bearer custom-token")
+        }
+
+        assertThatThrownBy { builder.build() }
+            .isInstanceOf(IllegalStateException::class.java)
+            .hasMessageContaining("bearerToken")
+    }
+
+    @Test
+    fun toBuilder_emptyBearerTokenRejectedWithoutChangingParent() {
+        val parent =
+            ClientOptions.builder().httpClient(httpClient).bearerToken("parent-token").build()
+
+        assertThatThrownBy { parent.toBuilder().bearerToken("").build() }
+            .isInstanceOf(IllegalStateException::class.java)
+            .hasMessageContaining("bearerToken")
+        assertThat(parent.headers.values("Authorization")).containsExactly("Bearer parent-token")
     }
 
     @Test

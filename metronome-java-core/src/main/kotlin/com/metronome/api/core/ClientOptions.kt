@@ -331,6 +331,7 @@ private constructor(
          */
         fun logLevel(logLevel: LogLevel) = apply { this.logLevel = logLevel }
 
+        /** The bearer token must not be empty. */
         fun bearerToken(bearerToken: String) = apply { this.bearerToken = bearerToken }
 
         fun webhookSecret(webhookSecret: String?) = apply { this.webhookSecret = webhookSecret }
@@ -465,10 +466,13 @@ private constructor(
          * .bearerToken()
          * ```
          *
-         * @throws IllegalStateException if any required field is unset.
+         * @throws IllegalStateException if any required field is unset or the bearer token is
+         *   empty.
          */
         fun build(): ClientOptions {
             val httpClient = checkRequired("httpClient", httpClient)
+            val bearerToken = checkRequired("bearerToken", bearerToken)
+            check(bearerToken.isNotEmpty()) { "`bearerToken` must not be empty" }
             val streamHandlerExecutor =
                 streamHandlerExecutor
                     ?: PhantomReachableExecutorService(
@@ -488,7 +492,6 @@ private constructor(
                         )
                     )
             val sleeper = sleeper ?: PhantomReachableSleeper(DefaultSleeper())
-            val bearerToken = checkRequired("bearerToken", bearerToken)
 
             val headers = Headers.builder()
             val queryParams = QueryParams.builder()
