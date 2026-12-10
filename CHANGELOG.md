@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.10.0](https://github.com/Metronome-Industries/metronome-java/compare/v0.9.0...v0.10.0) (2026-12-10)
+
+
+### Features
+
+* add fields and endpoint to support payment gated subscriptions ([27165f3](https://github.com/Metronome-Industries/metronome-java/commit/27165f3f9f53e4493b3eb0d76ed92bb79672520c))
+
+
+### Bug Fixes
+
+* **client:** reject empty bearer tokens ([#10](https://github.com/Metronome-Industries/metronome-java/issues/10)) ([e98bbad](https://github.com/Metronome-Industries/metronome-java/commit/e98bbade12262e271a882bf1fd104528f9f432b2))
+
+
+### Chores
+
+* promote SDK changes from staging ([82b17d2](https://github.com/Metronome-Industries/metronome-java/commit/82b17d2d08b1190b79c24136f30c3f3c9b3dc944))
+* promote SDK changes from staging ([5e1c00e](https://github.com/Metronome-Industries/metronome-java/commit/5e1c00e88391fb67b7c2a1aad8d7d4764babf6b7))
+
 ## [0.9.0](https://github.com/Metronome-Industries/metronome-java/compare/v0.8.0...v0.9.0) (2026-12-04)
 
 
