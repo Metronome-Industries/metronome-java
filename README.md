@@ -118,6 +118,9 @@ See this table for the available options:
 
 System properties take precedence over environment variables.
 
+The bearer token must not be empty, including configurations with a custom Authorization header.
+An empty token throws `IllegalStateException` during client construction or `withOptions()`.
+
 > [!TIP]
 > Don't create more than one client in the same application. Each client has a connection pool and
 > thread pools, which are more efficient to share between requests.
