@@ -44,8 +44,11 @@ internal class CustomerCreateParamsTest {
                     .configuration(
                         CustomerCreateParams.CustomerBillingProviderConfiguration.Configuration
                             .builder()
-                            .awsCustomerAccountId("aws_customer_account_id")
-                            .awsLicenseArn("aws_license_arn")
+                            .putAdditionalProperty("stripe_customer_id", JsonValue.from("bar"))
+                            .putAdditionalProperty(
+                                "stripe_collection_method",
+                                JsonValue.from("bar"),
+                            )
                             .build()
                     )
                     .deliveryMethod(
@@ -158,8 +161,11 @@ internal class CustomerCreateParamsTest {
                         .configuration(
                             CustomerCreateParams.CustomerBillingProviderConfiguration.Configuration
                                 .builder()
-                                .awsCustomerAccountId("aws_customer_account_id")
-                                .awsLicenseArn("aws_license_arn")
+                                .putAdditionalProperty("stripe_customer_id", JsonValue.from("bar"))
+                                .putAdditionalProperty(
+                                    "stripe_collection_method",
+                                    JsonValue.from("bar"),
+                                )
                                 .build()
                         )
                         .deliveryMethod(
@@ -273,8 +279,11 @@ internal class CustomerCreateParamsTest {
                     .configuration(
                         CustomerCreateParams.CustomerBillingProviderConfiguration.Configuration
                             .builder()
-                            .awsCustomerAccountId("aws_customer_account_id")
-                            .awsLicenseArn("aws_license_arn")
+                            .putAdditionalProperty("stripe_customer_id", JsonValue.from("bar"))
+                            .putAdditionalProperty(
+                                "stripe_collection_method",
+                                JsonValue.from("bar"),
+                            )
                             .build()
                     )
                     .deliveryMethod(

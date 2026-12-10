@@ -137,6 +137,7 @@ internal class PackageRetrieveResponseTest {
                                                 .unitPrice(0.0)
                                                 .build()
                                         )
+                                        .quantityToFiatConversionRate(0.0)
                                         .build()
                                 )
                                 .name("name")
@@ -312,6 +313,7 @@ internal class PackageRetrieveResponseTest {
                                                 .unitPrice(0.0)
                                                 .build()
                                         )
+                                        .quantityToFiatConversionRate(0.0)
                                         .build()
                                 )
                                 .customFields(
@@ -763,6 +765,12 @@ internal class PackageRetrieveResponseTest {
                                         .subscriptionTemplateId(
                                             "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                         )
+                                        .accessPolicy(
+                                            PackageRetrieveResponse.Data.RecurringCommit
+                                                .SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .build()
                                 )
                                 .build()
@@ -906,6 +914,12 @@ internal class PackageRetrieveResponseTest {
                                         )
                                         .subscriptionTemplateId(
                                             "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .accessPolicy(
+                                            PackageRetrieveResponse.Data.RecurringCredit
+                                                .SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
                                         )
                                         .build()
                                 )
@@ -1090,6 +1104,23 @@ internal class PackageRetrieveResponseTest {
                                 .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    PackageRetrieveResponse.Data.Subscription.PaymentGateConfig
+                                        .builder()
+                                        .paymentGateType(
+                                            PackageRetrieveResponse.Data.Subscription
+                                                .PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            PackageRetrieveResponse.Data.Subscription
+                                                .PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     PackageRetrieveResponse.Data.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -1230,6 +1261,7 @@ internal class PackageRetrieveResponseTest {
                                             .unitPrice(0.0)
                                             .build()
                                     )
+                                    .quantityToFiatConversionRate(0.0)
                                     .build()
                             )
                             .name("name")
@@ -1385,6 +1417,7 @@ internal class PackageRetrieveResponseTest {
                                             .unitPrice(0.0)
                                             .build()
                                     )
+                                    .quantityToFiatConversionRate(0.0)
                                     .build()
                             )
                             .customFields(
@@ -1802,6 +1835,12 @@ internal class PackageRetrieveResponseTest {
                                             .build()
                                     )
                                     .subscriptionTemplateId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                    .accessPolicy(
+                                        PackageRetrieveResponse.Data.RecurringCommit
+                                            .SubscriptionConfig
+                                            .AccessPolicy
+                                            .BILLING_PERIOD_PAID
+                                    )
                                     .build()
                             )
                             .build()
@@ -1931,6 +1970,12 @@ internal class PackageRetrieveResponseTest {
                                             .build()
                                     )
                                     .subscriptionTemplateId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                    .accessPolicy(
+                                        PackageRetrieveResponse.Data.RecurringCredit
+                                            .SubscriptionConfig
+                                            .AccessPolicy
+                                            .BILLING_PERIOD_PAID
+                                    )
                                     .build()
                             )
                             .build()
@@ -2103,6 +2148,21 @@ internal class PackageRetrieveResponseTest {
                             .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .initialQuantity(0.0)
                             .name("name")
+                            .paymentGateConfig(
+                                PackageRetrieveResponse.Data.Subscription.PaymentGateConfig
+                                    .builder()
+                                    .paymentGateType(
+                                        PackageRetrieveResponse.Data.Subscription.PaymentGateConfig
+                                            .PaymentGateType
+                                            .STRIPE
+                                    )
+                                    .taxType(
+                                        PackageRetrieveResponse.Data.Subscription.PaymentGateConfig
+                                            .TaxType
+                                            .NONE
+                                    )
+                                    .build()
+                            )
                             .quantityManagementMode(
                                 PackageRetrieveResponse.Data.Subscription.QuantityManagementMode
                                     .SEAT_BASED
@@ -2248,6 +2308,7 @@ internal class PackageRetrieveResponseTest {
                                                 .unitPrice(0.0)
                                                 .build()
                                         )
+                                        .quantityToFiatConversionRate(0.0)
                                         .build()
                                 )
                                 .name("name")
@@ -2423,6 +2484,7 @@ internal class PackageRetrieveResponseTest {
                                                 .unitPrice(0.0)
                                                 .build()
                                         )
+                                        .quantityToFiatConversionRate(0.0)
                                         .build()
                                 )
                                 .customFields(
@@ -2874,6 +2936,12 @@ internal class PackageRetrieveResponseTest {
                                         .subscriptionTemplateId(
                                             "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                         )
+                                        .accessPolicy(
+                                            PackageRetrieveResponse.Data.RecurringCommit
+                                                .SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .build()
                                 )
                                 .build()
@@ -3017,6 +3085,12 @@ internal class PackageRetrieveResponseTest {
                                         )
                                         .subscriptionTemplateId(
                                             "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .accessPolicy(
+                                            PackageRetrieveResponse.Data.RecurringCredit
+                                                .SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
                                         )
                                         .build()
                                 )
@@ -3201,6 +3275,23 @@ internal class PackageRetrieveResponseTest {
                                 .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    PackageRetrieveResponse.Data.Subscription.PaymentGateConfig
+                                        .builder()
+                                        .paymentGateType(
+                                            PackageRetrieveResponse.Data.Subscription
+                                                .PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            PackageRetrieveResponse.Data.Subscription
+                                                .PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     PackageRetrieveResponse.Data.Subscription.QuantityManagementMode
                                         .SEAT_BASED

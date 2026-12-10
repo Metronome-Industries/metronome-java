@@ -29,6 +29,8 @@ import com.metronome.api.models.v1.contracts.ContractGetNetBalanceParams
 import com.metronome.api.models.v1.contracts.ContractGetNetBalanceResponse
 import com.metronome.api.models.v1.contracts.ContractGetSubscriptionSeatsHistoryParams
 import com.metronome.api.models.v1.contracts.ContractGetSubscriptionSeatsHistoryResponse
+import com.metronome.api.models.v1.contracts.ContractGetSubscriptionStatusParams
+import com.metronome.api.models.v1.contracts.ContractGetSubscriptionStatusResponse
 import com.metronome.api.models.v1.contracts.ContractListBalancesPageAsync
 import com.metronome.api.models.v1.contracts.ContractListBalancesPageResponse
 import com.metronome.api.models.v1.contracts.ContractListBalancesParams
@@ -153,6 +155,13 @@ class ContractServiceAsyncImpl internal constructor(private val clientOptions: C
         withRawResponse().getSubscriptionSeatsHistory(params, requestOptions).thenApply {
             it.parse()
         }
+
+    override fun getSubscriptionStatus(
+        params: ContractGetSubscriptionStatusParams,
+        requestOptions: RequestOptions,
+    ): CompletableFuture<ContractGetSubscriptionStatusResponse> =
+        // post /v1/subscriptions/getStatus
+        withRawResponse().getSubscriptionStatus(params, requestOptions).thenApply { it.parse() }
 
     override fun listBalances(
         params: ContractListBalancesParams,
@@ -517,6 +526,37 @@ class ContractServiceAsyncImpl internal constructor(private val clientOptions: C
                     errorHandler.handle(response).parseable {
                         response
                             .use { getSubscriptionSeatsHistoryHandler.handle(it) }
+                            .also {
+                                if (requestOptions.responseValidation!!) {
+                                    it.validate()
+                                }
+                            }
+                    }
+                }
+        }
+
+        private val getSubscriptionStatusHandler: Handler<ContractGetSubscriptionStatusResponse> =
+            jsonHandler<ContractGetSubscriptionStatusResponse>(clientOptions.jsonMapper)
+
+        override fun getSubscriptionStatus(
+            params: ContractGetSubscriptionStatusParams,
+            requestOptions: RequestOptions,
+        ): CompletableFuture<HttpResponseFor<ContractGetSubscriptionStatusResponse>> {
+            val request =
+                HttpRequest.builder()
+                    .method(HttpMethod.POST)
+                    .baseUrl(clientOptions.baseUrl())
+                    .addPathSegments("v1", "subscriptions", "getStatus")
+                    .body(json(clientOptions.jsonMapper, params._body()))
+                    .build()
+                    .prepareAsync(clientOptions, params)
+            val requestOptions = requestOptions.applyDefaults(RequestOptions.from(clientOptions))
+            return request
+                .thenComposeAsync { clientOptions.httpClient.executeAsync(it, requestOptions) }
+                .thenApply { response ->
+                    errorHandler.handle(response).parseable {
+                        response
+                            .use { getSubscriptionStatusHandler.handle(it) }
                             .also {
                                 if (requestOptions.responseValidation!!) {
                                     it.validate()

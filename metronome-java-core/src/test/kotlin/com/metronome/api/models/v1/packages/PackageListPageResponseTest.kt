@@ -131,6 +131,7 @@ internal class PackageListPageResponseTest {
                                                 .unitPrice(0.0)
                                                 .build()
                                         )
+                                        .quantityToFiatConversionRate(0.0)
                                         .build()
                                 )
                                 .name("name")
@@ -299,6 +300,7 @@ internal class PackageListPageResponseTest {
                                                 .unitPrice(0.0)
                                                 .build()
                                         )
+                                        .quantityToFiatConversionRate(0.0)
                                         .build()
                                 )
                                 .customFields(
@@ -716,6 +718,11 @@ internal class PackageListPageResponseTest {
                                         .subscriptionTemplateId(
                                             "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                         )
+                                        .accessPolicy(
+                                            PackageListResponse.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .build()
                                 )
                                 .build()
@@ -839,6 +846,11 @@ internal class PackageListPageResponseTest {
                                         )
                                         .subscriptionTemplateId(
                                             "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .accessPolicy(
+                                            PackageListResponse.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
                                         )
                                         .build()
                                 )
@@ -1009,6 +1021,20 @@ internal class PackageListPageResponseTest {
                                 .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    PackageListResponse.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            PackageListResponse.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            PackageListResponse.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     PackageListResponse.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -1140,6 +1166,7 @@ internal class PackageListPageResponseTest {
                                             .unitPrice(0.0)
                                             .build()
                                     )
+                                    .quantityToFiatConversionRate(0.0)
                                     .build()
                             )
                             .name("name")
@@ -1289,6 +1316,7 @@ internal class PackageListPageResponseTest {
                                             .unitPrice(0.0)
                                             .build()
                                     )
+                                    .quantityToFiatConversionRate(0.0)
                                     .build()
                             )
                             .customFields(
@@ -1672,6 +1700,11 @@ internal class PackageListPageResponseTest {
                                             .build()
                                     )
                                     .subscriptionTemplateId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                    .accessPolicy(
+                                        PackageListResponse.RecurringCommit.SubscriptionConfig
+                                            .AccessPolicy
+                                            .BILLING_PERIOD_PAID
+                                    )
                                     .build()
                             )
                             .build()
@@ -1782,6 +1815,11 @@ internal class PackageListPageResponseTest {
                                             .build()
                                     )
                                     .subscriptionTemplateId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                    .accessPolicy(
+                                        PackageListResponse.RecurringCredit.SubscriptionConfig
+                                            .AccessPolicy
+                                            .BILLING_PERIOD_PAID
+                                    )
                                     .build()
                             )
                             .build()
@@ -1943,6 +1981,19 @@ internal class PackageListPageResponseTest {
                             .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .initialQuantity(0.0)
                             .name("name")
+                            .paymentGateConfig(
+                                PackageListResponse.Subscription.PaymentGateConfig.builder()
+                                    .paymentGateType(
+                                        PackageListResponse.Subscription.PaymentGateConfig
+                                            .PaymentGateType
+                                            .STRIPE
+                                    )
+                                    .taxType(
+                                        PackageListResponse.Subscription.PaymentGateConfig.TaxType
+                                            .NONE
+                                    )
+                                    .build()
+                            )
                             .quantityManagementMode(
                                 PackageListResponse.Subscription.QuantityManagementMode.SEAT_BASED
                             )
@@ -2080,6 +2131,7 @@ internal class PackageListPageResponseTest {
                                                 .unitPrice(0.0)
                                                 .build()
                                         )
+                                        .quantityToFiatConversionRate(0.0)
                                         .build()
                                 )
                                 .name("name")
@@ -2248,6 +2300,7 @@ internal class PackageListPageResponseTest {
                                                 .unitPrice(0.0)
                                                 .build()
                                         )
+                                        .quantityToFiatConversionRate(0.0)
                                         .build()
                                 )
                                 .customFields(
@@ -2665,6 +2718,11 @@ internal class PackageListPageResponseTest {
                                         .subscriptionTemplateId(
                                             "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                         )
+                                        .accessPolicy(
+                                            PackageListResponse.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .build()
                                 )
                                 .build()
@@ -2788,6 +2846,11 @@ internal class PackageListPageResponseTest {
                                         )
                                         .subscriptionTemplateId(
                                             "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .accessPolicy(
+                                            PackageListResponse.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
                                         )
                                         .build()
                                 )
@@ -2958,6 +3021,20 @@ internal class PackageListPageResponseTest {
                                 .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    PackageListResponse.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            PackageListResponse.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            PackageListResponse.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     PackageListResponse.Subscription.QuantityManagementMode
                                         .SEAT_BASED

@@ -152,6 +152,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -316,6 +317,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -563,6 +565,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -1076,6 +1079,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -1248,6 +1258,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -1280,6 +1297,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -1484,6 +1502,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -1549,6 +1588,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -2045,6 +2105,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -2161,6 +2226,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -2219,6 +2289,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -2417,6 +2488,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -2563,6 +2648,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -2727,6 +2813,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -2974,6 +3061,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -3487,6 +3575,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -3659,6 +3754,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -3691,6 +3793,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -3895,6 +3998,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -3960,6 +4084,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -4456,6 +4601,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -4572,6 +4722,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -4630,6 +4785,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -4828,6 +4984,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -4974,6 +5144,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -5138,6 +5309,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -5385,6 +5557,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -5898,6 +6071,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -6070,6 +6250,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -6102,6 +6289,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -6306,6 +6494,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -6371,6 +6580,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -6867,6 +7097,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -6983,6 +7218,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -7041,6 +7281,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -7239,6 +7480,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -7385,6 +7640,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -7549,6 +7805,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -7796,6 +8053,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -8309,6 +8567,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -8481,6 +8746,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -8513,6 +8785,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -8717,6 +8990,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -8782,6 +9076,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -9278,6 +9593,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -9394,6 +9714,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -9452,6 +9777,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -9650,6 +9976,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -9796,6 +10136,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -9960,6 +10301,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -10207,6 +10549,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -10720,6 +11063,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -10892,6 +11242,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -10924,6 +11281,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -11128,6 +11486,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -11193,6 +11572,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -11689,6 +12089,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -11805,6 +12210,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -11863,6 +12273,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -12061,6 +12472,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -12207,6 +12632,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -12371,6 +12797,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -12618,6 +13045,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -13131,6 +13559,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -13303,6 +13738,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -13335,6 +13777,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -13539,6 +13982,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -13604,6 +14068,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -14100,6 +14585,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -14216,6 +14706,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -14274,6 +14769,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -14472,6 +14968,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -14618,6 +15128,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -14782,6 +15293,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -15029,6 +15541,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -15542,6 +16055,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -15714,6 +16234,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -15746,6 +16273,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -15950,6 +16478,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -16015,6 +16564,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -16511,6 +17081,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -16627,6 +17202,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -16685,6 +17265,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -16883,6 +17464,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -17029,6 +17624,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -17193,6 +17789,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -17440,6 +18037,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -17953,6 +18551,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -18125,6 +18730,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -18157,6 +18769,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -18361,6 +18974,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -18426,6 +19060,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -18922,6 +19577,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -19038,6 +19698,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -19096,6 +19761,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -19294,6 +19960,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -19440,6 +20120,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -19604,6 +20285,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -19851,6 +20533,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -20364,6 +21047,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -20536,6 +21226,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -20568,6 +21265,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -20772,6 +21470,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -20837,6 +21556,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -21333,6 +22073,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -21449,6 +22194,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -21507,6 +22257,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -21705,6 +22456,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -21851,6 +22616,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -22015,6 +22781,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -22262,6 +23029,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -22775,6 +23543,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -22947,6 +23722,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -22979,6 +23761,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -23183,6 +23966,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -23248,6 +24052,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -23744,6 +24569,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -23860,6 +24690,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -23918,6 +24753,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -24116,6 +24952,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -24262,6 +25112,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -24426,6 +25277,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -24673,6 +25525,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -25186,6 +26039,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -25358,6 +26218,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -25390,6 +26257,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -25594,6 +26462,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -25659,6 +26548,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -26155,6 +27065,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -26271,6 +27186,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -26329,6 +27249,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -26527,6 +27448,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -26673,6 +27608,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -26837,6 +27773,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -27084,6 +28021,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -27597,6 +28535,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -27769,6 +28714,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -27801,6 +28753,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -28005,6 +28958,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -28070,6 +29044,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -28566,6 +29561,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -28682,6 +29682,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -28740,6 +29745,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -28938,6 +29944,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -29084,6 +30104,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -29248,6 +30269,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -29495,6 +30517,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -30008,6 +31031,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -30180,6 +31210,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -30212,6 +31249,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -30416,6 +31454,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -30481,6 +31540,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -30977,6 +32057,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -31093,6 +32178,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -31151,6 +32241,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -31349,6 +32440,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -31495,6 +32600,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -31659,6 +32765,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -31906,6 +33013,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -32419,6 +33527,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -32591,6 +33706,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -32623,6 +33745,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -32827,6 +33950,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -32892,6 +34036,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -33388,6 +34553,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -33504,6 +34674,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -33562,6 +34737,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -33760,6 +34936,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -33906,6 +35096,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -34070,6 +35261,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -34317,6 +35509,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -34830,6 +36023,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -35002,6 +36202,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -35034,6 +36241,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -35238,6 +36446,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -35303,6 +36532,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -35799,6 +37049,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -35915,6 +37170,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -35973,6 +37233,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -36171,6 +37432,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -36317,6 +37592,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -36481,6 +37757,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -36728,6 +38005,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -37241,6 +38519,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -37413,6 +38698,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -37445,6 +38737,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -37649,6 +38942,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -37714,6 +39028,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -38210,6 +39545,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -38326,6 +39666,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -38384,6 +39729,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -38582,6 +39928,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED
@@ -38726,6 +40086,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Commit.InvoiceSchedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Commit.InvoiceSchedule
                                                 .RecurringSchedule
@@ -38890,6 +40251,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.Discount.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.Discount.Schedule.RecurringSchedule
                                                 .builder()
@@ -39137,6 +40499,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddCommit
@@ -39650,6 +41013,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCommit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCommit
@@ -39822,6 +41192,13 @@ internal class ErrorHandlingTest {
                                                         .isProrated(true)
                                                         .build()
                                                 )
+                                                .accessPolicy(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddRecurringCredit
+                                                        .SubscriptionConfig
+                                                        .AccessPolicy
+                                                        .BILLING_PERIOD_PAID
+                                                )
                                                 .allocation(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddRecurringCredit
@@ -39854,6 +41231,7 @@ internal class ErrorHandlingTest {
                                                     "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
                                                 )
                                                 .doNotInvoice(true)
+                                                .quantityToFiatConversionRate(0.0)
                                                 .recurringSchedule(
                                                     ContractCreateParams.PackageCustomizations
                                                         .AddScheduledCharge
@@ -40058,6 +41436,27 @@ internal class ErrorHandlingTest {
                                         )
                                         .initialQuantity(0.0)
                                         .name("name")
+                                        .paymentGateConfig(
+                                            ContractCreateParams.PackageCustomizations
+                                                .AddSubscription
+                                                .PaymentGateConfig
+                                                .builder()
+                                                .paymentGateType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .PaymentGateType
+                                                        .STRIPE
+                                                )
+                                                .taxType(
+                                                    ContractCreateParams.PackageCustomizations
+                                                        .AddSubscription
+                                                        .PaymentGateConfig
+                                                        .TaxType
+                                                        .NONE
+                                                )
+                                                .build()
+                                        )
                                         .quantityManagementMode(
                                             ContractCreateParams.PackageCustomizations
                                                 .AddSubscription
@@ -40123,6 +41522,27 @@ internal class ErrorHandlingTest {
                                         .builder()
                                         .billingAnchorDate(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
+                                        )
+                                        .build()
+                                )
+                                .setBillingProviderConfiguration(
+                                    ContractCreateParams.PackageCustomizations
+                                        .SetBillingProviderConfiguration
+                                        .builder()
+                                        .billingProvider(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .BillingProvider
+                                                .AWS_MARKETPLACE
+                                        )
+                                        .billingProviderConfigurationId(
+                                            "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
+                                        )
+                                        .deliveryMethod(
+                                            ContractCreateParams.PackageCustomizations
+                                                .SetBillingProviderConfiguration
+                                                .DeliveryMethod
+                                                .DIRECT_TO_BILLING_PROVIDER
                                         )
                                         .build()
                                 )
@@ -40619,6 +42039,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCommit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCommit.SubscriptionConfig
                                                 .Allocation
@@ -40735,6 +42160,11 @@ internal class ErrorHandlingTest {
                                                 .build()
                                         )
                                         .subscriptionId("subscription_id")
+                                        .accessPolicy(
+                                            ContractCreateParams.RecurringCredit.SubscriptionConfig
+                                                .AccessPolicy
+                                                .BILLING_PERIOD_PAID
+                                        )
                                         .allocation(
                                             ContractCreateParams.RecurringCredit.SubscriptionConfig
                                                 .Allocation
@@ -40793,6 +42223,7 @@ internal class ErrorHandlingTest {
                                     ContractCreateParams.ScheduledCharge.Schedule.builder()
                                         .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                         .doNotInvoice(true)
+                                        .quantityToFiatConversionRate(0.0)
                                         .recurringSchedule(
                                             ContractCreateParams.ScheduledCharge.Schedule
                                                 .RecurringSchedule
@@ -40991,6 +42422,20 @@ internal class ErrorHandlingTest {
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .initialQuantity(0.0)
                                 .name("name")
+                                .paymentGateConfig(
+                                    ContractCreateParams.Subscription.PaymentGateConfig.builder()
+                                        .paymentGateType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .PaymentGateType
+                                                .STRIPE
+                                        )
+                                        .taxType(
+                                            ContractCreateParams.Subscription.PaymentGateConfig
+                                                .TaxType
+                                                .NONE
+                                        )
+                                        .build()
+                                )
                                 .quantityManagementMode(
                                     ContractCreateParams.Subscription.QuantityManagementMode
                                         .SEAT_BASED

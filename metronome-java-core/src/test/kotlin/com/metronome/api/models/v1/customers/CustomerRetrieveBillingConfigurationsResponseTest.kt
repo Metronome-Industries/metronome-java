@@ -26,8 +26,7 @@ internal class CustomerRetrieveBillingConfigurationsResponseTest {
                         .configuration(
                             CustomerRetrieveBillingConfigurationsResponse.Data.Configuration
                                 .builder()
-                                .awsCustomerAccountId("aws_customer_account_id")
-                                .awsLicenseArn("aws_license_arn")
+                                .putAdditionalProperty("foo", JsonValue.from("bar"))
                                 .build()
                         )
                         .customerId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -98,8 +97,7 @@ internal class CustomerRetrieveBillingConfigurationsResponseTest {
                     )
                     .configuration(
                         CustomerRetrieveBillingConfigurationsResponse.Data.Configuration.builder()
-                            .awsCustomerAccountId("aws_customer_account_id")
-                            .awsLicenseArn("aws_license_arn")
+                            .putAdditionalProperty("foo", JsonValue.from("bar"))
                             .build()
                     )
                     .customerId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -175,8 +173,7 @@ internal class CustomerRetrieveBillingConfigurationsResponseTest {
                         .configuration(
                             CustomerRetrieveBillingConfigurationsResponse.Data.Configuration
                                 .builder()
-                                .awsCustomerAccountId("aws_customer_account_id")
-                                .awsLicenseArn("aws_license_arn")
+                                .putAdditionalProperty("foo", JsonValue.from("bar"))
                                 .build()
                         )
                         .customerId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")

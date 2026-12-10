@@ -111,6 +111,7 @@ internal class CreditTest {
                 )
                 .subscriptionConfig(
                     Credit.SubscriptionConfig.builder()
+                        .accessPolicy(Credit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID)
                         .allocation(Credit.SubscriptionConfig.Allocation.INDIVIDUAL)
                         .applySeatIncreaseConfig(
                             Credit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -229,6 +230,7 @@ internal class CreditTest {
         assertThat(credit.subscriptionConfig())
             .contains(
                 Credit.SubscriptionConfig.builder()
+                    .accessPolicy(Credit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID)
                     .allocation(Credit.SubscriptionConfig.Allocation.INDIVIDUAL)
                     .applySeatIncreaseConfig(
                         Credit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -341,6 +343,7 @@ internal class CreditTest {
                 )
                 .subscriptionConfig(
                     Credit.SubscriptionConfig.builder()
+                        .accessPolicy(Credit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID)
                         .allocation(Credit.SubscriptionConfig.Allocation.INDIVIDUAL)
                         .applySeatIncreaseConfig(
                             Credit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()

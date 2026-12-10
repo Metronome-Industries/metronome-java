@@ -10244,6 +10244,7 @@ private constructor(
     class SubscriptionConfig
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     private constructor(
+        private val accessPolicy: JsonField<AccessPolicy>,
         private val allocation: JsonField<Allocation>,
         private val applySeatIncreaseConfig: JsonField<ApplySeatIncreaseConfig>,
         private val subscriptionId: JsonField<String>,
@@ -10252,6 +10253,9 @@ private constructor(
 
         @JsonCreator
         private constructor(
+            @JsonProperty("access_policy")
+            @ExcludeMissing
+            accessPolicy: JsonField<AccessPolicy> = JsonMissing.of(),
             @JsonProperty("allocation")
             @ExcludeMissing
             allocation: JsonField<Allocation> = JsonMissing.of(),
@@ -10261,7 +10265,17 @@ private constructor(
             @JsonProperty("subscription_id")
             @ExcludeMissing
             subscriptionId: JsonField<String> = JsonMissing.of(),
-        ) : this(allocation, applySeatIncreaseConfig, subscriptionId, mutableMapOf())
+        ) : this(accessPolicy, allocation, applySeatIncreaseConfig, subscriptionId, mutableMapOf())
+
+        /**
+         * Controls when a customer can access this commit when the attached subscription is
+         * payment-gated. `BILLING_PERIOD_PAID` releases the commit after payment for its billing
+         * period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases the commit after the first payment.
+         *
+         * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun accessPolicy(): Optional<AccessPolicy> = accessPolicy.getOptional("access_policy")
 
         /**
          * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
@@ -10281,6 +10295,16 @@ private constructor(
          *   the server responded with an unexpected value).
          */
         fun subscriptionId(): Optional<String> = subscriptionId.getOptional("subscription_id")
+
+        /**
+         * Returns the raw JSON value of [accessPolicy].
+         *
+         * Unlike [accessPolicy], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("access_policy")
+        @ExcludeMissing
+        fun _accessPolicy(): JsonField<AccessPolicy> = accessPolicy
 
         /**
          * Returns the raw JSON value of [allocation].
@@ -10332,6 +10356,7 @@ private constructor(
         /** A builder for [SubscriptionConfig]. */
         class Builder internal constructor() {
 
+            private var accessPolicy: JsonField<AccessPolicy> = JsonMissing.of()
             private var allocation: JsonField<Allocation> = JsonMissing.of()
             private var applySeatIncreaseConfig: JsonField<ApplySeatIncreaseConfig> =
                 JsonMissing.of()
@@ -10340,10 +10365,30 @@ private constructor(
 
             @JvmSynthetic
             internal fun from(subscriptionConfig: SubscriptionConfig) = apply {
+                accessPolicy = subscriptionConfig.accessPolicy
                 allocation = subscriptionConfig.allocation
                 applySeatIncreaseConfig = subscriptionConfig.applySeatIncreaseConfig
                 subscriptionId = subscriptionConfig.subscriptionId
                 additionalProperties = subscriptionConfig.additionalProperties.toMutableMap()
+            }
+
+            /**
+             * Controls when a customer can access this commit when the attached subscription is
+             * payment-gated. `BILLING_PERIOD_PAID` releases the commit after payment for its
+             * billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases the commit after the
+             * first payment.
+             */
+            fun accessPolicy(accessPolicy: AccessPolicy) = accessPolicy(JsonField.of(accessPolicy))
+
+            /**
+             * Sets [Builder.accessPolicy] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.accessPolicy] with a well-typed [AccessPolicy] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun accessPolicy(accessPolicy: JsonField<AccessPolicy>) = apply {
+                this.accessPolicy = accessPolicy
             }
 
             fun allocation(allocation: Allocation) = allocation(JsonField.of(allocation))
@@ -10413,6 +10458,7 @@ private constructor(
              */
             fun build(): SubscriptionConfig =
                 SubscriptionConfig(
+                    accessPolicy,
                     allocation,
                     applySeatIncreaseConfig,
                     subscriptionId,
@@ -10436,6 +10482,7 @@ private constructor(
                 return@apply
             }
 
+            accessPolicy().ifPresent { it.validate() }
             allocation().ifPresent { it.validate() }
             applySeatIncreaseConfig().ifPresent { it.validate() }
             subscriptionId()
@@ -10458,9 +10505,157 @@ private constructor(
          */
         @JvmSynthetic
         internal fun validity(): Int =
-            (allocation.asKnown().getOrNull()?.validity() ?: 0) +
+            (accessPolicy.asKnown().getOrNull()?.validity() ?: 0) +
+                (allocation.asKnown().getOrNull()?.validity() ?: 0) +
                 (applySeatIncreaseConfig.asKnown().getOrNull()?.validity() ?: 0) +
                 (if (subscriptionId.asKnown().isPresent) 1 else 0)
+
+        /**
+         * Controls when a customer can access this commit when the attached subscription is
+         * payment-gated. `BILLING_PERIOD_PAID` releases the commit after payment for its billing
+         * period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases the commit after the first payment.
+         */
+        class AccessPolicy @JsonCreator private constructor(private val value: JsonField<String>) :
+            Enum {
+
+            /**
+             * Returns this class instance's raw value.
+             *
+             * This is usually only useful if this instance was deserialized from data that doesn't
+             * match any known member, and you want to know that value. For example, if the SDK is
+             * on an older version than the API, then the API may respond with new members that the
+             * SDK is unaware of.
+             */
+            @com.fasterxml.jackson.annotation.JsonValue fun _value(): JsonField<String> = value
+
+            companion object {
+
+                @JvmField val BILLING_PERIOD_PAID = of("BILLING_PERIOD_PAID")
+
+                @JvmField
+                val INITIAL_BILLING_PERIOD_PAID_ONLY = of("INITIAL_BILLING_PERIOD_PAID_ONLY")
+
+                @JvmStatic fun of(value: String) = AccessPolicy(JsonField.of(value))
+            }
+
+            /** An enum containing [AccessPolicy]'s known values. */
+            enum class Known {
+                BILLING_PERIOD_PAID,
+                INITIAL_BILLING_PERIOD_PAID_ONLY,
+            }
+
+            /**
+             * An enum containing [AccessPolicy]'s known values, as well as an [_UNKNOWN] member.
+             *
+             * An instance of [AccessPolicy] can contain an unknown value in a couple of cases:
+             * - It was deserialized from data that doesn't match any known member. For example, if
+             *   the SDK is on an older version than the API, then the API may respond with new
+             *   members that the SDK is unaware of.
+             * - It was constructed with an arbitrary value using the [of] method.
+             */
+            enum class Value {
+                BILLING_PERIOD_PAID,
+                INITIAL_BILLING_PERIOD_PAID_ONLY,
+                /**
+                 * An enum member indicating that [AccessPolicy] was instantiated with an unknown
+                 * value.
+                 */
+                _UNKNOWN,
+            }
+
+            /**
+             * Returns an enum member corresponding to this class instance's value, or
+             * [Value._UNKNOWN] if the class was instantiated with an unknown value.
+             *
+             * Use the [known] method instead if you're certain the value is always known or if you
+             * want to throw for the unknown case.
+             */
+            fun value(): Value =
+                when (this) {
+                    BILLING_PERIOD_PAID -> Value.BILLING_PERIOD_PAID
+                    INITIAL_BILLING_PERIOD_PAID_ONLY -> Value.INITIAL_BILLING_PERIOD_PAID_ONLY
+                    else -> Value._UNKNOWN
+                }
+
+            /**
+             * Returns an enum member corresponding to this class instance's value.
+             *
+             * Use the [value] method instead if you're uncertain the value is always known and
+             * don't want to throw for the unknown case.
+             *
+             * @throws MetronomeInvalidDataException if this class instance's value is a not a known
+             *   member.
+             */
+            fun known(): Known =
+                when (this) {
+                    BILLING_PERIOD_PAID -> Known.BILLING_PERIOD_PAID
+                    INITIAL_BILLING_PERIOD_PAID_ONLY -> Known.INITIAL_BILLING_PERIOD_PAID_ONLY
+                    else -> throw MetronomeInvalidDataException("Unknown AccessPolicy: $value")
+                }
+
+            /**
+             * Returns this class instance's primitive wire representation.
+             *
+             * This differs from the [toString] method because that method is primarily for
+             * debugging and generally doesn't throw.
+             *
+             * @throws MetronomeInvalidDataException if this class instance's value does not have
+             *   the expected primitive type.
+             */
+            fun asString(): String =
+                _value().asString().orElseThrow {
+                    MetronomeInvalidDataException("Value is not a String")
+                }
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws MetronomeInvalidDataException if any value type in this object doesn't match
+             *   its expected type.
+             */
+            fun validate(): AccessPolicy = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                known()
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: MetronomeInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            @JvmSynthetic internal fun validity(): Int = if (value() == Value._UNKNOWN) 0 else 1
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is AccessPolicy && value == other.value
+            }
+
+            override fun hashCode() = value.hashCode()
+
+            override fun toString() = value.toString()
+        }
 
         class Allocation @JsonCreator private constructor(private val value: JsonField<String>) :
             Enum {
@@ -10792,6 +10987,7 @@ private constructor(
             }
 
             return other is SubscriptionConfig &&
+                accessPolicy == other.accessPolicy &&
                 allocation == other.allocation &&
                 applySeatIncreaseConfig == other.applySeatIncreaseConfig &&
                 subscriptionId == other.subscriptionId &&
@@ -10799,13 +10995,19 @@ private constructor(
         }
 
         private val hashCode: Int by lazy {
-            Objects.hash(allocation, applySeatIncreaseConfig, subscriptionId, additionalProperties)
+            Objects.hash(
+                accessPolicy,
+                allocation,
+                applySeatIncreaseConfig,
+                subscriptionId,
+                additionalProperties,
+            )
         }
 
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "SubscriptionConfig{allocation=$allocation, applySeatIncreaseConfig=$applySeatIncreaseConfig, subscriptionId=$subscriptionId, additionalProperties=$additionalProperties}"
+            "SubscriptionConfig{accessPolicy=$accessPolicy, allocation=$allocation, applySeatIncreaseConfig=$applySeatIncreaseConfig, subscriptionId=$subscriptionId, additionalProperties=$additionalProperties}"
     }
 
     override fun equals(other: Any?): Boolean {

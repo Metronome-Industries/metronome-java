@@ -157,6 +157,9 @@ internal class ContractWithoutAmendmentsTest {
                         )
                         .subscriptionConfig(
                             Commit.SubscriptionConfig.builder()
+                                .accessPolicy(
+                                    Commit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                                )
                                 .allocation(Commit.SubscriptionConfig.Allocation.INDIVIDUAL)
                                 .applySeatIncreaseConfig(
                                     Commit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -415,6 +418,9 @@ internal class ContractWithoutAmendmentsTest {
                         )
                         .subscriptionConfig(
                             Credit.SubscriptionConfig.builder()
+                                .accessPolicy(
+                                    Credit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                                )
                                 .allocation(Credit.SubscriptionConfig.Allocation.INDIVIDUAL)
                                 .applySeatIncreaseConfig(
                                     Credit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -761,6 +767,10 @@ internal class ContractWithoutAmendmentsTest {
                                         .build()
                                 )
                                 .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                .accessPolicy(
+                                    RecurringCommitSubscriptionConfig.AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .build()
                         )
                         .build()
@@ -875,6 +885,10 @@ internal class ContractWithoutAmendmentsTest {
                                         .build()
                                 )
                                 .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                .accessPolicy(
+                                    RecurringCommitSubscriptionConfig.AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .build()
                         )
                         .build()
@@ -1154,6 +1168,9 @@ internal class ContractWithoutAmendmentsTest {
                     )
                     .subscriptionConfig(
                         Commit.SubscriptionConfig.builder()
+                            .accessPolicy(
+                                Commit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                            )
                             .allocation(Commit.SubscriptionConfig.Allocation.INDIVIDUAL)
                             .applySeatIncreaseConfig(
                                 Commit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -1409,6 +1426,9 @@ internal class ContractWithoutAmendmentsTest {
                     )
                     .subscriptionConfig(
                         Credit.SubscriptionConfig.builder()
+                            .accessPolicy(
+                                Credit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                            )
                             .allocation(Credit.SubscriptionConfig.Allocation.INDIVIDUAL)
                             .applySeatIncreaseConfig(
                                 Credit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -1747,6 +1767,9 @@ internal class ContractWithoutAmendmentsTest {
                                     .build()
                             )
                             .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                            .accessPolicy(
+                                RecurringCommitSubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                            )
                             .build()
                     )
                     .build()
@@ -1858,6 +1881,9 @@ internal class ContractWithoutAmendmentsTest {
                                     .build()
                             )
                             .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                            .accessPolicy(
+                                RecurringCommitSubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                            )
                             .build()
                     )
                     .build()
@@ -2143,6 +2169,9 @@ internal class ContractWithoutAmendmentsTest {
                         )
                         .subscriptionConfig(
                             Commit.SubscriptionConfig.builder()
+                                .accessPolicy(
+                                    Commit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                                )
                                 .allocation(Commit.SubscriptionConfig.Allocation.INDIVIDUAL)
                                 .applySeatIncreaseConfig(
                                     Commit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -2401,6 +2430,9 @@ internal class ContractWithoutAmendmentsTest {
                         )
                         .subscriptionConfig(
                             Credit.SubscriptionConfig.builder()
+                                .accessPolicy(
+                                    Credit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                                )
                                 .allocation(Credit.SubscriptionConfig.Allocation.INDIVIDUAL)
                                 .applySeatIncreaseConfig(
                                     Credit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -2747,6 +2779,10 @@ internal class ContractWithoutAmendmentsTest {
                                         .build()
                                 )
                                 .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                .accessPolicy(
+                                    RecurringCommitSubscriptionConfig.AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .build()
                         )
                         .build()
@@ -2861,6 +2897,10 @@ internal class ContractWithoutAmendmentsTest {
                                         .build()
                                 )
                                 .subscriptionId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                .accessPolicy(
+                                    RecurringCommitSubscriptionConfig.AccessPolicy
+                                        .BILLING_PERIOD_PAID
+                                )
                                 .build()
                         )
                         .build()

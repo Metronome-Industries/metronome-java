@@ -64,6 +64,7 @@ internal class ContractAmendParamsTest {
                         ContractAmendParams.Commit.InvoiceSchedule.builder()
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .doNotInvoice(true)
+                            .quantityToFiatConversionRate(0.0)
                             .recurringSchedule(
                                 ContractAmendParams.Commit.InvoiceSchedule.RecurringSchedule
                                     .builder()
@@ -198,6 +199,7 @@ internal class ContractAmendParamsTest {
                         ContractAmendParams.Discount.Schedule.builder()
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .doNotInvoice(true)
+                            .quantityToFiatConversionRate(0.0)
                             .recurringSchedule(
                                 ContractAmendParams.Discount.Schedule.RecurringSchedule.builder()
                                     .amountDistribution(
@@ -351,6 +353,7 @@ internal class ContractAmendParamsTest {
                         ContractAmendParams.ScheduledCharge.Schedule.builder()
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .doNotInvoice(true)
+                            .quantityToFiatConversionRate(0.0)
                             .recurringSchedule(
                                 ContractAmendParams.ScheduledCharge.Schedule.RecurringSchedule
                                     .builder()
@@ -455,6 +458,7 @@ internal class ContractAmendParamsTest {
                             ContractAmendParams.Commit.InvoiceSchedule.builder()
                                 .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .doNotInvoice(true)
+                                .quantityToFiatConversionRate(0.0)
                                 .recurringSchedule(
                                     ContractAmendParams.Commit.InvoiceSchedule.RecurringSchedule
                                         .builder()
@@ -602,6 +606,7 @@ internal class ContractAmendParamsTest {
                             ContractAmendParams.Discount.Schedule.builder()
                                 .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .doNotInvoice(true)
+                                .quantityToFiatConversionRate(0.0)
                                 .recurringSchedule(
                                     ContractAmendParams.Discount.Schedule.RecurringSchedule
                                         .builder()
@@ -761,6 +766,7 @@ internal class ContractAmendParamsTest {
                             ContractAmendParams.ScheduledCharge.Schedule.builder()
                                 .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .doNotInvoice(true)
+                                .quantityToFiatConversionRate(0.0)
                                 .recurringSchedule(
                                     ContractAmendParams.ScheduledCharge.Schedule.RecurringSchedule
                                         .builder()
@@ -862,6 +868,7 @@ internal class ContractAmendParamsTest {
                         ContractAmendParams.Commit.InvoiceSchedule.builder()
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .doNotInvoice(true)
+                            .quantityToFiatConversionRate(0.0)
                             .recurringSchedule(
                                 ContractAmendParams.Commit.InvoiceSchedule.RecurringSchedule
                                     .builder()
@@ -999,6 +1006,7 @@ internal class ContractAmendParamsTest {
                         ContractAmendParams.Discount.Schedule.builder()
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .doNotInvoice(true)
+                            .quantityToFiatConversionRate(0.0)
                             .recurringSchedule(
                                 ContractAmendParams.Discount.Schedule.RecurringSchedule.builder()
                                     .amountDistribution(
@@ -1156,6 +1164,7 @@ internal class ContractAmendParamsTest {
                         ContractAmendParams.ScheduledCharge.Schedule.builder()
                             .creditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .doNotInvoice(true)
+                            .quantityToFiatConversionRate(0.0)
                             .recurringSchedule(
                                 ContractAmendParams.ScheduledCharge.Schedule.RecurringSchedule
                                     .builder()

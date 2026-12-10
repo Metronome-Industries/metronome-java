@@ -47,8 +47,9 @@ private constructor(
     fun billingProviderCustomerId(): String = body.billingProviderCustomerId()
 
     /**
-     * Deprecated and ignored by the server. The customer ID comes from
-     * `billing_provider_customer_id`.
+     * Deprecated. Ignored and not stored by the server. Plans don't support AWS Concurrent
+     * Agreements and don't take an AWS account ID or a License ARN. To send them, use the
+     * `setCustomerBillingProviderConfigurations` endpoint on contracts.
      *
      * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -214,8 +215,9 @@ private constructor(
         }
 
         /**
-         * Deprecated and ignored by the server. The customer ID comes from
-         * `billing_provider_customer_id`.
+         * Deprecated. Ignored and not stored by the server. Plans don't support AWS Concurrent
+         * Agreements and don't take an AWS account ID or a License ARN. To send them, use the
+         * `setCustomerBillingProviderConfigurations` endpoint on contracts.
          */
         @Deprecated("deprecated")
         fun awsCustomerAccountId(awsCustomerAccountId: String) = apply {
@@ -500,8 +502,9 @@ private constructor(
             billingProviderCustomerId.getRequired("billing_provider_customer_id")
 
         /**
-         * Deprecated and ignored by the server. The customer ID comes from
-         * `billing_provider_customer_id`.
+         * Deprecated. Ignored and not stored by the server. Plans don't support AWS Concurrent
+         * Agreements and don't take an AWS account ID or a License ARN. To send them, use the
+         * `setCustomerBillingProviderConfigurations` endpoint on contracts.
          *
          * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -668,8 +671,9 @@ private constructor(
             }
 
             /**
-             * Deprecated and ignored by the server. The customer ID comes from
-             * `billing_provider_customer_id`.
+             * Deprecated. Ignored and not stored by the server. Plans don't support AWS Concurrent
+             * Agreements and don't take an AWS account ID or a License ARN. To send them, use the
+             * `setCustomerBillingProviderConfigurations` endpoint on contracts.
              */
             @Deprecated("deprecated")
             fun awsCustomerAccountId(awsCustomerAccountId: String) =

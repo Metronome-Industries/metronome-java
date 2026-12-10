@@ -162,6 +162,9 @@ internal class CommitListPageResponseTest {
                         )
                         .subscriptionConfig(
                             Commit.SubscriptionConfig.builder()
+                                .accessPolicy(
+                                    Commit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                                )
                                 .allocation(Commit.SubscriptionConfig.Allocation.INDIVIDUAL)
                                 .applySeatIncreaseConfig(
                                     Commit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -313,6 +316,9 @@ internal class CommitListPageResponseTest {
                     )
                     .subscriptionConfig(
                         Commit.SubscriptionConfig.builder()
+                            .accessPolicy(
+                                Commit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                            )
                             .allocation(Commit.SubscriptionConfig.Allocation.INDIVIDUAL)
                             .applySeatIncreaseConfig(
                                 Commit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
@@ -474,6 +480,9 @@ internal class CommitListPageResponseTest {
                         )
                         .subscriptionConfig(
                             Commit.SubscriptionConfig.builder()
+                                .accessPolicy(
+                                    Commit.SubscriptionConfig.AccessPolicy.BILLING_PERIOD_PAID
+                                )
                                 .allocation(Commit.SubscriptionConfig.Allocation.INDIVIDUAL)
                                 .applySeatIncreaseConfig(
                                     Commit.SubscriptionConfig.ApplySeatIncreaseConfig.builder()
