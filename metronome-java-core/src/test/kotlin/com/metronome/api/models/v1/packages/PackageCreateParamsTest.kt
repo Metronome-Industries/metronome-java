@@ -425,6 +425,11 @@ internal class PackageCreateParamsTest {
                     .anchorDate(PackageCreateParams.RecurringCommit.AnchorDate.SUBSCRIPTION_START)
                     .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                     .addApplicableProductTag("string")
+                    .customFields(
+                        PackageCreateParams.RecurringCommit.CustomFields.builder()
+                            .putAdditionalProperty("foo", JsonValue.from("string"))
+                            .build()
+                    )
                     .description("description")
                     .duration(
                         PackageCreateParams.RecurringCommit.Duration.builder()
@@ -541,6 +546,11 @@ internal class PackageCreateParamsTest {
                     .anchorDate(PackageCreateParams.RecurringCredit.AnchorDate.SUBSCRIPTION_START)
                     .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                     .addApplicableProductTag("string")
+                    .customFields(
+                        PackageCreateParams.RecurringCredit.CustomFields.builder()
+                            .putAdditionalProperty("foo", JsonValue.from("string"))
+                            .build()
+                    )
                     .description("description")
                     .duration(
                         PackageCreateParams.RecurringCredit.Duration.builder()
@@ -1265,6 +1275,11 @@ internal class PackageCreateParamsTest {
                         )
                         .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                         .addApplicableProductTag("string")
+                        .customFields(
+                            PackageCreateParams.RecurringCommit.CustomFields.builder()
+                                .putAdditionalProperty("foo", JsonValue.from("string"))
+                                .build()
+                        )
                         .description("description")
                         .duration(
                             PackageCreateParams.RecurringCommit.Duration.builder()
@@ -1391,6 +1406,11 @@ internal class PackageCreateParamsTest {
                         )
                         .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                         .addApplicableProductTag("string")
+                        .customFields(
+                            PackageCreateParams.RecurringCredit.CustomFields.builder()
+                                .putAdditionalProperty("foo", JsonValue.from("string"))
+                                .build()
+                        )
                         .description("description")
                         .duration(
                             PackageCreateParams.RecurringCredit.Duration.builder()
@@ -2114,6 +2134,11 @@ internal class PackageCreateParamsTest {
                     .anchorDate(PackageCreateParams.RecurringCommit.AnchorDate.SUBSCRIPTION_START)
                     .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                     .addApplicableProductTag("string")
+                    .customFields(
+                        PackageCreateParams.RecurringCommit.CustomFields.builder()
+                            .putAdditionalProperty("foo", JsonValue.from("string"))
+                            .build()
+                    )
                     .description("description")
                     .duration(
                         PackageCreateParams.RecurringCommit.Duration.builder()
@@ -2231,6 +2256,11 @@ internal class PackageCreateParamsTest {
                     .anchorDate(PackageCreateParams.RecurringCredit.AnchorDate.SUBSCRIPTION_START)
                     .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                     .addApplicableProductTag("string")
+                    .customFields(
+                        PackageCreateParams.RecurringCredit.CustomFields.builder()
+                            .putAdditionalProperty("foo", JsonValue.from("string"))
+                            .build()
+                    )
                     .description("description")
                     .duration(
                         PackageCreateParams.RecurringCredit.Duration.builder()

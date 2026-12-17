@@ -656,6 +656,11 @@ internal class ContractServiceAsyncTest {
                             .anchorDate(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .addApplicableProductTag("string")
+                            .customFields(
+                                ContractEditParams.AddRecurringCommit.CustomFields.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("string"))
+                                    .build()
+                            )
                             .description("description")
                             .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .hierarchyConfiguration(
@@ -791,6 +796,11 @@ internal class ContractServiceAsyncTest {
                             .anchorDate(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .addApplicableProductTag("string")
+                            .customFields(
+                                ContractEditParams.AddRecurringCredit.CustomFields.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("string"))
+                                    .build()
+                            )
                             .description("description")
                             .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .hierarchyConfiguration(
@@ -1160,6 +1170,7 @@ internal class ContractServiceAsyncTest {
                             .build()
                     )
                     .allowContractEndingBeforeFinalizedInvoice(true)
+                    .allowSubhourAlignment(true)
                     .addArchiveCommit(
                         ContractEditParams.ArchiveCommit.builder()
                             .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")

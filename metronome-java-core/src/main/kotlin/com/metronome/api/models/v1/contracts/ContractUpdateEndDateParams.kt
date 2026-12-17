@@ -62,6 +62,15 @@ private constructor(
         body.allowEndingBeforeFinalizedInvoice()
 
     /**
+     * If true, `ending_before` may fall off an hour boundary (e.g. 1:30 instead of 1:00). Defaults
+     * to false, which requires it to be on an hour boundary.
+     *
+     * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun allowSubhourAlignment(): Optional<Boolean> = body.allowSubhourAlignment()
+
+    /**
      * RFC 3339 timestamp indicating when the contract will end (exclusive). If not provided, the
      * contract will be updated to be open-ended.
      *
@@ -92,6 +101,14 @@ private constructor(
      */
     fun _allowEndingBeforeFinalizedInvoice(): JsonField<Boolean> =
         body._allowEndingBeforeFinalizedInvoice()
+
+    /**
+     * Returns the raw JSON value of [allowSubhourAlignment].
+     *
+     * Unlike [allowSubhourAlignment], this method doesn't throw if the JSON field has an unexpected
+     * type.
+     */
+    fun _allowSubhourAlignment(): JsonField<Boolean> = body._allowSubhourAlignment()
 
     /**
      * Returns the raw JSON value of [endingBefore].
@@ -146,7 +163,9 @@ private constructor(
          * - [contractId]
          * - [customerId]
          * - [allowEndingBeforeFinalizedInvoice]
+         * - [allowSubhourAlignment]
          * - [endingBefore]
+         * - etc.
          */
         fun body(body: Body) = apply { this.body = body.toBuilder() }
 
@@ -193,6 +212,25 @@ private constructor(
         fun allowEndingBeforeFinalizedInvoice(
             allowEndingBeforeFinalizedInvoice: JsonField<Boolean>
         ) = apply { body.allowEndingBeforeFinalizedInvoice(allowEndingBeforeFinalizedInvoice) }
+
+        /**
+         * If true, `ending_before` may fall off an hour boundary (e.g. 1:30 instead of 1:00).
+         * Defaults to false, which requires it to be on an hour boundary.
+         */
+        fun allowSubhourAlignment(allowSubhourAlignment: Boolean) = apply {
+            body.allowSubhourAlignment(allowSubhourAlignment)
+        }
+
+        /**
+         * Sets [Builder.allowSubhourAlignment] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.allowSubhourAlignment] with a well-typed [Boolean] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun allowSubhourAlignment(allowSubhourAlignment: JsonField<Boolean>) = apply {
+            body.allowSubhourAlignment(allowSubhourAlignment)
+        }
 
         /**
          * RFC 3339 timestamp indicating when the contract will end (exclusive). If not provided,
@@ -361,6 +399,7 @@ private constructor(
         private val contractId: JsonField<String>,
         private val customerId: JsonField<String>,
         private val allowEndingBeforeFinalizedInvoice: JsonField<Boolean>,
+        private val allowSubhourAlignment: JsonField<Boolean>,
         private val endingBefore: JsonField<OffsetDateTime>,
         private val additionalProperties: MutableMap<String, JsonValue>,
     ) {
@@ -376,6 +415,9 @@ private constructor(
             @JsonProperty("allow_ending_before_finalized_invoice")
             @ExcludeMissing
             allowEndingBeforeFinalizedInvoice: JsonField<Boolean> = JsonMissing.of(),
+            @JsonProperty("allow_subhour_alignment")
+            @ExcludeMissing
+            allowSubhourAlignment: JsonField<Boolean> = JsonMissing.of(),
             @JsonProperty("ending_before")
             @ExcludeMissing
             endingBefore: JsonField<OffsetDateTime> = JsonMissing.of(),
@@ -383,6 +425,7 @@ private constructor(
             contractId,
             customerId,
             allowEndingBeforeFinalizedInvoice,
+            allowSubhourAlignment,
             endingBefore,
             mutableMapOf(),
         )
@@ -413,6 +456,16 @@ private constructor(
          */
         fun allowEndingBeforeFinalizedInvoice(): Optional<Boolean> =
             allowEndingBeforeFinalizedInvoice.getOptional("allow_ending_before_finalized_invoice")
+
+        /**
+         * If true, `ending_before` may fall off an hour boundary (e.g. 1:30 instead of 1:00).
+         * Defaults to false, which requires it to be on an hour boundary.
+         *
+         * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun allowSubhourAlignment(): Optional<Boolean> =
+            allowSubhourAlignment.getOptional("allow_subhour_alignment")
 
         /**
          * RFC 3339 timestamp indicating when the contract will end (exclusive). If not provided,
@@ -451,6 +504,16 @@ private constructor(
         @ExcludeMissing
         fun _allowEndingBeforeFinalizedInvoice(): JsonField<Boolean> =
             allowEndingBeforeFinalizedInvoice
+
+        /**
+         * Returns the raw JSON value of [allowSubhourAlignment].
+         *
+         * Unlike [allowSubhourAlignment], this method doesn't throw if the JSON field has an
+         * unexpected type.
+         */
+        @JsonProperty("allow_subhour_alignment")
+        @ExcludeMissing
+        fun _allowSubhourAlignment(): JsonField<Boolean> = allowSubhourAlignment
 
         /**
          * Returns the raw JSON value of [endingBefore].
@@ -494,6 +557,7 @@ private constructor(
             private var contractId: JsonField<String>? = null
             private var customerId: JsonField<String>? = null
             private var allowEndingBeforeFinalizedInvoice: JsonField<Boolean> = JsonMissing.of()
+            private var allowSubhourAlignment: JsonField<Boolean> = JsonMissing.of()
             private var endingBefore: JsonField<OffsetDateTime> = JsonMissing.of()
             private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
@@ -502,6 +566,7 @@ private constructor(
                 contractId = body.contractId
                 customerId = body.customerId
                 allowEndingBeforeFinalizedInvoice = body.allowEndingBeforeFinalizedInvoice
+                allowSubhourAlignment = body.allowSubhourAlignment
                 endingBefore = body.endingBefore
                 additionalProperties = body.additionalProperties.toMutableMap()
             }
@@ -549,6 +614,24 @@ private constructor(
             fun allowEndingBeforeFinalizedInvoice(
                 allowEndingBeforeFinalizedInvoice: JsonField<Boolean>
             ) = apply { this.allowEndingBeforeFinalizedInvoice = allowEndingBeforeFinalizedInvoice }
+
+            /**
+             * If true, `ending_before` may fall off an hour boundary (e.g. 1:30 instead of 1:00).
+             * Defaults to false, which requires it to be on an hour boundary.
+             */
+            fun allowSubhourAlignment(allowSubhourAlignment: Boolean) =
+                allowSubhourAlignment(JsonField.of(allowSubhourAlignment))
+
+            /**
+             * Sets [Builder.allowSubhourAlignment] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.allowSubhourAlignment] with a well-typed [Boolean]
+             * value instead. This method is primarily for setting the field to an undocumented or
+             * not yet supported value.
+             */
+            fun allowSubhourAlignment(allowSubhourAlignment: JsonField<Boolean>) = apply {
+                this.allowSubhourAlignment = allowSubhourAlignment
+            }
 
             /**
              * RFC 3339 timestamp indicating when the contract will end (exclusive). If not
@@ -605,6 +688,7 @@ private constructor(
                     checkRequired("contractId", contractId),
                     checkRequired("customerId", customerId),
                     allowEndingBeforeFinalizedInvoice,
+                    allowSubhourAlignment,
                     endingBefore,
                     additionalProperties.toMutableMap(),
                 )
@@ -629,6 +713,7 @@ private constructor(
             contractId()
             customerId()
             allowEndingBeforeFinalizedInvoice()
+            allowSubhourAlignment()
             endingBefore()
             validated = true
         }
@@ -652,6 +737,7 @@ private constructor(
             (if (contractId.asKnown().isPresent) 1 else 0) +
                 (if (customerId.asKnown().isPresent) 1 else 0) +
                 (if (allowEndingBeforeFinalizedInvoice.asKnown().isPresent) 1 else 0) +
+                (if (allowSubhourAlignment.asKnown().isPresent) 1 else 0) +
                 (if (endingBefore.asKnown().isPresent) 1 else 0)
 
         override fun equals(other: Any?): Boolean {
@@ -663,6 +749,7 @@ private constructor(
                 contractId == other.contractId &&
                 customerId == other.customerId &&
                 allowEndingBeforeFinalizedInvoice == other.allowEndingBeforeFinalizedInvoice &&
+                allowSubhourAlignment == other.allowSubhourAlignment &&
                 endingBefore == other.endingBefore &&
                 additionalProperties == other.additionalProperties
         }
@@ -672,6 +759,7 @@ private constructor(
                 contractId,
                 customerId,
                 allowEndingBeforeFinalizedInvoice,
+                allowSubhourAlignment,
                 endingBefore,
                 additionalProperties,
             )
@@ -680,7 +768,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Body{contractId=$contractId, customerId=$customerId, allowEndingBeforeFinalizedInvoice=$allowEndingBeforeFinalizedInvoice, endingBefore=$endingBefore, additionalProperties=$additionalProperties}"
+            "Body{contractId=$contractId, customerId=$customerId, allowEndingBeforeFinalizedInvoice=$allowEndingBeforeFinalizedInvoice, allowSubhourAlignment=$allowSubhourAlignment, endingBefore=$endingBefore, additionalProperties=$additionalProperties}"
     }
 
     override fun equals(other: Any?): Boolean {

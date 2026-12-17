@@ -51,6 +51,7 @@ internal class ContractServiceAsyncTest {
                 ContractCreateParams.builder()
                     .customerId("13117714-3f05-48e5-a6e9-a66093f13b4d")
                     .startingAt(OffsetDateTime.parse("2020-01-01T00:00:00.000Z"))
+                    .allowSubhourAlignment(true)
                     .billingProviderConfiguration(
                         ContractCreateParams.BillingProviderConfiguration.builder()
                             .billingProvider(
@@ -843,6 +844,14 @@ internal class ContractServiceAsyncTest {
                                     .anchorDate(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                     .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                     .addApplicableProductTag("string")
+                                    .customFields(
+                                        ContractCreateParams.PackageCustomizations
+                                            .AddRecurringCommit
+                                            .CustomFields
+                                            .builder()
+                                            .putAdditionalProperty("foo", JsonValue.from("string"))
+                                            .build()
+                                    )
                                     .description("description")
                                     .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                     .hierarchyConfiguration(
@@ -1037,6 +1046,14 @@ internal class ContractServiceAsyncTest {
                                     .anchorDate(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                     .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                     .addApplicableProductTag("string")
+                                    .customFields(
+                                        ContractCreateParams.PackageCustomizations
+                                            .AddRecurringCredit
+                                            .CustomFields
+                                            .builder()
+                                            .putAdditionalProperty("foo", JsonValue.from("string"))
+                                            .build()
+                                    )
                                     .description("description")
                                     .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                     .hierarchyConfiguration(
@@ -1830,6 +1847,11 @@ internal class ContractServiceAsyncTest {
                             .anchorDate(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .addApplicableProductTag("string")
+                            .customFields(
+                                ContractCreateParams.RecurringCommit.CustomFields.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("string"))
+                                    .build()
+                            )
                             .description("description")
                             .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .hierarchyConfiguration(
@@ -1964,6 +1986,11 @@ internal class ContractServiceAsyncTest {
                             .anchorDate(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .addApplicableProductTag("string")
+                            .customFields(
+                                ContractCreateParams.RecurringCredit.CustomFields.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("string"))
+                                    .build()
+                            )
                             .description("description")
                             .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .hierarchyConfiguration(
@@ -3276,6 +3303,7 @@ internal class ContractServiceAsyncTest {
                     .contractId("d7abd0cd-4ae9-4db7-8676-e986a4ebd8dc")
                     .customerId("13117714-3f05-48e5-a6e9-a66093f13b4d")
                     .allowEndingBeforeFinalizedInvoice(true)
+                    .allowSubhourAlignment(true)
                     .endingBefore(OffsetDateTime.parse("2020-01-01T00:00:00.000Z"))
                     .build()
             )

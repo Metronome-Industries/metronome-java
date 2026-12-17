@@ -1476,6 +1476,15 @@ internal class ContractRetrieveResponseTest {
                                                 .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                                 .build()
                                         )
+                                        .customFields(
+                                            ContractWithoutAmendments.RecurringCommit.CustomFields
+                                                .builder()
+                                                .putAdditionalProperty(
+                                                    "foo",
+                                                    JsonValue.from("string"),
+                                                )
+                                                .build()
+                                        )
                                         .description("description")
                                         .endingBefore(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
@@ -1659,6 +1668,15 @@ internal class ContractRetrieveResponseTest {
                                             ContractWithoutAmendments.RecurringCredit.Contract
                                                 .builder()
                                                 .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                                .build()
+                                        )
+                                        .customFields(
+                                            ContractWithoutAmendments.RecurringCredit.CustomFields
+                                                .builder()
+                                                .putAdditionalProperty(
+                                                    "foo",
+                                                    JsonValue.from("string"),
+                                                )
                                                 .build()
                                         )
                                         .description("description")
@@ -2765,6 +2783,15 @@ internal class ContractRetrieveResponseTest {
                                                 .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                                 .build()
                                         )
+                                        .customFields(
+                                            ContractWithoutAmendments.RecurringCommit.CustomFields
+                                                .builder()
+                                                .putAdditionalProperty(
+                                                    "foo",
+                                                    JsonValue.from("string"),
+                                                )
+                                                .build()
+                                        )
                                         .description("description")
                                         .endingBefore(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
@@ -2948,6 +2975,15 @@ internal class ContractRetrieveResponseTest {
                                             ContractWithoutAmendments.RecurringCredit.Contract
                                                 .builder()
                                                 .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                                .build()
+                                        )
+                                        .customFields(
+                                            ContractWithoutAmendments.RecurringCredit.CustomFields
+                                                .builder()
+                                                .putAdditionalProperty(
+                                                    "foo",
+                                                    JsonValue.from("string"),
+                                                )
                                                 .build()
                                         )
                                         .description("description")
@@ -4985,6 +5021,12 @@ internal class ContractRetrieveResponseTest {
                                             .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                             .build()
                                     )
+                                    .customFields(
+                                        ContractWithoutAmendments.RecurringCommit.CustomFields
+                                            .builder()
+                                            .putAdditionalProperty("foo", JsonValue.from("string"))
+                                            .build()
+                                    )
                                     .description("description")
                                     .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                     .hierarchyConfiguration(
@@ -5148,6 +5190,12 @@ internal class ContractRetrieveResponseTest {
                                     .contract(
                                         ContractWithoutAmendments.RecurringCredit.Contract.builder()
                                             .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                            .build()
+                                    )
+                                    .customFields(
+                                        ContractWithoutAmendments.RecurringCredit.CustomFields
+                                            .builder()
+                                            .putAdditionalProperty("foo", JsonValue.from("string"))
                                             .build()
                                     )
                                     .description("description")
@@ -6169,6 +6217,12 @@ internal class ContractRetrieveResponseTest {
                                             .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                             .build()
                                     )
+                                    .customFields(
+                                        ContractWithoutAmendments.RecurringCommit.CustomFields
+                                            .builder()
+                                            .putAdditionalProperty("foo", JsonValue.from("string"))
+                                            .build()
+                                    )
                                     .description("description")
                                     .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                     .hierarchyConfiguration(
@@ -6332,6 +6386,12 @@ internal class ContractRetrieveResponseTest {
                                     .contract(
                                         ContractWithoutAmendments.RecurringCredit.Contract.builder()
                                             .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                            .build()
+                                    )
+                                    .customFields(
+                                        ContractWithoutAmendments.RecurringCredit.CustomFields
+                                            .builder()
+                                            .putAdditionalProperty("foo", JsonValue.from("string"))
                                             .build()
                                     )
                                     .description("description")
@@ -8446,6 +8506,15 @@ internal class ContractRetrieveResponseTest {
                                                 .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                                 .build()
                                         )
+                                        .customFields(
+                                            ContractWithoutAmendments.RecurringCommit.CustomFields
+                                                .builder()
+                                                .putAdditionalProperty(
+                                                    "foo",
+                                                    JsonValue.from("string"),
+                                                )
+                                                .build()
+                                        )
                                         .description("description")
                                         .endingBefore(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
@@ -8629,6 +8698,15 @@ internal class ContractRetrieveResponseTest {
                                             ContractWithoutAmendments.RecurringCredit.Contract
                                                 .builder()
                                                 .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                                .build()
+                                        )
+                                        .customFields(
+                                            ContractWithoutAmendments.RecurringCredit.CustomFields
+                                                .builder()
+                                                .putAdditionalProperty(
+                                                    "foo",
+                                                    JsonValue.from("string"),
+                                                )
                                                 .build()
                                         )
                                         .description("description")
@@ -9735,6 +9813,15 @@ internal class ContractRetrieveResponseTest {
                                                 .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                                 .build()
                                         )
+                                        .customFields(
+                                            ContractWithoutAmendments.RecurringCommit.CustomFields
+                                                .builder()
+                                                .putAdditionalProperty(
+                                                    "foo",
+                                                    JsonValue.from("string"),
+                                                )
+                                                .build()
+                                        )
                                         .description("description")
                                         .endingBefore(
                                             OffsetDateTime.parse("2019-12-27T18:11:19.117Z")
@@ -9918,6 +10005,15 @@ internal class ContractRetrieveResponseTest {
                                             ContractWithoutAmendments.RecurringCredit.Contract
                                                 .builder()
                                                 .id("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
+                                                .build()
+                                        )
+                                        .customFields(
+                                            ContractWithoutAmendments.RecurringCredit.CustomFields
+                                                .builder()
+                                                .putAdditionalProperty(
+                                                    "foo",
+                                                    JsonValue.from("string"),
+                                                )
                                                 .build()
                                         )
                                         .description("description")
