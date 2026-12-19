@@ -1156,12 +1156,6 @@ internal class ContractGetEditHistoryResponseTest {
                                         .build()
                                 )
                                 .customCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
-                                .customFields(
-                                    ContractGetEditHistoryResponse.Data.AddSubscription.CustomFields
-                                        .builder()
-                                        .putAdditionalProperty("foo", JsonValue.from("string"))
-                                        .build()
-                                )
                                 .description("description")
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -3062,12 +3056,6 @@ internal class ContractGetEditHistoryResponseTest {
                                     .build()
                             )
                             .customCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
-                            .customFields(
-                                ContractGetEditHistoryResponse.Data.AddSubscription.CustomFields
-                                    .builder()
-                                    .putAdditionalProperty("foo", JsonValue.from("string"))
-                                    .build()
-                            )
                             .description("description")
                             .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                             .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
@@ -4998,12 +4986,6 @@ internal class ContractGetEditHistoryResponseTest {
                                         .build()
                                 )
                                 .customCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
-                                .customFields(
-                                    ContractGetEditHistoryResponse.Data.AddSubscription.CustomFields
-                                        .builder()
-                                        .putAdditionalProperty("foo", JsonValue.from("string"))
-                                        .build()
-                                )
                                 .description("description")
                                 .endingBefore(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                                 .fiatCreditTypeId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")

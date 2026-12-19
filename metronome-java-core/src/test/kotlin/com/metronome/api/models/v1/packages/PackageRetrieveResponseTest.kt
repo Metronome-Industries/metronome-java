@@ -660,6 +660,12 @@ internal class PackageRetrieveResponseTest {
                                 )
                                 .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .addApplicableProductTag("string")
+                                .customFields(
+                                    PackageRetrieveResponse.Data.RecurringCommit.CustomFields
+                                        .builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("string"))
+                                        .build()
+                                )
                                 .description("description")
                                 .duration(
                                     PackageRetrieveResponse.Data.RecurringCommit.Duration.builder()
@@ -833,6 +839,12 @@ internal class PackageRetrieveResponseTest {
                                 )
                                 .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .addApplicableProductTag("string")
+                                .customFields(
+                                    PackageRetrieveResponse.Data.RecurringCredit.CustomFields
+                                        .builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("string"))
+                                        .build()
+                                )
                                 .description("description")
                                 .duration(
                                     PackageRetrieveResponse.Data.RecurringCredit.Duration.builder()
@@ -1742,6 +1754,11 @@ internal class PackageRetrieveResponseTest {
                             )
                             .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .addApplicableProductTag("string")
+                            .customFields(
+                                PackageRetrieveResponse.Data.RecurringCommit.CustomFields.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("string"))
+                                    .build()
+                            )
                             .description("description")
                             .duration(
                                 PackageRetrieveResponse.Data.RecurringCommit.Duration.builder()
@@ -1899,6 +1916,11 @@ internal class PackageRetrieveResponseTest {
                             )
                             .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .addApplicableProductTag("string")
+                            .customFields(
+                                PackageRetrieveResponse.Data.RecurringCredit.CustomFields.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("string"))
+                                    .build()
+                            )
                             .description("description")
                             .duration(
                                 PackageRetrieveResponse.Data.RecurringCredit.Duration.builder()
@@ -2831,6 +2853,12 @@ internal class PackageRetrieveResponseTest {
                                 )
                                 .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .addApplicableProductTag("string")
+                                .customFields(
+                                    PackageRetrieveResponse.Data.RecurringCommit.CustomFields
+                                        .builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("string"))
+                                        .build()
+                                )
                                 .description("description")
                                 .duration(
                                     PackageRetrieveResponse.Data.RecurringCommit.Duration.builder()
@@ -3004,6 +3032,12 @@ internal class PackageRetrieveResponseTest {
                                 )
                                 .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .addApplicableProductTag("string")
+                                .customFields(
+                                    PackageRetrieveResponse.Data.RecurringCredit.CustomFields
+                                        .builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("string"))
+                                        .build()
+                                )
                                 .description("description")
                                 .duration(
                                     PackageRetrieveResponse.Data.RecurringCredit.Duration.builder()

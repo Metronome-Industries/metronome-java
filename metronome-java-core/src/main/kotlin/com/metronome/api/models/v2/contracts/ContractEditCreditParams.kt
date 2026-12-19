@@ -121,7 +121,9 @@ private constructor(
     fun name(): Optional<String> = body.name()
 
     /**
-     * If multiple commits are applicable, the one with the lower priority will apply first.
+     * If multiple commits are applicable, the one with the lower priority will apply first. To
+     * consume credits and commits in earliest-expiration-first order, see
+     * [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
      *
      * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -486,7 +488,11 @@ private constructor(
          */
         fun name(name: JsonField<String>) = apply { body.name(name) }
 
-        /** If multiple commits are applicable, the one with the lower priority will apply first. */
+        /**
+         * If multiple commits are applicable, the one with the lower priority will apply first. To
+         * consume credits and commits in earliest-expiration-first order, see
+         * [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
+         */
         fun priority(priority: Double?) = apply { body.priority(priority) }
 
         /**
@@ -865,7 +871,9 @@ private constructor(
         fun name(): Optional<String> = name.getOptional("name")
 
         /**
-         * If multiple commits are applicable, the one with the lower priority will apply first.
+         * If multiple commits are applicable, the one with the lower priority will apply first. To
+         * consume credits and commits in earliest-expiration-first order, see
+         * [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
          *
          * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -1270,6 +1278,8 @@ private constructor(
 
             /**
              * If multiple commits are applicable, the one with the lower priority will apply first.
+             * To consume credits and commits in earliest-expiration-first order, see
+             * [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
              */
             fun priority(priority: Double?) = priority(JsonField.ofNullable(priority))
 

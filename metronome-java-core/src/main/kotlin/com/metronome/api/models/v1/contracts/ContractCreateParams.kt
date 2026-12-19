@@ -149,6 +149,15 @@ private constructor(
     fun startingAt(): OffsetDateTime = body.startingAt()
 
     /**
+     * If true, `starting_at` and `ending_before` may fall off an hour boundary (e.g. 1:30 instead
+     * of 1:00). Defaults to false, which requires both to be on an hour boundary.
+     *
+     * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun allowSubhourAlignment(): Optional<Boolean> = body.allowSubhourAlignment()
+
+    /**
      * The billing provider configuration associated with a contract. Provide either an ID or the
      * provider and delivery method.
      *
@@ -434,6 +443,14 @@ private constructor(
      * Unlike [startingAt], this method doesn't throw if the JSON field has an unexpected type.
      */
     fun _startingAt(): JsonField<OffsetDateTime> = body._startingAt()
+
+    /**
+     * Returns the raw JSON value of [allowSubhourAlignment].
+     *
+     * Unlike [allowSubhourAlignment], this method doesn't throw if the JSON field has an unexpected
+     * type.
+     */
+    fun _allowSubhourAlignment(): JsonField<Boolean> = body._allowSubhourAlignment()
 
     /**
      * Returns the raw JSON value of [billingProviderConfiguration].
@@ -744,9 +761,9 @@ private constructor(
          * Otherwise, it's more convenient to use the top-level setters instead:
          * - [customerId]
          * - [startingAt]
+         * - [allowSubhourAlignment]
          * - [billingProviderConfiguration]
          * - [commits]
-         * - [credits]
          * - etc.
          */
         fun body(body: Body) = apply { this.body = body.toBuilder() }
@@ -774,6 +791,25 @@ private constructor(
          */
         fun startingAt(startingAt: JsonField<OffsetDateTime>) = apply {
             body.startingAt(startingAt)
+        }
+
+        /**
+         * If true, `starting_at` and `ending_before` may fall off an hour boundary (e.g. 1:30
+         * instead of 1:00). Defaults to false, which requires both to be on an hour boundary.
+         */
+        fun allowSubhourAlignment(allowSubhourAlignment: Boolean) = apply {
+            body.allowSubhourAlignment(allowSubhourAlignment)
+        }
+
+        /**
+         * Sets [Builder.allowSubhourAlignment] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.allowSubhourAlignment] with a well-typed [Boolean] value
+         * instead. This method is primarily for setting the field to an undocumented or not yet
+         * supported value.
+         */
+        fun allowSubhourAlignment(allowSubhourAlignment: JsonField<Boolean>) = apply {
+            body.allowSubhourAlignment(allowSubhourAlignment)
         }
 
         /**
@@ -1552,6 +1588,7 @@ private constructor(
     private constructor(
         private val customerId: JsonField<String>,
         private val startingAt: JsonField<OffsetDateTime>,
+        private val allowSubhourAlignment: JsonField<Boolean>,
         private val billingProviderConfiguration: JsonField<BillingProviderConfiguration>,
         private val commits: JsonField<List<Commit>>,
         private val credits: JsonField<List<Credit>>,
@@ -1598,6 +1635,9 @@ private constructor(
             @JsonProperty("starting_at")
             @ExcludeMissing
             startingAt: JsonField<OffsetDateTime> = JsonMissing.of(),
+            @JsonProperty("allow_subhour_alignment")
+            @ExcludeMissing
+            allowSubhourAlignment: JsonField<Boolean> = JsonMissing.of(),
             @JsonProperty("billing_provider_configuration")
             @ExcludeMissing
             billingProviderConfiguration: JsonField<BillingProviderConfiguration> =
@@ -1705,6 +1745,7 @@ private constructor(
         ) : this(
             customerId,
             startingAt,
+            allowSubhourAlignment,
             billingProviderConfiguration,
             commits,
             credits,
@@ -1755,6 +1796,16 @@ private constructor(
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
          */
         fun startingAt(): OffsetDateTime = startingAt.getRequired("starting_at")
+
+        /**
+         * If true, `starting_at` and `ending_before` may fall off an hour boundary (e.g. 1:30
+         * instead of 1:00). Defaults to false, which requires both to be on an hour boundary.
+         *
+         * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun allowSubhourAlignment(): Optional<Boolean> =
+            allowSubhourAlignment.getOptional("allow_subhour_alignment")
 
         /**
          * The billing provider configuration associated with a contract. Provide either an ID or
@@ -2062,6 +2113,16 @@ private constructor(
         @JsonProperty("starting_at")
         @ExcludeMissing
         fun _startingAt(): JsonField<OffsetDateTime> = startingAt
+
+        /**
+         * Returns the raw JSON value of [allowSubhourAlignment].
+         *
+         * Unlike [allowSubhourAlignment], this method doesn't throw if the JSON field has an
+         * unexpected type.
+         */
+        @JsonProperty("allow_subhour_alignment")
+        @ExcludeMissing
+        fun _allowSubhourAlignment(): JsonField<Boolean> = allowSubhourAlignment
 
         /**
          * Returns the raw JSON value of [billingProviderConfiguration].
@@ -2423,6 +2484,7 @@ private constructor(
 
             private var customerId: JsonField<String>? = null
             private var startingAt: JsonField<OffsetDateTime>? = null
+            private var allowSubhourAlignment: JsonField<Boolean> = JsonMissing.of()
             private var billingProviderConfiguration: JsonField<BillingProviderConfiguration> =
                 JsonMissing.of()
             private var commits: JsonField<MutableList<Commit>>? = null
@@ -2472,6 +2534,7 @@ private constructor(
             internal fun from(body: Body) = apply {
                 customerId = body.customerId
                 startingAt = body.startingAt
+                allowSubhourAlignment = body.allowSubhourAlignment
                 billingProviderConfiguration = body.billingProviderConfiguration
                 commits = body.commits.map { it.toMutableList() }
                 credits = body.credits.map { it.toMutableList() }
@@ -2532,6 +2595,24 @@ private constructor(
              */
             fun startingAt(startingAt: JsonField<OffsetDateTime>) = apply {
                 this.startingAt = startingAt
+            }
+
+            /**
+             * If true, `starting_at` and `ending_before` may fall off an hour boundary (e.g. 1:30
+             * instead of 1:00). Defaults to false, which requires both to be on an hour boundary.
+             */
+            fun allowSubhourAlignment(allowSubhourAlignment: Boolean) =
+                allowSubhourAlignment(JsonField.of(allowSubhourAlignment))
+
+            /**
+             * Sets [Builder.allowSubhourAlignment] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.allowSubhourAlignment] with a well-typed [Boolean]
+             * value instead. This method is primarily for setting the field to an undocumented or
+             * not yet supported value.
+             */
+            fun allowSubhourAlignment(allowSubhourAlignment: JsonField<Boolean>) = apply {
+                this.allowSubhourAlignment = allowSubhourAlignment
             }
 
             /**
@@ -3241,6 +3322,7 @@ private constructor(
                 Body(
                     checkRequired("customerId", customerId),
                     checkRequired("startingAt", startingAt),
+                    allowSubhourAlignment,
                     billingProviderConfiguration,
                     (commits ?: JsonMissing.of()).map { it.toImmutable() },
                     (credits ?: JsonMissing.of()).map { it.toImmutable() },
@@ -3297,6 +3379,7 @@ private constructor(
 
             customerId()
             startingAt()
+            allowSubhourAlignment()
             billingProviderConfiguration().ifPresent { it.validate() }
             commits().ifPresent { it.forEach { it.validate() } }
             credits().ifPresent { it.forEach { it.validate() } }
@@ -3352,6 +3435,7 @@ private constructor(
         internal fun validity(): Int =
             (if (customerId.asKnown().isPresent) 1 else 0) +
                 (if (startingAt.asKnown().isPresent) 1 else 0) +
+                (if (allowSubhourAlignment.asKnown().isPresent) 1 else 0) +
                 (billingProviderConfiguration.asKnown().getOrNull()?.validity() ?: 0) +
                 (commits.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
                 (credits.asKnown().getOrNull()?.sumOf { it.validity().toInt() } ?: 0) +
@@ -3395,6 +3479,7 @@ private constructor(
             return other is Body &&
                 customerId == other.customerId &&
                 startingAt == other.startingAt &&
+                allowSubhourAlignment == other.allowSubhourAlignment &&
                 billingProviderConfiguration == other.billingProviderConfiguration &&
                 commits == other.commits &&
                 credits == other.credits &&
@@ -3437,6 +3522,7 @@ private constructor(
             Objects.hash(
                 customerId,
                 startingAt,
+                allowSubhourAlignment,
                 billingProviderConfiguration,
                 commits,
                 credits,
@@ -3478,7 +3564,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Body{customerId=$customerId, startingAt=$startingAt, billingProviderConfiguration=$billingProviderConfiguration, commits=$commits, credits=$credits, customFields=$customFields, discounts=$discounts, endingBefore=$endingBefore, hierarchyConfiguration=$hierarchyConfiguration, multiplierOverridePrioritization=$multiplierOverridePrioritization, name=$name, netPaymentTermsDays=$netPaymentTermsDays, netsuiteSalesOrderId=$netsuiteSalesOrderId, overrides=$overrides, packageAlias=$packageAlias, packageCustomizations=$packageCustomizations, packageId=$packageId, prepaidBalanceThresholdConfiguration=$prepaidBalanceThresholdConfiguration, professionalServices=$professionalServices, rateCardAlias=$rateCardAlias, rateCardId=$rateCardId, recurringCommits=$recurringCommits, recurringCredits=$recurringCredits, resellerRoyalties=$resellerRoyalties, revenueSystemConfiguration=$revenueSystemConfiguration, salesforceOpportunityId=$salesforceOpportunityId, scheduledCharges=$scheduledCharges, scheduledChargesOnUsageInvoices=$scheduledChargesOnUsageInvoices, spendThresholdConfiguration=$spendThresholdConfiguration, spendTrackers=$spendTrackers, subscriptions=$subscriptions, totalContractValue=$totalContractValue, transition=$transition, uniquenessKey=$uniquenessKey, usageFilter=$usageFilter, usageStatementSchedule=$usageStatementSchedule, additionalProperties=$additionalProperties}"
+            "Body{customerId=$customerId, startingAt=$startingAt, allowSubhourAlignment=$allowSubhourAlignment, billingProviderConfiguration=$billingProviderConfiguration, commits=$commits, credits=$credits, customFields=$customFields, discounts=$discounts, endingBefore=$endingBefore, hierarchyConfiguration=$hierarchyConfiguration, multiplierOverridePrioritization=$multiplierOverridePrioritization, name=$name, netPaymentTermsDays=$netPaymentTermsDays, netsuiteSalesOrderId=$netsuiteSalesOrderId, overrides=$overrides, packageAlias=$packageAlias, packageCustomizations=$packageCustomizations, packageId=$packageId, prepaidBalanceThresholdConfiguration=$prepaidBalanceThresholdConfiguration, professionalServices=$professionalServices, rateCardAlias=$rateCardAlias, rateCardId=$rateCardId, recurringCommits=$recurringCommits, recurringCredits=$recurringCredits, resellerRoyalties=$resellerRoyalties, revenueSystemConfiguration=$revenueSystemConfiguration, salesforceOpportunityId=$salesforceOpportunityId, scheduledCharges=$scheduledCharges, scheduledChargesOnUsageInvoices=$scheduledChargesOnUsageInvoices, spendThresholdConfiguration=$spendThresholdConfiguration, spendTrackers=$spendTrackers, subscriptions=$subscriptions, totalContractValue=$totalContractValue, transition=$transition, uniquenessKey=$uniquenessKey, usageFilter=$usageFilter, usageStatementSchedule=$usageStatementSchedule, additionalProperties=$additionalProperties}"
     }
 
     /**
@@ -4271,6 +4357,9 @@ private constructor(
 
         /**
          * If multiple commits are applicable, the one with the lower priority will apply first.
+         * Defaults to 100 if not specified. To consume credits and commits in
+         * earliest-expiration-first order, see
+         * [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
          *
          * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -4762,6 +4851,9 @@ private constructor(
 
             /**
              * If multiple commits are applicable, the one with the lower priority will apply first.
+             * Defaults to 100 if not specified. To consume credits and commits in
+             * earliest-expiration-first order, see
+             * [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
              */
             fun priority(priority: Double) = priority(JsonField.of(priority))
 
@@ -7996,6 +8088,9 @@ private constructor(
 
         /**
          * If multiple credits are applicable, the one with the lower priority will apply first.
+         * Defaults to 100 if not specified. To consume credits and commits in
+         * earliest-expiration-first order, see
+         * [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
          *
          * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -8366,6 +8461,9 @@ private constructor(
 
             /**
              * If multiple credits are applicable, the one with the lower priority will apply first.
+             * Defaults to 100 if not specified. To consume credits and commits in
+             * earliest-expiration-first order, see
+             * [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
              */
             fun priority(priority: Double) = priority(JsonField.of(priority))
 
@@ -17364,6 +17462,9 @@ private constructor(
 
             /**
              * If multiple commits are applicable, the one with the lower priority will apply first.
+             * Defaults to 100 if not specified. To consume credits and commits in
+             * earliest-expiration-first order, see
+             * [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
              *
              * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g.
              *   if the server responded with an unexpected value).
@@ -17871,7 +17972,9 @@ private constructor(
 
                 /**
                  * If multiple commits are applicable, the one with the lower priority will apply
-                 * first.
+                 * first. Defaults to 100 if not specified. To consume credits and commits in
+                 * earliest-expiration-first order, see
+                 * [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
                  */
                 fun priority(priority: Double) = priority(JsonField.of(priority))
 
@@ -21156,6 +21259,9 @@ private constructor(
 
             /**
              * If multiple credits are applicable, the one with the lower priority will apply first.
+             * Defaults to 100 if not specified. To consume credits and commits in
+             * earliest-expiration-first order, see
+             * [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
              *
              * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g.
              *   if the server responded with an unexpected value).
@@ -21538,7 +21644,9 @@ private constructor(
 
                 /**
                  * If multiple credits are applicable, the one with the lower priority will apply
-                 * first.
+                 * first. Defaults to 100 if not specified. To consume credits and commits in
+                 * earliest-expiration-first order, see
+                 * [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
                  */
                 fun priority(priority: Double) = priority(JsonField.of(priority))
 
@@ -26244,6 +26352,7 @@ private constructor(
             private val anchorDate: JsonField<OffsetDateTime>,
             private val applicableProductIds: JsonField<List<String>>,
             private val applicableProductTags: JsonField<List<String>>,
+            private val customFields: JsonField<CustomFields>,
             private val description: JsonField<String>,
             private val endingBefore: JsonField<OffsetDateTime>,
             private val hierarchyConfiguration: JsonField<CommitHierarchyConfiguration>,
@@ -26287,6 +26396,9 @@ private constructor(
                 @JsonProperty("applicable_product_tags")
                 @ExcludeMissing
                 applicableProductTags: JsonField<List<String>> = JsonMissing.of(),
+                @JsonProperty("custom_fields")
+                @ExcludeMissing
+                customFields: JsonField<CustomFields> = JsonMissing.of(),
                 @JsonProperty("description")
                 @ExcludeMissing
                 description: JsonField<String> = JsonMissing.of(),
@@ -26336,6 +26448,7 @@ private constructor(
                 anchorDate,
                 applicableProductIds,
                 applicableProductTags,
+                customFields,
                 description,
                 endingBefore,
                 hierarchyConfiguration,
@@ -26426,6 +26539,14 @@ private constructor(
              */
             fun applicableProductTags(): Optional<List<String>> =
                 applicableProductTags.getOptional("applicable_product_tags")
+
+            /**
+             * Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+             *
+             * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun customFields(): Optional<CustomFields> = customFields.getOptional("custom_fields")
 
             /**
              * Will be passed down to the individual commits
@@ -26639,6 +26760,16 @@ private constructor(
             fun _applicableProductTags(): JsonField<List<String>> = applicableProductTags
 
             /**
+             * Returns the raw JSON value of [customFields].
+             *
+             * Unlike [customFields], this method doesn't throw if the JSON field has an unexpected
+             * type.
+             */
+            @JsonProperty("custom_fields")
+            @ExcludeMissing
+            fun _customFields(): JsonField<CustomFields> = customFields
+
+            /**
              * Returns the raw JSON value of [description].
              *
              * Unlike [description], this method doesn't throw if the JSON field has an unexpected
@@ -26816,6 +26947,7 @@ private constructor(
                 private var anchorDate: JsonField<OffsetDateTime> = JsonMissing.of()
                 private var applicableProductIds: JsonField<MutableList<String>>? = null
                 private var applicableProductTags: JsonField<MutableList<String>>? = null
+                private var customFields: JsonField<CustomFields> = JsonMissing.of()
                 private var description: JsonField<String> = JsonMissing.of()
                 private var endingBefore: JsonField<OffsetDateTime> = JsonMissing.of()
                 private var hierarchyConfiguration: JsonField<CommitHierarchyConfiguration> =
@@ -26845,6 +26977,7 @@ private constructor(
                         addRecurringCommit.applicableProductIds.map { it.toMutableList() }
                     applicableProductTags =
                         addRecurringCommit.applicableProductTags.map { it.toMutableList() }
+                    customFields = addRecurringCommit.customFields
                     description = addRecurringCommit.description
                     endingBefore = addRecurringCommit.endingBefore
                     hierarchyConfiguration = addRecurringCommit.hierarchyConfiguration
@@ -27004,6 +27137,21 @@ private constructor(
                         (applicableProductTags ?: JsonField.of(mutableListOf())).also {
                             checkKnown("applicableProductTags", it).add(applicableProductTag)
                         }
+                }
+
+                /** Custom fields to be added eg. { "key1": "value1", "key2": "value2" } */
+                fun customFields(customFields: CustomFields) =
+                    customFields(JsonField.of(customFields))
+
+                /**
+                 * Sets [Builder.customFields] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.customFields] with a well-typed [CustomFields]
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun customFields(customFields: JsonField<CustomFields>) = apply {
+                    this.customFields = customFields
                 }
 
                 /** Will be passed down to the individual commits */
@@ -27294,6 +27442,7 @@ private constructor(
                         anchorDate,
                         (applicableProductIds ?: JsonMissing.of()).map { it.toImmutable() },
                         (applicableProductTags ?: JsonMissing.of()).map { it.toImmutable() },
+                        customFields,
                         description,
                         endingBefore,
                         hierarchyConfiguration,
@@ -27337,6 +27486,7 @@ private constructor(
                 anchorDate()
                 applicableProductIds()
                 applicableProductTags()
+                customFields().ifPresent { it.validate() }
                 description()
                 endingBefore()
                 hierarchyConfiguration().ifPresent { it.validate() }
@@ -27378,6 +27528,7 @@ private constructor(
                     (if (anchorDate.asKnown().isPresent) 1 else 0) +
                     (applicableProductIds.asKnown().getOrNull()?.size ?: 0) +
                     (applicableProductTags.asKnown().getOrNull()?.size ?: 0) +
+                    (customFields.asKnown().getOrNull()?.validity() ?: 0) +
                     (if (description.asKnown().isPresent) 1 else 0) +
                     (if (endingBefore.asKnown().isPresent) 1 else 0) +
                     (hierarchyConfiguration.asKnown().getOrNull()?.validity() ?: 0) +
@@ -28215,6 +28366,122 @@ private constructor(
 
                 override fun toString() =
                     "CommitDuration{value=$value, unit=$unit, additionalProperties=$additionalProperties}"
+            }
+
+            /** Custom fields to be added eg. { "key1": "value1", "key2": "value2" } */
+            class CustomFields
+            @JsonCreator
+            private constructor(
+                @com.fasterxml.jackson.annotation.JsonValue
+                private val additionalProperties: Map<String, JsonValue>
+            ) {
+
+                @JsonAnyGetter
+                @ExcludeMissing
+                fun _additionalProperties(): Map<String, JsonValue> = additionalProperties
+
+                fun toBuilder() = Builder().from(this)
+
+                companion object {
+
+                    /** Returns a mutable builder for constructing an instance of [CustomFields]. */
+                    @JvmStatic fun builder() = Builder()
+                }
+
+                /** A builder for [CustomFields]. */
+                class Builder internal constructor() {
+
+                    private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                    @JvmSynthetic
+                    internal fun from(customFields: CustomFields) = apply {
+                        additionalProperties = customFields.additionalProperties.toMutableMap()
+                    }
+
+                    fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                        this.additionalProperties.clear()
+                        putAllAdditionalProperties(additionalProperties)
+                    }
+
+                    fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                        additionalProperties.put(key, value)
+                    }
+
+                    fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                        apply {
+                            this.additionalProperties.putAll(additionalProperties)
+                        }
+
+                    fun removeAdditionalProperty(key: String) = apply {
+                        additionalProperties.remove(key)
+                    }
+
+                    fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                        keys.forEach(::removeAdditionalProperty)
+                    }
+
+                    /**
+                     * Returns an immutable instance of [CustomFields].
+                     *
+                     * Further updates to this [Builder] will not mutate the returned instance.
+                     */
+                    fun build(): CustomFields = CustomFields(additionalProperties.toImmutable())
+                }
+
+                private var validated: Boolean = false
+
+                /**
+                 * Validates that the types of all values in this object match their expected types
+                 * recursively.
+                 *
+                 * This method is _not_ forwards compatible with new types from the API for existing
+                 * fields.
+                 *
+                 * @throws MetronomeInvalidDataException if any value type in this object doesn't
+                 *   match its expected type.
+                 */
+                fun validate(): CustomFields = apply {
+                    if (validated) {
+                        return@apply
+                    }
+
+                    validated = true
+                }
+
+                fun isValid(): Boolean =
+                    try {
+                        validate()
+                        true
+                    } catch (e: MetronomeInvalidDataException) {
+                        false
+                    }
+
+                /**
+                 * Returns a score indicating how many valid values are contained in this object
+                 * recursively.
+                 *
+                 * Used for best match union deserialization.
+                 */
+                @JvmSynthetic
+                internal fun validity(): Int =
+                    additionalProperties.count { (_, value) ->
+                        !value.isNull() && !value.isMissing()
+                    }
+
+                override fun equals(other: Any?): Boolean {
+                    if (this === other) {
+                        return true
+                    }
+
+                    return other is CustomFields &&
+                        additionalProperties == other.additionalProperties
+                }
+
+                private val hashCode: Int by lazy { Objects.hash(additionalProperties) }
+
+                override fun hashCode(): Int = hashCode
+
+                override fun toString() = "CustomFields{additionalProperties=$additionalProperties}"
             }
 
             /** The amount the customer should be billed for the commit. Not required. */
@@ -30905,6 +31172,7 @@ private constructor(
                     anchorDate == other.anchorDate &&
                     applicableProductIds == other.applicableProductIds &&
                     applicableProductTags == other.applicableProductTags &&
+                    customFields == other.customFields &&
                     description == other.description &&
                     endingBefore == other.endingBefore &&
                     hierarchyConfiguration == other.hierarchyConfiguration &&
@@ -30932,6 +31200,7 @@ private constructor(
                     anchorDate,
                     applicableProductIds,
                     applicableProductTags,
+                    customFields,
                     description,
                     endingBefore,
                     hierarchyConfiguration,
@@ -30953,7 +31222,7 @@ private constructor(
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "AddRecurringCommit{accessAmount=$accessAmount, commitDuration=$commitDuration, priority=$priority, productId=$productId, startingAt=$startingAt, anchorDate=$anchorDate, applicableProductIds=$applicableProductIds, applicableProductTags=$applicableProductTags, description=$description, endingBefore=$endingBefore, hierarchyConfiguration=$hierarchyConfiguration, invoiceAmount=$invoiceAmount, name=$name, netsuiteSalesOrderId=$netsuiteSalesOrderId, proration=$proration, prorationRounding=$prorationRounding, rateType=$rateType, recurrenceFrequency=$recurrenceFrequency, rolloverFraction=$rolloverFraction, specifiers=$specifiers, subscriptionConfig=$subscriptionConfig, temporaryId=$temporaryId, additionalProperties=$additionalProperties}"
+                "AddRecurringCommit{accessAmount=$accessAmount, commitDuration=$commitDuration, priority=$priority, productId=$productId, startingAt=$startingAt, anchorDate=$anchorDate, applicableProductIds=$applicableProductIds, applicableProductTags=$applicableProductTags, customFields=$customFields, description=$description, endingBefore=$endingBefore, hierarchyConfiguration=$hierarchyConfiguration, invoiceAmount=$invoiceAmount, name=$name, netsuiteSalesOrderId=$netsuiteSalesOrderId, proration=$proration, prorationRounding=$prorationRounding, rateType=$rateType, recurrenceFrequency=$recurrenceFrequency, rolloverFraction=$rolloverFraction, specifiers=$specifiers, subscriptionConfig=$subscriptionConfig, temporaryId=$temporaryId, additionalProperties=$additionalProperties}"
         }
 
         class AddRecurringCredit
@@ -30967,6 +31236,7 @@ private constructor(
             private val anchorDate: JsonField<OffsetDateTime>,
             private val applicableProductIds: JsonField<List<String>>,
             private val applicableProductTags: JsonField<List<String>>,
+            private val customFields: JsonField<CustomFields>,
             private val description: JsonField<String>,
             private val endingBefore: JsonField<OffsetDateTime>,
             private val hierarchyConfiguration: JsonField<CommitHierarchyConfiguration>,
@@ -31009,6 +31279,9 @@ private constructor(
                 @JsonProperty("applicable_product_tags")
                 @ExcludeMissing
                 applicableProductTags: JsonField<List<String>> = JsonMissing.of(),
+                @JsonProperty("custom_fields")
+                @ExcludeMissing
+                customFields: JsonField<CustomFields> = JsonMissing.of(),
                 @JsonProperty("description")
                 @ExcludeMissing
                 description: JsonField<String> = JsonMissing.of(),
@@ -31055,6 +31328,7 @@ private constructor(
                 anchorDate,
                 applicableProductIds,
                 applicableProductTags,
+                customFields,
                 description,
                 endingBefore,
                 hierarchyConfiguration,
@@ -31144,6 +31418,14 @@ private constructor(
              */
             fun applicableProductTags(): Optional<List<String>> =
                 applicableProductTags.getOptional("applicable_product_tags")
+
+            /**
+             * Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+             *
+             * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun customFields(): Optional<CustomFields> = customFields.getOptional("custom_fields")
 
             /**
              * Will be passed down to the individual commits
@@ -31348,6 +31630,16 @@ private constructor(
             fun _applicableProductTags(): JsonField<List<String>> = applicableProductTags
 
             /**
+             * Returns the raw JSON value of [customFields].
+             *
+             * Unlike [customFields], this method doesn't throw if the JSON field has an unexpected
+             * type.
+             */
+            @JsonProperty("custom_fields")
+            @ExcludeMissing
+            fun _customFields(): JsonField<CustomFields> = customFields
+
+            /**
              * Returns the raw JSON value of [description].
              *
              * Unlike [description], this method doesn't throw if the JSON field has an unexpected
@@ -31515,6 +31807,7 @@ private constructor(
                 private var anchorDate: JsonField<OffsetDateTime> = JsonMissing.of()
                 private var applicableProductIds: JsonField<MutableList<String>>? = null
                 private var applicableProductTags: JsonField<MutableList<String>>? = null
+                private var customFields: JsonField<CustomFields> = JsonMissing.of()
                 private var description: JsonField<String> = JsonMissing.of()
                 private var endingBefore: JsonField<OffsetDateTime> = JsonMissing.of()
                 private var hierarchyConfiguration: JsonField<CommitHierarchyConfiguration> =
@@ -31543,6 +31836,7 @@ private constructor(
                         addRecurringCredit.applicableProductIds.map { it.toMutableList() }
                     applicableProductTags =
                         addRecurringCredit.applicableProductTags.map { it.toMutableList() }
+                    customFields = addRecurringCredit.customFields
                     description = addRecurringCredit.description
                     endingBefore = addRecurringCredit.endingBefore
                     hierarchyConfiguration = addRecurringCredit.hierarchyConfiguration
@@ -31701,6 +31995,21 @@ private constructor(
                         (applicableProductTags ?: JsonField.of(mutableListOf())).also {
                             checkKnown("applicableProductTags", it).add(applicableProductTag)
                         }
+                }
+
+                /** Custom fields to be added eg. { "key1": "value1", "key2": "value2" } */
+                fun customFields(customFields: CustomFields) =
+                    customFields(JsonField.of(customFields))
+
+                /**
+                 * Sets [Builder.customFields] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.customFields] with a well-typed [CustomFields]
+                 * value instead. This method is primarily for setting the field to an undocumented
+                 * or not yet supported value.
+                 */
+                fun customFields(customFields: JsonField<CustomFields>) = apply {
+                    this.customFields = customFields
                 }
 
                 /** Will be passed down to the individual commits */
@@ -31976,6 +32285,7 @@ private constructor(
                         anchorDate,
                         (applicableProductIds ?: JsonMissing.of()).map { it.toImmutable() },
                         (applicableProductTags ?: JsonMissing.of()).map { it.toImmutable() },
+                        customFields,
                         description,
                         endingBefore,
                         hierarchyConfiguration,
@@ -32018,6 +32328,7 @@ private constructor(
                 anchorDate()
                 applicableProductIds()
                 applicableProductTags()
+                customFields().ifPresent { it.validate() }
                 description()
                 endingBefore()
                 hierarchyConfiguration().ifPresent { it.validate() }
@@ -32058,6 +32369,7 @@ private constructor(
                     (if (anchorDate.asKnown().isPresent) 1 else 0) +
                     (applicableProductIds.asKnown().getOrNull()?.size ?: 0) +
                     (applicableProductTags.asKnown().getOrNull()?.size ?: 0) +
+                    (customFields.asKnown().getOrNull()?.validity() ?: 0) +
                     (if (description.asKnown().isPresent) 1 else 0) +
                     (if (endingBefore.asKnown().isPresent) 1 else 0) +
                     (hierarchyConfiguration.asKnown().getOrNull()?.validity() ?: 0) +
@@ -32894,6 +33206,122 @@ private constructor(
 
                 override fun toString() =
                     "CommitDuration{value=$value, unit=$unit, additionalProperties=$additionalProperties}"
+            }
+
+            /** Custom fields to be added eg. { "key1": "value1", "key2": "value2" } */
+            class CustomFields
+            @JsonCreator
+            private constructor(
+                @com.fasterxml.jackson.annotation.JsonValue
+                private val additionalProperties: Map<String, JsonValue>
+            ) {
+
+                @JsonAnyGetter
+                @ExcludeMissing
+                fun _additionalProperties(): Map<String, JsonValue> = additionalProperties
+
+                fun toBuilder() = Builder().from(this)
+
+                companion object {
+
+                    /** Returns a mutable builder for constructing an instance of [CustomFields]. */
+                    @JvmStatic fun builder() = Builder()
+                }
+
+                /** A builder for [CustomFields]. */
+                class Builder internal constructor() {
+
+                    private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                    @JvmSynthetic
+                    internal fun from(customFields: CustomFields) = apply {
+                        additionalProperties = customFields.additionalProperties.toMutableMap()
+                    }
+
+                    fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                        this.additionalProperties.clear()
+                        putAllAdditionalProperties(additionalProperties)
+                    }
+
+                    fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                        additionalProperties.put(key, value)
+                    }
+
+                    fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                        apply {
+                            this.additionalProperties.putAll(additionalProperties)
+                        }
+
+                    fun removeAdditionalProperty(key: String) = apply {
+                        additionalProperties.remove(key)
+                    }
+
+                    fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                        keys.forEach(::removeAdditionalProperty)
+                    }
+
+                    /**
+                     * Returns an immutable instance of [CustomFields].
+                     *
+                     * Further updates to this [Builder] will not mutate the returned instance.
+                     */
+                    fun build(): CustomFields = CustomFields(additionalProperties.toImmutable())
+                }
+
+                private var validated: Boolean = false
+
+                /**
+                 * Validates that the types of all values in this object match their expected types
+                 * recursively.
+                 *
+                 * This method is _not_ forwards compatible with new types from the API for existing
+                 * fields.
+                 *
+                 * @throws MetronomeInvalidDataException if any value type in this object doesn't
+                 *   match its expected type.
+                 */
+                fun validate(): CustomFields = apply {
+                    if (validated) {
+                        return@apply
+                    }
+
+                    validated = true
+                }
+
+                fun isValid(): Boolean =
+                    try {
+                        validate()
+                        true
+                    } catch (e: MetronomeInvalidDataException) {
+                        false
+                    }
+
+                /**
+                 * Returns a score indicating how many valid values are contained in this object
+                 * recursively.
+                 *
+                 * Used for best match union deserialization.
+                 */
+                @JvmSynthetic
+                internal fun validity(): Int =
+                    additionalProperties.count { (_, value) ->
+                        !value.isNull() && !value.isMissing()
+                    }
+
+                override fun equals(other: Any?): Boolean {
+                    if (this === other) {
+                        return true
+                    }
+
+                    return other is CustomFields &&
+                        additionalProperties == other.additionalProperties
+                }
+
+                private val hashCode: Int by lazy { Objects.hash(additionalProperties) }
+
+                override fun hashCode(): Int = hashCode
+
+                override fun toString() = "CustomFields{additionalProperties=$additionalProperties}"
             }
 
             /**
@@ -34887,6 +35315,7 @@ private constructor(
                     anchorDate == other.anchorDate &&
                     applicableProductIds == other.applicableProductIds &&
                     applicableProductTags == other.applicableProductTags &&
+                    customFields == other.customFields &&
                     description == other.description &&
                     endingBefore == other.endingBefore &&
                     hierarchyConfiguration == other.hierarchyConfiguration &&
@@ -34913,6 +35342,7 @@ private constructor(
                     anchorDate,
                     applicableProductIds,
                     applicableProductTags,
+                    customFields,
                     description,
                     endingBefore,
                     hierarchyConfiguration,
@@ -34933,7 +35363,7 @@ private constructor(
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "AddRecurringCredit{accessAmount=$accessAmount, commitDuration=$commitDuration, priority=$priority, productId=$productId, startingAt=$startingAt, anchorDate=$anchorDate, applicableProductIds=$applicableProductIds, applicableProductTags=$applicableProductTags, description=$description, endingBefore=$endingBefore, hierarchyConfiguration=$hierarchyConfiguration, name=$name, netsuiteSalesOrderId=$netsuiteSalesOrderId, proration=$proration, prorationRounding=$prorationRounding, rateType=$rateType, recurrenceFrequency=$recurrenceFrequency, rolloverFraction=$rolloverFraction, specifiers=$specifiers, subscriptionConfig=$subscriptionConfig, temporaryId=$temporaryId, additionalProperties=$additionalProperties}"
+                "AddRecurringCredit{accessAmount=$accessAmount, commitDuration=$commitDuration, priority=$priority, productId=$productId, startingAt=$startingAt, anchorDate=$anchorDate, applicableProductIds=$applicableProductIds, applicableProductTags=$applicableProductTags, customFields=$customFields, description=$description, endingBefore=$endingBefore, hierarchyConfiguration=$hierarchyConfiguration, name=$name, netsuiteSalesOrderId=$netsuiteSalesOrderId, proration=$proration, prorationRounding=$prorationRounding, rateType=$rateType, recurrenceFrequency=$recurrenceFrequency, rolloverFraction=$rolloverFraction, specifiers=$specifiers, subscriptionConfig=$subscriptionConfig, temporaryId=$temporaryId, additionalProperties=$additionalProperties}"
         }
 
         class AddScheduledCharge
@@ -44091,6 +44521,7 @@ private constructor(
         private val anchorDate: JsonField<OffsetDateTime>,
         private val applicableProductIds: JsonField<List<String>>,
         private val applicableProductTags: JsonField<List<String>>,
+        private val customFields: JsonField<CustomFields>,
         private val description: JsonField<String>,
         private val endingBefore: JsonField<OffsetDateTime>,
         private val hierarchyConfiguration: JsonField<CommitHierarchyConfiguration>,
@@ -44134,6 +44565,9 @@ private constructor(
             @JsonProperty("applicable_product_tags")
             @ExcludeMissing
             applicableProductTags: JsonField<List<String>> = JsonMissing.of(),
+            @JsonProperty("custom_fields")
+            @ExcludeMissing
+            customFields: JsonField<CustomFields> = JsonMissing.of(),
             @JsonProperty("description")
             @ExcludeMissing
             description: JsonField<String> = JsonMissing.of(),
@@ -44183,6 +44617,7 @@ private constructor(
             anchorDate,
             applicableProductIds,
             applicableProductTags,
+            customFields,
             description,
             endingBefore,
             hierarchyConfiguration,
@@ -44268,6 +44703,14 @@ private constructor(
          */
         fun applicableProductTags(): Optional<List<String>> =
             applicableProductTags.getOptional("applicable_product_tags")
+
+        /**
+         * Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+         *
+         * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun customFields(): Optional<CustomFields> = customFields.getOptional("custom_fields")
 
         /**
          * Will be passed down to the individual commits
@@ -44471,6 +44914,16 @@ private constructor(
         fun _applicableProductTags(): JsonField<List<String>> = applicableProductTags
 
         /**
+         * Returns the raw JSON value of [customFields].
+         *
+         * Unlike [customFields], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("custom_fields")
+        @ExcludeMissing
+        fun _customFields(): JsonField<CustomFields> = customFields
+
+        /**
          * Returns the raw JSON value of [description].
          *
          * Unlike [description], this method doesn't throw if the JSON field has an unexpected type.
@@ -44641,6 +45094,7 @@ private constructor(
             private var anchorDate: JsonField<OffsetDateTime> = JsonMissing.of()
             private var applicableProductIds: JsonField<MutableList<String>>? = null
             private var applicableProductTags: JsonField<MutableList<String>>? = null
+            private var customFields: JsonField<CustomFields> = JsonMissing.of()
             private var description: JsonField<String> = JsonMissing.of()
             private var endingBefore: JsonField<OffsetDateTime> = JsonMissing.of()
             private var hierarchyConfiguration: JsonField<CommitHierarchyConfiguration> =
@@ -44670,6 +45124,7 @@ private constructor(
                     recurringCommit.applicableProductIds.map { it.toMutableList() }
                 applicableProductTags =
                     recurringCommit.applicableProductTags.map { it.toMutableList() }
+                customFields = recurringCommit.customFields
                 description = recurringCommit.description
                 endingBefore = recurringCommit.endingBefore
                 hierarchyConfiguration = recurringCommit.hierarchyConfiguration
@@ -44828,6 +45283,20 @@ private constructor(
                     (applicableProductTags ?: JsonField.of(mutableListOf())).also {
                         checkKnown("applicableProductTags", it).add(applicableProductTag)
                     }
+            }
+
+            /** Custom fields to be added eg. { "key1": "value1", "key2": "value2" } */
+            fun customFields(customFields: CustomFields) = customFields(JsonField.of(customFields))
+
+            /**
+             * Sets [Builder.customFields] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.customFields] with a well-typed [CustomFields] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun customFields(customFields: JsonField<CustomFields>) = apply {
+                this.customFields = customFields
             }
 
             /** Will be passed down to the individual commits */
@@ -45108,6 +45577,7 @@ private constructor(
                     anchorDate,
                     (applicableProductIds ?: JsonMissing.of()).map { it.toImmutable() },
                     (applicableProductTags ?: JsonMissing.of()).map { it.toImmutable() },
+                    customFields,
                     description,
                     endingBefore,
                     hierarchyConfiguration,
@@ -45150,6 +45620,7 @@ private constructor(
             anchorDate()
             applicableProductIds()
             applicableProductTags()
+            customFields().ifPresent { it.validate() }
             description()
             endingBefore()
             hierarchyConfiguration().ifPresent { it.validate() }
@@ -45191,6 +45662,7 @@ private constructor(
                 (if (anchorDate.asKnown().isPresent) 1 else 0) +
                 (applicableProductIds.asKnown().getOrNull()?.size ?: 0) +
                 (applicableProductTags.asKnown().getOrNull()?.size ?: 0) +
+                (customFields.asKnown().getOrNull()?.validity() ?: 0) +
                 (if (description.asKnown().isPresent) 1 else 0) +
                 (if (endingBefore.asKnown().isPresent) 1 else 0) +
                 (hierarchyConfiguration.asKnown().getOrNull()?.validity() ?: 0) +
@@ -46002,6 +46474,119 @@ private constructor(
 
             override fun toString() =
                 "CommitDuration{value=$value, unit=$unit, additionalProperties=$additionalProperties}"
+        }
+
+        /** Custom fields to be added eg. { "key1": "value1", "key2": "value2" } */
+        class CustomFields
+        @JsonCreator
+        private constructor(
+            @com.fasterxml.jackson.annotation.JsonValue
+            private val additionalProperties: Map<String, JsonValue>
+        ) {
+
+            @JsonAnyGetter
+            @ExcludeMissing
+            fun _additionalProperties(): Map<String, JsonValue> = additionalProperties
+
+            fun toBuilder() = Builder().from(this)
+
+            companion object {
+
+                /** Returns a mutable builder for constructing an instance of [CustomFields]. */
+                @JvmStatic fun builder() = Builder()
+            }
+
+            /** A builder for [CustomFields]. */
+            class Builder internal constructor() {
+
+                private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                @JvmSynthetic
+                internal fun from(customFields: CustomFields) = apply {
+                    additionalProperties = customFields.additionalProperties.toMutableMap()
+                }
+
+                fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                    this.additionalProperties.clear()
+                    putAllAdditionalProperties(additionalProperties)
+                }
+
+                fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                    additionalProperties.put(key, value)
+                }
+
+                fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                    apply {
+                        this.additionalProperties.putAll(additionalProperties)
+                    }
+
+                fun removeAdditionalProperty(key: String) = apply {
+                    additionalProperties.remove(key)
+                }
+
+                fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                    keys.forEach(::removeAdditionalProperty)
+                }
+
+                /**
+                 * Returns an immutable instance of [CustomFields].
+                 *
+                 * Further updates to this [Builder] will not mutate the returned instance.
+                 */
+                fun build(): CustomFields = CustomFields(additionalProperties.toImmutable())
+            }
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws MetronomeInvalidDataException if any value type in this object doesn't match
+             *   its expected type.
+             */
+            fun validate(): CustomFields = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: MetronomeInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            @JvmSynthetic
+            internal fun validity(): Int =
+                additionalProperties.count { (_, value) -> !value.isNull() && !value.isMissing() }
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is CustomFields && additionalProperties == other.additionalProperties
+            }
+
+            private val hashCode: Int by lazy { Objects.hash(additionalProperties) }
+
+            override fun hashCode(): Int = hashCode
+
+            override fun toString() = "CustomFields{additionalProperties=$additionalProperties}"
         }
 
         /** The amount the customer should be billed for the commit. Not required. */
@@ -48546,6 +49131,7 @@ private constructor(
                 anchorDate == other.anchorDate &&
                 applicableProductIds == other.applicableProductIds &&
                 applicableProductTags == other.applicableProductTags &&
+                customFields == other.customFields &&
                 description == other.description &&
                 endingBefore == other.endingBefore &&
                 hierarchyConfiguration == other.hierarchyConfiguration &&
@@ -48573,6 +49159,7 @@ private constructor(
                 anchorDate,
                 applicableProductIds,
                 applicableProductTags,
+                customFields,
                 description,
                 endingBefore,
                 hierarchyConfiguration,
@@ -48594,7 +49181,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "RecurringCommit{accessAmount=$accessAmount, commitDuration=$commitDuration, priority=$priority, productId=$productId, startingAt=$startingAt, anchorDate=$anchorDate, applicableProductIds=$applicableProductIds, applicableProductTags=$applicableProductTags, description=$description, endingBefore=$endingBefore, hierarchyConfiguration=$hierarchyConfiguration, invoiceAmount=$invoiceAmount, name=$name, netsuiteSalesOrderId=$netsuiteSalesOrderId, proration=$proration, prorationRounding=$prorationRounding, rateType=$rateType, recurrenceFrequency=$recurrenceFrequency, rolloverFraction=$rolloverFraction, specifiers=$specifiers, subscriptionConfig=$subscriptionConfig, temporaryId=$temporaryId, additionalProperties=$additionalProperties}"
+            "RecurringCommit{accessAmount=$accessAmount, commitDuration=$commitDuration, priority=$priority, productId=$productId, startingAt=$startingAt, anchorDate=$anchorDate, applicableProductIds=$applicableProductIds, applicableProductTags=$applicableProductTags, customFields=$customFields, description=$description, endingBefore=$endingBefore, hierarchyConfiguration=$hierarchyConfiguration, invoiceAmount=$invoiceAmount, name=$name, netsuiteSalesOrderId=$netsuiteSalesOrderId, proration=$proration, prorationRounding=$prorationRounding, rateType=$rateType, recurrenceFrequency=$recurrenceFrequency, rolloverFraction=$rolloverFraction, specifiers=$specifiers, subscriptionConfig=$subscriptionConfig, temporaryId=$temporaryId, additionalProperties=$additionalProperties}"
     }
 
     class RecurringCredit
@@ -48608,6 +49195,7 @@ private constructor(
         private val anchorDate: JsonField<OffsetDateTime>,
         private val applicableProductIds: JsonField<List<String>>,
         private val applicableProductTags: JsonField<List<String>>,
+        private val customFields: JsonField<CustomFields>,
         private val description: JsonField<String>,
         private val endingBefore: JsonField<OffsetDateTime>,
         private val hierarchyConfiguration: JsonField<CommitHierarchyConfiguration>,
@@ -48650,6 +49238,9 @@ private constructor(
             @JsonProperty("applicable_product_tags")
             @ExcludeMissing
             applicableProductTags: JsonField<List<String>> = JsonMissing.of(),
+            @JsonProperty("custom_fields")
+            @ExcludeMissing
+            customFields: JsonField<CustomFields> = JsonMissing.of(),
             @JsonProperty("description")
             @ExcludeMissing
             description: JsonField<String> = JsonMissing.of(),
@@ -48696,6 +49287,7 @@ private constructor(
             anchorDate,
             applicableProductIds,
             applicableProductTags,
+            customFields,
             description,
             endingBefore,
             hierarchyConfiguration,
@@ -48780,6 +49372,14 @@ private constructor(
          */
         fun applicableProductTags(): Optional<List<String>> =
             applicableProductTags.getOptional("applicable_product_tags")
+
+        /**
+         * Custom fields to be added eg. { "key1": "value1", "key2": "value2" }
+         *
+         * @throws MetronomeInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun customFields(): Optional<CustomFields> = customFields.getOptional("custom_fields")
 
         /**
          * Will be passed down to the individual commits
@@ -48975,6 +49575,16 @@ private constructor(
         fun _applicableProductTags(): JsonField<List<String>> = applicableProductTags
 
         /**
+         * Returns the raw JSON value of [customFields].
+         *
+         * Unlike [customFields], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("custom_fields")
+        @ExcludeMissing
+        fun _customFields(): JsonField<CustomFields> = customFields
+
+        /**
          * Returns the raw JSON value of [description].
          *
          * Unlike [description], this method doesn't throw if the JSON field has an unexpected type.
@@ -49135,6 +49745,7 @@ private constructor(
             private var anchorDate: JsonField<OffsetDateTime> = JsonMissing.of()
             private var applicableProductIds: JsonField<MutableList<String>>? = null
             private var applicableProductTags: JsonField<MutableList<String>>? = null
+            private var customFields: JsonField<CustomFields> = JsonMissing.of()
             private var description: JsonField<String> = JsonMissing.of()
             private var endingBefore: JsonField<OffsetDateTime> = JsonMissing.of()
             private var hierarchyConfiguration: JsonField<CommitHierarchyConfiguration> =
@@ -49163,6 +49774,7 @@ private constructor(
                     recurringCredit.applicableProductIds.map { it.toMutableList() }
                 applicableProductTags =
                     recurringCredit.applicableProductTags.map { it.toMutableList() }
+                customFields = recurringCredit.customFields
                 description = recurringCredit.description
                 endingBefore = recurringCredit.endingBefore
                 hierarchyConfiguration = recurringCredit.hierarchyConfiguration
@@ -49320,6 +49932,20 @@ private constructor(
                     (applicableProductTags ?: JsonField.of(mutableListOf())).also {
                         checkKnown("applicableProductTags", it).add(applicableProductTag)
                     }
+            }
+
+            /** Custom fields to be added eg. { "key1": "value1", "key2": "value2" } */
+            fun customFields(customFields: CustomFields) = customFields(JsonField.of(customFields))
+
+            /**
+             * Sets [Builder.customFields] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.customFields] with a well-typed [CustomFields] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun customFields(customFields: JsonField<CustomFields>) = apply {
+                this.customFields = customFields
             }
 
             /** Will be passed down to the individual commits */
@@ -49585,6 +50211,7 @@ private constructor(
                     anchorDate,
                     (applicableProductIds ?: JsonMissing.of()).map { it.toImmutable() },
                     (applicableProductTags ?: JsonMissing.of()).map { it.toImmutable() },
+                    customFields,
                     description,
                     endingBefore,
                     hierarchyConfiguration,
@@ -49626,6 +50253,7 @@ private constructor(
             anchorDate()
             applicableProductIds()
             applicableProductTags()
+            customFields().ifPresent { it.validate() }
             description()
             endingBefore()
             hierarchyConfiguration().ifPresent { it.validate() }
@@ -49666,6 +50294,7 @@ private constructor(
                 (if (anchorDate.asKnown().isPresent) 1 else 0) +
                 (applicableProductIds.asKnown().getOrNull()?.size ?: 0) +
                 (applicableProductTags.asKnown().getOrNull()?.size ?: 0) +
+                (customFields.asKnown().getOrNull()?.validity() ?: 0) +
                 (if (description.asKnown().isPresent) 1 else 0) +
                 (if (endingBefore.asKnown().isPresent) 1 else 0) +
                 (hierarchyConfiguration.asKnown().getOrNull()?.validity() ?: 0) +
@@ -50476,6 +51105,119 @@ private constructor(
 
             override fun toString() =
                 "CommitDuration{value=$value, unit=$unit, additionalProperties=$additionalProperties}"
+        }
+
+        /** Custom fields to be added eg. { "key1": "value1", "key2": "value2" } */
+        class CustomFields
+        @JsonCreator
+        private constructor(
+            @com.fasterxml.jackson.annotation.JsonValue
+            private val additionalProperties: Map<String, JsonValue>
+        ) {
+
+            @JsonAnyGetter
+            @ExcludeMissing
+            fun _additionalProperties(): Map<String, JsonValue> = additionalProperties
+
+            fun toBuilder() = Builder().from(this)
+
+            companion object {
+
+                /** Returns a mutable builder for constructing an instance of [CustomFields]. */
+                @JvmStatic fun builder() = Builder()
+            }
+
+            /** A builder for [CustomFields]. */
+            class Builder internal constructor() {
+
+                private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
+
+                @JvmSynthetic
+                internal fun from(customFields: CustomFields) = apply {
+                    additionalProperties = customFields.additionalProperties.toMutableMap()
+                }
+
+                fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
+                    this.additionalProperties.clear()
+                    putAllAdditionalProperties(additionalProperties)
+                }
+
+                fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                    additionalProperties.put(key, value)
+                }
+
+                fun putAllAdditionalProperties(additionalProperties: Map<String, JsonValue>) =
+                    apply {
+                        this.additionalProperties.putAll(additionalProperties)
+                    }
+
+                fun removeAdditionalProperty(key: String) = apply {
+                    additionalProperties.remove(key)
+                }
+
+                fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                    keys.forEach(::removeAdditionalProperty)
+                }
+
+                /**
+                 * Returns an immutable instance of [CustomFields].
+                 *
+                 * Further updates to this [Builder] will not mutate the returned instance.
+                 */
+                fun build(): CustomFields = CustomFields(additionalProperties.toImmutable())
+            }
+
+            private var validated: Boolean = false
+
+            /**
+             * Validates that the types of all values in this object match their expected types
+             * recursively.
+             *
+             * This method is _not_ forwards compatible with new types from the API for existing
+             * fields.
+             *
+             * @throws MetronomeInvalidDataException if any value type in this object doesn't match
+             *   its expected type.
+             */
+            fun validate(): CustomFields = apply {
+                if (validated) {
+                    return@apply
+                }
+
+                validated = true
+            }
+
+            fun isValid(): Boolean =
+                try {
+                    validate()
+                    true
+                } catch (e: MetronomeInvalidDataException) {
+                    false
+                }
+
+            /**
+             * Returns a score indicating how many valid values are contained in this object
+             * recursively.
+             *
+             * Used for best match union deserialization.
+             */
+            @JvmSynthetic
+            internal fun validity(): Int =
+                additionalProperties.count { (_, value) -> !value.isNull() && !value.isMissing() }
+
+            override fun equals(other: Any?): Boolean {
+                if (this === other) {
+                    return true
+                }
+
+                return other is CustomFields && additionalProperties == other.additionalProperties
+            }
+
+            private val hashCode: Int by lazy { Objects.hash(additionalProperties) }
+
+            override fun hashCode(): Int = hashCode
+
+            override fun toString() = "CustomFields{additionalProperties=$additionalProperties}"
         }
 
         /**
@@ -52332,6 +53074,7 @@ private constructor(
                 anchorDate == other.anchorDate &&
                 applicableProductIds == other.applicableProductIds &&
                 applicableProductTags == other.applicableProductTags &&
+                customFields == other.customFields &&
                 description == other.description &&
                 endingBefore == other.endingBefore &&
                 hierarchyConfiguration == other.hierarchyConfiguration &&
@@ -52358,6 +53101,7 @@ private constructor(
                 anchorDate,
                 applicableProductIds,
                 applicableProductTags,
+                customFields,
                 description,
                 endingBefore,
                 hierarchyConfiguration,
@@ -52378,7 +53122,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "RecurringCredit{accessAmount=$accessAmount, commitDuration=$commitDuration, priority=$priority, productId=$productId, startingAt=$startingAt, anchorDate=$anchorDate, applicableProductIds=$applicableProductIds, applicableProductTags=$applicableProductTags, description=$description, endingBefore=$endingBefore, hierarchyConfiguration=$hierarchyConfiguration, name=$name, netsuiteSalesOrderId=$netsuiteSalesOrderId, proration=$proration, prorationRounding=$prorationRounding, rateType=$rateType, recurrenceFrequency=$recurrenceFrequency, rolloverFraction=$rolloverFraction, specifiers=$specifiers, subscriptionConfig=$subscriptionConfig, temporaryId=$temporaryId, additionalProperties=$additionalProperties}"
+            "RecurringCredit{accessAmount=$accessAmount, commitDuration=$commitDuration, priority=$priority, productId=$productId, startingAt=$startingAt, anchorDate=$anchorDate, applicableProductIds=$applicableProductIds, applicableProductTags=$applicableProductTags, customFields=$customFields, description=$description, endingBefore=$endingBefore, hierarchyConfiguration=$hierarchyConfiguration, name=$name, netsuiteSalesOrderId=$netsuiteSalesOrderId, proration=$proration, prorationRounding=$prorationRounding, rateType=$rateType, recurrenceFrequency=$recurrenceFrequency, rolloverFraction=$rolloverFraction, specifiers=$specifiers, subscriptionConfig=$subscriptionConfig, temporaryId=$temporaryId, additionalProperties=$additionalProperties}"
     }
 
     class ResellerRoyalty

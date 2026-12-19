@@ -47,7 +47,8 @@ private constructor(
      * Gate access to the commit balance based on successful collection of payment. Select STRIPE
      * for Metronome to facilitate payment via Stripe. Select EXTERNAL to facilitate payment using
      * your own payment integration. Select NONE if you do not wish to payment gate the commit
-     * balance.
+     * balance. With NONE, Metronome still finalizes the commit's invoice and sends it to the
+     * contract's billing provider.
      *
      * @throws MetronomeInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -162,7 +163,8 @@ private constructor(
          * Gate access to the commit balance based on successful collection of payment. Select
          * STRIPE for Metronome to facilitate payment via Stripe. Select EXTERNAL to facilitate
          * payment using your own payment integration. Select NONE if you do not wish to payment
-         * gate the commit balance.
+         * gate the commit balance. With NONE, Metronome still finalizes the commit's invoice and
+         * sends it to the contract's billing provider.
          */
         fun paymentGateType(paymentGateType: PaymentGateType) =
             paymentGateType(JsonField.of(paymentGateType))
@@ -309,7 +311,8 @@ private constructor(
      * Gate access to the commit balance based on successful collection of payment. Select STRIPE
      * for Metronome to facilitate payment via Stripe. Select EXTERNAL to facilitate payment using
      * your own payment integration. Select NONE if you do not wish to payment gate the commit
-     * balance.
+     * balance. With NONE, Metronome still finalizes the commit's invoice and sends it to the
+     * contract's billing provider.
      */
     class PaymentGateType @JsonCreator private constructor(private val value: JsonField<String>) :
         Enum {

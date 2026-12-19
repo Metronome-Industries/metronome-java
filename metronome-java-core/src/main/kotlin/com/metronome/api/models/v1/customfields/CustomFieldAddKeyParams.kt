@@ -624,6 +624,14 @@ private constructor(
 
             @JvmField val PACKAGE_SCHEDULED_CHARGE = of("package_scheduled_charge")
 
+            @JvmField val RECURRING_COMMIT = of("recurring_commit")
+
+            @JvmField val RECURRING_CREDIT = of("recurring_credit")
+
+            @JvmField val PACKAGE_RECURRING_COMMIT = of("package_recurring_commit")
+
+            @JvmField val PACKAGE_RECURRING_CREDIT = of("package_recurring_credit")
+
             @JvmStatic fun of(value: String) = Entity(JsonField.of(value))
         }
 
@@ -651,6 +659,10 @@ private constructor(
             PACKAGE_CREDIT,
             PACKAGE_SUBSCRIPTION,
             PACKAGE_SCHEDULED_CHARGE,
+            RECURRING_COMMIT,
+            RECURRING_CREDIT,
+            PACKAGE_RECURRING_COMMIT,
+            PACKAGE_RECURRING_CREDIT,
         }
 
         /**
@@ -685,6 +697,10 @@ private constructor(
             PACKAGE_CREDIT,
             PACKAGE_SUBSCRIPTION,
             PACKAGE_SCHEDULED_CHARGE,
+            RECURRING_COMMIT,
+            RECURRING_CREDIT,
+            PACKAGE_RECURRING_COMMIT,
+            PACKAGE_RECURRING_CREDIT,
             /** An enum member indicating that [Entity] was instantiated with an unknown value. */
             _UNKNOWN,
         }
@@ -720,6 +736,10 @@ private constructor(
                 PACKAGE_CREDIT -> Value.PACKAGE_CREDIT
                 PACKAGE_SUBSCRIPTION -> Value.PACKAGE_SUBSCRIPTION
                 PACKAGE_SCHEDULED_CHARGE -> Value.PACKAGE_SCHEDULED_CHARGE
+                RECURRING_COMMIT -> Value.RECURRING_COMMIT
+                RECURRING_CREDIT -> Value.RECURRING_CREDIT
+                PACKAGE_RECURRING_COMMIT -> Value.PACKAGE_RECURRING_COMMIT
+                PACKAGE_RECURRING_CREDIT -> Value.PACKAGE_RECURRING_CREDIT
                 else -> Value._UNKNOWN
             }
 
@@ -756,6 +776,10 @@ private constructor(
                 PACKAGE_CREDIT -> Known.PACKAGE_CREDIT
                 PACKAGE_SUBSCRIPTION -> Known.PACKAGE_SUBSCRIPTION
                 PACKAGE_SCHEDULED_CHARGE -> Known.PACKAGE_SCHEDULED_CHARGE
+                RECURRING_COMMIT -> Known.RECURRING_COMMIT
+                RECURRING_CREDIT -> Known.RECURRING_CREDIT
+                PACKAGE_RECURRING_COMMIT -> Known.PACKAGE_RECURRING_COMMIT
+                PACKAGE_RECURRING_CREDIT -> Known.PACKAGE_RECURRING_CREDIT
                 else -> throw MetronomeInvalidDataException("Unknown Entity: $value")
             }
 

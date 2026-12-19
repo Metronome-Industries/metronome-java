@@ -625,6 +625,11 @@ internal class PackageListPageResponseTest {
                                 )
                                 .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .addApplicableProductTag("string")
+                                .customFields(
+                                    PackageListResponse.RecurringCommit.CustomFields.builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("string"))
+                                        .build()
+                                )
                                 .description("description")
                                 .duration(
                                     PackageListResponse.RecurringCommit.Duration.builder()
@@ -775,6 +780,11 @@ internal class PackageListPageResponseTest {
                                 )
                                 .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .addApplicableProductTag("string")
+                                .customFields(
+                                    PackageListResponse.RecurringCredit.CustomFields.builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("string"))
+                                        .build()
+                                )
                                 .description("description")
                                 .duration(
                                     PackageListResponse.RecurringCredit.Duration.builder()
@@ -1618,6 +1628,11 @@ internal class PackageListPageResponseTest {
                             )
                             .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .addApplicableProductTag("string")
+                            .customFields(
+                                PackageListResponse.RecurringCommit.CustomFields.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("string"))
+                                    .build()
+                            )
                             .description("description")
                             .duration(
                                 PackageListResponse.RecurringCommit.Duration.builder()
@@ -1754,6 +1769,11 @@ internal class PackageListPageResponseTest {
                             )
                             .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                             .addApplicableProductTag("string")
+                            .customFields(
+                                PackageListResponse.RecurringCredit.CustomFields.builder()
+                                    .putAdditionalProperty("foo", JsonValue.from("string"))
+                                    .build()
+                            )
                             .description("description")
                             .duration(
                                 PackageListResponse.RecurringCredit.Duration.builder()
@@ -2625,6 +2645,11 @@ internal class PackageListPageResponseTest {
                                 )
                                 .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .addApplicableProductTag("string")
+                                .customFields(
+                                    PackageListResponse.RecurringCommit.CustomFields.builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("string"))
+                                        .build()
+                                )
                                 .description("description")
                                 .duration(
                                     PackageListResponse.RecurringCommit.Duration.builder()
@@ -2775,6 +2800,11 @@ internal class PackageListPageResponseTest {
                                 )
                                 .addApplicableProductId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
                                 .addApplicableProductTag("string")
+                                .customFields(
+                                    PackageListResponse.RecurringCredit.CustomFields.builder()
+                                        .putAdditionalProperty("foo", JsonValue.from("string"))
+                                        .build()
+                                )
                                 .description("description")
                                 .duration(
                                     PackageListResponse.RecurringCredit.Duration.builder()
